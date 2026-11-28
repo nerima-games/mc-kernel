@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest'
 
 import { STATUS_EFFECT_DISPLAY_NAMES } from '../src/domain/display-name/status-effect-display-name-data'
-import { STATUS_EFFECT_NAMES } from '../src/domain/entity/status-effect-data'
+import { STATUS_EFFECT_NAMES, type StatusEffectName } from '../src/domain/entity/status-effect-data'
 
 // Decision 70 §X10: the effects the game can hand to a player, with the names its table gives.
-const X10_JAPANESE_NAMES = {
-  speed: '俊敏',
-  instant_health: '治癒',
-  regeneration: '再生',
-  absorption: '衝撃吸収',
-  poison: '毒',
-  slowness: '鈍化',
-  weakness: '弱体化',
-  instant_damage: '負傷',
-  levitation: '浮遊',
-  hunger: '空腹',
-} as const
+const X10_JAPANESE_NAMES = [
+  ['speed', '俊敏'],
+  ['instant_health', '治癒'],
+  ['regeneration', '再生'],
+  ['absorption', '衝撃吸収'],
+  ['poison', '毒'],
+  ['slowness', '鈍化'],
+  ['weakness', '弱体化'],
+  ['instant_damage', '負傷'],
+  ['levitation', '浮遊'],
+  ['hunger', '空腹'],
+] as const satisfies ReadonlyArray<readonly [StatusEffectName, string]>
 
 describe('status effect display names', () => {
   it('names exactly the 40 existing effects, so none was dropped or added', () => {
@@ -24,8 +24,9 @@ describe('status effect display names', () => {
   })
 
   it('uses the Japanese names of the §X10 table for its ten effects', () => {
-    for (const [effect, ja] of Object.entries(X10_JAPANESE_NAMES)) {
-      expect(STATUS_EFFECT_DISPLAY_NAMES[effect as keyof typeof X10_JAPANESE_NAMES].ja, effect).toBe(ja)
+    expect(X10_JAPANESE_NAMES).toHaveLength(10)
+    for (const [effect, ja] of X10_JAPANESE_NAMES) {
+      expect(STATUS_EFFECT_DISPLAY_NAMES[effect].ja, effect).toBe(ja)
     }
   })
 
