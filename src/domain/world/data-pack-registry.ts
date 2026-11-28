@@ -314,7 +314,6 @@ export type DataPackIdCollision = Readonly<{
 export type DataPackIdCollisionFailure = Readonly<{
   readonly _tag: 'DataPackIdCollisionFailure'
   readonly collisions: ReadonlyArray<DataPackIdCollision>
-  readonly message: string
 }>
 
 /**
@@ -358,13 +357,7 @@ export const selectDataPackRegistryChecked = <T>(
 ): Result.Result<ReadonlyMap<NamespacedResourceLocation, T>, DataPackIdCollisionFailure> => {
   const collisions = dataPackIdCollisions(layers, format)
   if (collisions.length === 0) return Result.succeed(selectDataPackRegistry(layers, format))
-  return Result.fail({
-    _tag: 'DataPackIdCollisionFailure',
-    collisions,
-    message: `Data-pack ids are defined by more than one layer at the same priority: ${collisions
-      .map(({ id, priority, packs }) => `${describeUnknown(id)} at priority ${describeUnknown(priority)} (${packs.join(', ')})`)
-      .join('; ')}`,
-  })
+  return Result.fail({ _tag: 'DataPackIdCollisionFailure', collisions })
 }
 
 export const dataPackResourcePath = (

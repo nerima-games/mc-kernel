@@ -1745,7 +1745,6 @@ type DataPackIdCollision = Readonly<{
 type DataPackIdCollisionFailure = Readonly<{
   readonly _tag: 'DataPackIdCollisionFailure';
   readonly collisions: ReadonlyArray<DataPackIdCollision>;
-  readonly message: string;
 }>;
 // Ids that more than one layer of `format` defines at the same priority. A higher priority
 // overriding a lower one is intentional and is not reported.

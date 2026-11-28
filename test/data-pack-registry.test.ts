@@ -535,8 +535,6 @@ describe("data-pack registry", () => {
         _tag: "DataPackIdCollisionFailure",
         collisions: [{ id: id("example:regular"), priority: 1, packs: [id("example:higher"), id("example:clash")] }],
       });
-      expect(failed.failure.message).toContain("example:regular");
-      expect(failed.failure.message).toContain("example:higher, example:clash");
     });
   });
 
