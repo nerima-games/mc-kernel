@@ -833,6 +833,7 @@ describe('the rule that keeps a `self` drop honest', () => {
         'written_book',
         'writable_book',
         'filled_map',
+        'map',
         'firework_star',
         'firework_rocket',
         'decorated_pot',
