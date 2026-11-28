@@ -56,6 +56,12 @@ describe('brewing data', () => {
         ingredient: 'glistering_melon_slice',
         output: 'potion_of_healing',
       },
+      {
+        id: 'minecraft:awkward_and_glowstone_to_healing',
+        input: 'awkward_potion',
+        ingredient: 'glowstone_dust',
+        output: 'potion_of_healing',
+      },
     ] as const
 
     for (const expected of transforms) {
@@ -66,5 +72,17 @@ describe('brewing data', () => {
     }
 
     expect(VANILLA_BREWING_RECIPES.some((recipe) => recipe.output === 'potion_of_healing')).toBe(true)
+  })
+
+  it('keeps both healing routes and an unambiguous table of nine recipes', () => {
+    expect(VANILLA_BREWING_RECIPES).toHaveLength(9)
+    expect(new Set(VANILLA_BREWING_RECIPES.map(({ id }) => id)).size).toBe(VANILLA_BREWING_RECIPES.length)
+    // A cauldron input plus a reagent must pick one recipe, so no pair may repeat.
+    expect(
+      new Set(VANILLA_BREWING_RECIPES.map(({ input, ingredient }) => `${input}+${ingredient}`)).size,
+    ).toBe(VANILLA_BREWING_RECIPES.length)
+    expect(VANILLA_BREWING_RECIPES.filter(({ output }) => output === 'potion_of_healing').map(({ ingredient }) => ingredient))
+      .toStrictEqual(['glistering_melon_slice', 'glowstone_dust'])
+    expect(VANILLA_BREWING_RECIPES[0]?.id).toBe('minecraft:awkward_potion')
   })
 })
