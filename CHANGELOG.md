@@ -1,5 +1,13 @@
 # @nerima-games/mc-kernel
 
+## 0.19.0
+
+### Minor Changes
+
+- Add the `copper_block` block and item and the `slime_ball` item, appended to `BLOCK_TYPES` (id 128) and `ITEM_TYPES`. `DisplayNames` gains an optional `jaReading` (hiragana, as `DisplayReading`), filled for the copper family and the slime ball.
+
+- Add `STATUS_EFFECT_DISPLAY_NAMES`, the English and Japanese display names of all 40 status effects. The ten effects of the scope table use that table's Japanese names; the other thirty follow the vanilla lang file.
+
 ## 0.18.0
 
 ### Minor Changes
