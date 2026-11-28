@@ -104,7 +104,7 @@ describe('Minecraft Java Edition 26.3 V-1 golden', () => {
     })).toBe(true)
     expect(BLOCK_TYPES).toHaveLength(128)
     expect(ITEM_TYPES).toHaveLength(310)
-    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(118)
+    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(123)
   })
 
   it('keeps conformance catalog counts aligned with the exposed tables', () => {
