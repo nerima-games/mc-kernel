@@ -1737,6 +1737,27 @@ const selectDataPackRegistry: <T>(
   layers: ReadonlyArray<DataPackLayer<T>>,
   format: DataPackFormat,
 ) => ReadonlyMap<NamespacedResourceLocation, T>;
+type DataPackIdCollision = Readonly<{
+  readonly id: NamespacedResourceLocation;
+  readonly priority: DataPackPriority;
+  readonly packs: ReadonlyArray<NamespacedResourceLocation>; // in the caller's layer order
+}>;
+type DataPackIdCollisionFailure = Readonly<{
+  readonly _tag: 'DataPackIdCollisionFailure';
+  readonly collisions: ReadonlyArray<DataPackIdCollision>;
+  readonly message: string;
+}>;
+// Ids that more than one layer of `format` defines at the same priority. A higher priority
+// overriding a lower one is intentional and is not reported.
+const dataPackIdCollisions: <T>(
+  layers: ReadonlyArray<DataPackLayer<T>>,
+  format: DataPackFormat,
+) => ReadonlyArray<DataPackIdCollision>;
+// `selectDataPackRegistry`, but fails on any collision instead of resolving it by layer order.
+const selectDataPackRegistryChecked: <T>(
+  layers: ReadonlyArray<DataPackLayer<T>>,
+  format: DataPackFormat,
+) => Result.Result<ReadonlyMap<NamespacedResourceLocation, T>, DataPackIdCollisionFailure>;
 const dataPackResourcePath: (
   registry: NamespacedResourceLocation,
   id: NamespacedResourceLocation,

@@ -31,10 +31,14 @@ export {
   dataPackLayerFromUnknown,
   dataPackLayerFromUnknownWithId,
   mapDataPackLayer,
+  dataPackIdCollisions,
   selectDataPackRegistry,
+  selectDataPackRegistryChecked,
   dataPackResourcePath,
 } from "./_data-pack-registry.js";
 export type {
+  DataPackIdCollision,
+  DataPackIdCollisionFailure,
   DataPackLayer,
   DataPackLayerOptions,
   DataPackRegistryEntry,

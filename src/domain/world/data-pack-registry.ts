@@ -303,6 +303,70 @@ export const selectDataPackRegistry = <T>(
   return registry;
 };
 
+/** An id that two or more layers of one format define at the same priority. */
+export type DataPackIdCollision = Readonly<{
+  readonly id: NamespacedResourceLocation
+  readonly priority: DataPackPriority
+  /** The defining packs in the caller's layer order. A pack repeats when the caller passes it twice. */
+  readonly packs: ReadonlyArray<NamespacedResourceLocation>
+}>
+
+export type DataPackIdCollisionFailure = Readonly<{
+  readonly _tag: 'DataPackIdCollisionFailure'
+  readonly collisions: ReadonlyArray<DataPackIdCollision>
+  readonly message: string
+}>
+
+/**
+ * Lists the ids that `selectDataPackRegistry` can only resolve by the caller's
+ * layer order: the same id, in the same format, at the same priority, from
+ * more than one layer. A higher priority overriding a lower one is how a data
+ * pack replaces an entry on purpose, so it is not reported. Layers of other
+ * formats are ignored, as they are by `selectDataPackRegistry`.
+ */
+export const dataPackIdCollisions = <T>(
+  layers: ReadonlyArray<DataPackLayer<T>>,
+  format: DataPackFormat,
+): ReadonlyArray<DataPackIdCollision> => {
+  const groups = new Map<string, { id: NamespacedResourceLocation; priority: DataPackPriority; packs: Array<NamespacedResourceLocation> }>()
+  for (const layer of layers) {
+    if (layer.format !== format) continue
+    for (const entry of layer.entries) {
+      const key = `${layer.priority}\u0000${entry.id}`
+      const group = groups.get(key)
+      if (group === undefined) {
+        groups.set(key, { id: entry.id, priority: layer.priority, packs: [layer.pack] })
+      } else {
+        group.packs.push(layer.pack)
+      }
+    }
+  }
+  return Object.freeze(
+    [...groups.values()]
+      .filter(({ packs }) => packs.length > 1)
+      .map(({ id, priority, packs }) => Object.freeze({ id, priority, packs: Object.freeze(packs) })),
+  )
+}
+
+/**
+ * `selectDataPackRegistry` that fails instead of resolving a same-priority id
+ * collision by layer order. Without collisions it returns the same map.
+ */
+export const selectDataPackRegistryChecked = <T>(
+  layers: ReadonlyArray<DataPackLayer<T>>,
+  format: DataPackFormat,
+): Result.Result<ReadonlyMap<NamespacedResourceLocation, T>, DataPackIdCollisionFailure> => {
+  const collisions = dataPackIdCollisions(layers, format)
+  if (collisions.length === 0) return Result.succeed(selectDataPackRegistry(layers, format))
+  return Result.fail({
+    _tag: 'DataPackIdCollisionFailure',
+    collisions,
+    message: `Data-pack ids are defined by more than one layer at the same priority: ${collisions
+      .map(({ id, priority, packs }) => `${describeUnknown(id)} at priority ${describeUnknown(priority)} (${packs.join(', ')})`)
+      .join('; ')}`,
+  })
+}
+
 export const dataPackResourcePath = (
   registry: NamespacedResourceLocation,
   entry: NamespacedResourceLocation,

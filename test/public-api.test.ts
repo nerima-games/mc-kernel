@@ -606,7 +606,9 @@ describe("public API surface", () => {
           "dataPackLayerFromUnknown",
           "dataPackLayerFromUnknownWithId",
           "mapDataPackLayer",
+          "dataPackIdCollisions",
           "selectDataPackRegistry",
+          "selectDataPackRegistryChecked",
           "dataPackResourcePath",
           // Versioned chunk storage boundary
           "CHUNK_CODEC_VERSION",
@@ -1150,6 +1152,12 @@ describe("public API surface", () => {
         );
         expect(kernel.selectDataPackRegistry).toBe(
           dataPackRegistryModule.selectDataPackRegistry,
+        );
+        expect(kernel.dataPackIdCollisions).toBe(
+          dataPackRegistryModule.dataPackIdCollisions,
+        );
+        expect(kernel.selectDataPackRegistryChecked).toBe(
+          dataPackRegistryModule.selectDataPackRegistryChecked,
         );
         expect(kernel.dataPackResourcePath).toBe(
           dataPackRegistryModule.dataPackResourcePath,
@@ -2395,6 +2403,12 @@ describe("public API surface", () => {
         );
         expect(dataPackRegistrySubpath.selectDataPackRegistry).toBe(
           packageRoot.selectDataPackRegistry,
+        );
+        expect(dataPackRegistrySubpath.dataPackIdCollisions).toBe(
+          packageRoot.dataPackIdCollisions,
+        );
+        expect(dataPackRegistrySubpath.selectDataPackRegistryChecked).toBe(
+          packageRoot.selectDataPackRegistryChecked,
         );
         expect(dataPackRegistrySubpath.dataPackResourcePath).toBe(
           packageRoot.dataPackResourcePath,
