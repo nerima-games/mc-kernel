@@ -20,6 +20,7 @@
   "cobblestone": {"hardness":2,"source":"cobblestone","toolCategory":"pickaxe"},
   "cobweb": {"hardness":4,"source":"cobweb","toolCategory":"none"},
   "comparator": {"hardness":0,"source":"comparator","toolCategory":"none"},
+  "copper_block": {"hardness":3,"source":"copper_block","toolCategory":"pickaxe"},
   "copper_ore": {"hardness":3,"source":"copper_ore","toolCategory":"pickaxe"},
   "crafting_table": {"hardness":2.5,"source":"crafting_table","toolCategory":"axe"},
   "dandelion": {"hardness":0,"source":"dandelion","toolCategory":"none"},

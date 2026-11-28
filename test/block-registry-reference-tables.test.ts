@@ -178,6 +178,7 @@ const EXPECTED_BLOCK_TYPES: ReadonlyArray<BlockType> = [
   'bookshelf',
   'sticky_piston',
   'redstone_wall_torch',
+  'copper_block',
 ]
 
 const expectOreProperties = () => {
@@ -544,7 +545,7 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       // Counting LINES of the reference schema gives 128; eight are comments.
       // That is the trap, and 120 is the answer.
       expect(BLOCK_TYPES).toStrictEqual(EXPECTED_BLOCK_TYPES)
-      expect(BLOCK_TYPES.length).toBe(number('128'))
+      expect(BLOCK_TYPES.length).toBe(number('129'))
       expect(new Set(BLOCK_TYPES).size).toBe(EXPECTED_BLOCK_TYPES.length)
       expect(BLOCK_REGISTRY.length).toBe(EXPECTED_BLOCK_TYPES.length)
 
@@ -560,14 +561,14 @@ describe('the completed roster and additive gameplay vocabulary', () => {
 
   it('fits the chunk byte, which is what makes the ids a wire format at all', () =>
     Effect.runPromise(Effect.sync(() => {
-      // 128 rows in a 256-value space. Worth an assertion rather than a comment:
+      // 129 rows in a 256-value space. Worth an assertion rather than a comment:
       // The ceiling is a property of the `Uint8Array` chunk buffer, and the day
       // The roster crosses it the fix is a chunk-format migration in mc-save,
       // Not a bigger number here.
       for (const id of BLOCK_IDS) {
         expect(id).toBeLessThanOrEqual(BLOCK_ID_MAX)
       }
-      expect(Math.max(...BLOCK_IDS)).toBe(number('127'))
+      expect(Math.max(...BLOCK_IDS)).toBe(number('128'))
     })),
   )
 
@@ -603,6 +604,8 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       expect(propertyOfBlockId(blockIdOf('deepslate_copper_ore'), 'hardness')).toBe(number('4.5'))
       expect(propertyOfBlockId(blockIdOf('copper_ore'), 'harvestTool').minTier).toBe('stone')
       expect(propertyOfBlockId(blockIdOf('deepslate_copper_ore'), 'harvestTool').minTier).toBe('stone')
+      expect(propertyOfBlockId(blockIdOf('copper_block'), 'hardness')).toBe(number('3'))
+      expect(propertyOfBlockId(blockIdOf('copper_block'), 'harvestTool').minTier).toBe('stone')
     })),
   )
 

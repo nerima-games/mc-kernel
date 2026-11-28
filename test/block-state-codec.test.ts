@@ -162,7 +162,7 @@ const expectCodecFailure = <Value>(
 
 describe('block-state codec', () => {
   it('defines state for all 61 stateful block types and defaults every id to zero', () => {
-    expect(BLOCK_IDS).toHaveLength(128)
+    expect(BLOCK_IDS).toHaveLength(129)
     expect(kernel.BLOCK_STATE_TYPES).toHaveLength(61)
     expect(new Set(kernel.BLOCK_STATE_TYPES).size).toBe(61)
     expect(kernel.BLOCK_STATE_MAX_USED_BITS).toBe(12)
@@ -188,8 +188,8 @@ describe('block-state codec', () => {
     }
   })
 
-  it('matches all 128 kernel block types against vanilla properties, values, and defaults', () => {
-    expect(BLOCK_REGISTRY).toHaveLength(128)
+  it('matches all 129 kernel block types against vanilla properties, values, and defaults', () => {
+    expect(BLOCK_REGISTRY).toHaveLength(129)
 
     for (const entry of BLOCK_REGISTRY) {
       const blockType = entry.definition.type
@@ -452,7 +452,7 @@ describe('block-state codec', () => {
   })
 
   it('rejects unknown ids, reserved field codes, unused high bits, and malformed integers', () => {
-    const unknownBlockId = resultValue(BlockId.result(128))
+    const unknownBlockId = resultValue(BlockId.result(129))
     expectCodecFailure(kernel.encodeBlockState(unknownBlockId, {}), 'unknown-block-id')
 
     for (const invalidBlockId of [null, -1, 0.5, 0xffff + 1, Number.NaN, Number.POSITIVE_INFINITY]) {

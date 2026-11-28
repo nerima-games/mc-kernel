@@ -105,6 +105,8 @@ const APPENDED_VANILLA_ITEM_TYPES = [
   'copper_ingot',
   'sticky_piston',
   'map',
+  'copper_block',
+  'slime_ball',
 ] as const satisfies ReadonlyArray<ItemType>
 
 const UNITEMISED_EXAMPLE_BLOCK_TYPES = ['air', 'water', 'bedrock'] as const satisfies ReadonlyArray<BlockType>
@@ -394,6 +396,7 @@ describe('ItemType and BlockType are distinct types that do not interconvert', (
         'raw_copper',
         'copper_ingot',
         'map',
+        'slime_ball',
       ])
 
       // The block half of the same ledger: 23 entries over 36 blocks before, 35

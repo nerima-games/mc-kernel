@@ -247,4 +247,5 @@ export const BLOCK_TYPES = [
   // Appended redstone variants preserve every existing BlockId.
   'sticky_piston',
   'redstone_wall_torch',
+  'copper_block',
 ] as const

@@ -2,7 +2,7 @@ import { displayNamesForId, type DisplayNames } from './display-name-naming.js'
 import type { BlockType } from '../block/block-type.js'
 import type { ItemType } from '../item/item-type.js'
 
-export type { DisplayName, DisplayNames } from './display-name-naming.js'
+export type { DisplayName, DisplayNames, DisplayReading } from './display-name-naming.js'
 
 export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
   stone: displayNamesForId('stone'),
@@ -316,6 +316,8 @@ export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
   bookshelf: displayNamesForId('bookshelf'),
   sticky_piston: displayNamesForId('sticky_piston'),
   map: displayNamesForId('map'),
+  copper_block: displayNamesForId('copper_block'),
+  slime_ball: displayNamesForId('slime_ball'),
 }
 
 export const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>> = {
@@ -447,4 +449,5 @@ export const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>> = {
   bookshelf: displayNamesForId('bookshelf'),
   sticky_piston: displayNamesForId('sticky_piston'),
   redstone_wall_torch: displayNamesForId('redstone_wall_torch'),
+  copper_block: displayNamesForId('copper_block'),
 }

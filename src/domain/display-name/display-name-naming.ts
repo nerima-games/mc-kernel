@@ -4,9 +4,13 @@ import type { ItemType } from '../item/item-type.js'
 
 export type DisplayName = string & Brand.Brand<'DisplayName'>
 
+/** Hiragana reading of the Japanese name, used by search. Present only for entries that have one. */
+export type DisplayReading = string & Brand.Brand<'DisplayReading'>
+
 export type DisplayNames = Readonly<{
   en: DisplayName
   ja: DisplayName
+  jaReading?: DisplayReading
 }>
 
 type DisplayNameId = ItemType | BlockType
@@ -19,6 +23,7 @@ type JapaneseNameTranslation = Readonly<{
 }>
 
 const brandDisplayName = Brand.nominal<DisplayName>()
+const brandDisplayReading = Brand.nominal<DisplayReading>()
 
 const ENGLISH_NAME_OVERRIDES: Partial<Record<DisplayNameId, string>> = {
   // These ID modifiers read more naturally before their subject.
@@ -88,6 +93,7 @@ const JAPANESE_NAME_TRANSLATIONS: Readonly<Record<DisplayNameId, JapaneseNameTra
   cod: { name: "たら", method: 'common' },
   comparator: { name: "コンパレーター", method: 'katakana' },
   compass: { name: "方位磁針", method: 'common' },
+  copper_block: { name: "銅ブロック", method: 'common' },
   copper_ingot: { name: "銅インゴット", method: 'common' },
   copper_ore: { name: "銅鉱石", method: 'common' },
   cooked_beef: { name: "焼いた牛肉", method: 'common' },
@@ -323,6 +329,7 @@ const JAPANESE_NAME_TRANSLATIONS: Readonly<Record<DisplayNameId, JapaneseNameTra
   shield: { name: "盾", method: 'common' },
   shulker_box: { name: "シュルカーボックス", method: 'katakana' },
   shulker_shell: { name: "シュルカーの殻", method: 'compound' },
+  slime_ball: { name: "スライムボール", method: 'katakana' },
   smooth_basalt: { name: "滑らかな玄武岩", method: 'common' },
   snow: { name: "雪", method: 'common' },
   snowball: { name: "雪玉", method: 'common' },
@@ -370,6 +377,15 @@ const JAPANESE_NAME_TRANSLATIONS: Readonly<Record<DisplayNameId, JapaneseNameTra
   yellow_dye: { name: "黄色の染料", method: 'common' },
 }
 
+const JAPANESE_READINGS: Partial<Record<DisplayNameId, string>> = {
+  copper_ore: 'どうこうせき',
+  deepslate_copper_ore: 'でぃーぷすれーとのどうこうせき',
+  raw_copper: 'みせいせいのどう',
+  copper_ingot: 'どういんごっと',
+  copper_block: 'どうぶろっく',
+  slime_ball: 'すらいむぼーる',
+}
+
 const titleCaseId = (id: DisplayNameId): string =>
   id.split('_').map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`).join(' ')
 
@@ -384,7 +400,13 @@ export const japaneseDisplayNameForId = (id: DisplayNameId): DisplayName =>
 export const japaneseNameMethodForId = (id: DisplayNameId): JapaneseNamingMethod =>
   JAPANESE_NAME_TRANSLATIONS[id].method
 
-export const displayNamesForId = (id: DisplayNameId): DisplayNames => ({
-  en: englishDisplayNameForId(id),
-  ja: japaneseDisplayNameForId(id),
-})
+export const japaneseReadingForId = (id: DisplayNameId): DisplayReading | undefined => {
+  const reading = JAPANESE_READINGS[id]
+  return reading === undefined ? undefined : brandDisplayReading(reading)
+}
+
+export const displayNamesForId = (id: DisplayNameId): DisplayNames => {
+  const names = { en: englishDisplayNameForId(id), ja: japaneseDisplayNameForId(id) }
+  const jaReading = japaneseReadingForId(id)
+  return jaReading === undefined ? names : { ...names, jaReading }
+}
