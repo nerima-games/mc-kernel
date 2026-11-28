@@ -3,7 +3,7 @@ import { BlockId } from './block-registry-types.js'
 import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
 import { StackCount } from '../time/quantities.js'
 import { DEFAULT_BLOCK_DROP } from './block-harvest-data.js'
-import { DROPS_NOTHING, NEEDS_WOODEN_PICKAXE, NEEDS_DIAMOND_PICKAXE, FASTER_WITH_SHOVEL } from './block-registry-rules.js'
+import { DROPS_NOTHING, NEEDS_WOODEN_PICKAXE, NEEDS_DIAMOND_PICKAXE, FASTER_WITH_SHOVEL, FASTER_WITH_PICKAXE } from './block-registry-rules.js'
 
 export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
   // ---------------------------------------------------------------------------
@@ -28,10 +28,10 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
   //     name rather than by a tool gate or a silk-touch gate.
   //   `farmland` yields `dirt`, not itself, so it gets NO item form — see the
   //     rule at the top of the `ITEM_TYPES` additions.
-  { id: BlockId(36), definition: { type: 'granite', properties: { hardness: 25, friction: 0.8, footstepMaterial: 'stone' } } },
-  { id: BlockId(37), definition: { type: 'diorite', properties: { hardness: 25, friction: 0.8, footstepMaterial: 'stone' } } },
-  { id: BlockId(38), definition: { type: 'andesite', properties: { hardness: 25, friction: 0.8, footstepMaterial: 'stone' } } },
-  { id: BlockId(39), definition: { type: 'deepslate', properties: { hardness: 50, friction: 0.8, footstepMaterial: 'stone' } } },
+  { id: BlockId(36), definition: { type: 'granite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(37), definition: { type: 'diorite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(38), definition: { type: 'andesite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(39), definition: { type: 'deepslate', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
   {
     id: BlockId(40),
     definition: {
@@ -52,21 +52,21 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
     id: BlockId(41),
     definition: {
       type: 'smooth_basalt',
-      properties: { hardness: 30, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { hardness: 1.25, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
     id: BlockId(42),
     definition: {
       type: 'calcite',
-      properties: { hardness: 20, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { hardness: 0.75, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
     id: BlockId(43),
     definition: {
       type: 'amethyst_block',
-      properties: { hardness: 30, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -75,7 +75,7 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
       type: 'amethyst_cluster',
       properties: {
         lightEmission: 15,
-        hardness: 15,
+        hardness: 1.5,
         friction: 0.8,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_WOODEN_PICKAXE,
@@ -83,19 +83,20 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
       },
     },
   },
-  { id: BlockId(45), definition: { type: 'sandstone', properties: { hardness: 10, footstepMaterial: 'stone' } } },
-  { id: BlockId(46), definition: { type: 'prismarine', properties: { hardness: 25, friction: 0.8, footstepMaterial: 'stone' } } },
-  { id: BlockId(47), definition: { type: 'soul_sand', properties: { friction: 0.5, footstepMaterial: 'stone' } } },
+  { id: BlockId(45), definition: { type: 'sandstone', properties: { hardness: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(46), definition: { type: 'prismarine', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(47), definition: { type: 'soul_sand', properties: { friction: 0.5, footstepMaterial: 'stone', hardness: 0.5, harvestTool: FASTER_WITH_SHOVEL } } },
   {
     id: BlockId(48),
     definition: {
       type: 'ice',
       properties: {
         opacity: 'transparentSolid',
-        hardness: 3,
+        hardness: 0.5,
         friction: 0.98,
         footstepMaterial: 'stone',
         drops: DROPS_NOTHING,
+        harvestTool: FASTER_WITH_PICKAXE,
       },
     },
   },
@@ -108,6 +109,7 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
         harvestTool: FASTER_WITH_SHOVEL,
         drops: { ...DEFAULT_BLOCK_DROP, item: 'dirt' },
         footstepMaterial: 'grass',
+        hardness: 0.6,
       },
     },
   },

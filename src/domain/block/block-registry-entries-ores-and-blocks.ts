@@ -3,7 +3,7 @@ import { BlockId } from './block-registry-types.js'
 import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
 import { StackCount } from '../time/quantities.js'
 import { DEFAULT_BLOCK_DROP } from './block-harvest-data.js'
-import { NEEDS_WOODEN_PICKAXE, NEEDS_STONE_PICKAXE, NEEDS_IRON_PICKAXE } from './block-registry-rules.js'
+import { NEEDS_WOODEN_PICKAXE, NEEDS_STONE_PICKAXE, NEEDS_IRON_PICKAXE, FASTER_WITH_PICKAXE } from './block-registry-rules.js'
 
 export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInput> = [
   // ---------------------------------------------------------------------------
@@ -290,34 +290,34 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'coal_block',
       capabilities: { flammable: true },
-      properties: { hardness: 65, friction: 0.8, footstepMaterial: 'stone' },
+      properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
     id: BlockId(65),
-    definition: { type: 'iron_block', properties: { hardness: 65, friction: 0.8, footstepMaterial: 'stone' } },
+    definition: { type: 'iron_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
   },
   {
     id: BlockId(66),
-    definition: { type: 'gold_block', properties: { hardness: 50, friction: 0.8, footstepMaterial: 'stone' } },
+    definition: { type: 'gold_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
   },
   {
     id: BlockId(67),
-    definition: { type: 'diamond_block', properties: { hardness: 65, friction: 0.8, footstepMaterial: 'stone' } },
+    definition: { type: 'diamond_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
   },
   {
     id: BlockId(68),
     definition: {
       type: 'redstone_block',
-      properties: { lightEmission: 15, hardness: 65, friction: 0.8, footstepMaterial: 'stone' },
+      properties: { lightEmission: 15, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
     id: BlockId(69),
-    definition: { type: 'lapis_block', properties: { hardness: 50, friction: 0.8, footstepMaterial: 'stone' } },
+    definition: { type: 'lapis_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
   },
   {
     id: BlockId(70),
-    definition: { type: 'emerald_block', properties: { hardness: 65, friction: 0.8, footstepMaterial: 'stone' } },
+    definition: { type: 'emerald_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
   },
 ]

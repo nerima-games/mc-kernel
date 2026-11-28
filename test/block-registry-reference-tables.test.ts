@@ -432,55 +432,47 @@ describe('the reference tables this roster transcribes', () => {
     })),
   )
 
-  it('puts hardness on the reference’s 0-100 scale, so the column can be compared to itself', () =>
+  it('puts hardness on vanilla Java-edition destroy times, so break time can use the vanilla formula', () =>
     Effect.runPromise(Effect.sync(() => {
-      // `historical design audit` §4.5.1 recorded that this column held two
-      // Scales at once and left the choice open; §4.5.2 records how it was
-      // Closed. The scale is the reference's, stated at
-      // `blocks.config.terrain.ts:4-8`, and these are its anchors.
-      expect(BLOCK_PROPERTY_DEFAULTS.hardness).toBe(number('8'))
+      // Anchors are the vanilla values and are cross-checked against the
+      // generated fixture for every block by test/block-vanilla-hardness.test.ts.
+      expect(BLOCK_PROPERTY_DEFAULTS.hardness).toBe(number('1.5'))
       const hardnessExpectations = [
-        ['dirt', number('8')],
-        ['bedrock', number('100')],
-        ['oak_log', number('35')],
-        ['oak_planks', number('35')],
-        ['stone', number('25')],
-        ['deepslate', number('50')],
+        ['dirt', number('0.5')],
+        ['stone', number('1.5')],
+        ['cobblestone', number('2')],
+        ['oak_log', number('2')],
+        ['oak_planks', number('2')],
         ['obsidian', number('50')],
+        ['bedrock', UNBREAKABLE_HARDNESS],
+        ['chest', number('2.5')],
+        ['iron_block', number('5')],
+        ['coal_ore', number('3')],
+        ['deepslate', number('3')],
         ['purpur_block', number('1.5')],
         ['bookshelf', number('1.5')],
-        ['end_stone_bricks', number('45')],
+        ['end_stone_bricks', number('3')],
+        ['ender_chest', number('22.5')],
         ['end_gateway', UNBREAKABLE_HARDNESS],
+        ['end_portal_frame', UNBREAKABLE_HARDNESS],
+        ['end_portal', UNBREAKABLE_HARDNESS],
+        ['nether_portal', UNBREAKABLE_HARDNESS],
+        ['air', number('0')],
+        // The source carries 100 for both fluids and they are not special-cased.
+        ['water', number('100')],
+        ['lava', number('100')],
       ] as const
       for (const [type, expectedHardness] of hardnessExpectations) {
-        expect(propertyOfBlockId(blockIdOf(type), 'hardness')).toBe(expectedHardness)
+        expect(propertyOfBlockId(blockIdOf(type), 'hardness'), type).toBe(expectedHardness)
       }
-      expect(propertyOfBlockId(blockIdOf('bookshelf'), 'harvestTool')).toStrictEqual({
-        category: 'axe',
-        minTier: 'none',
-      })
+      expect(hardnessExpectations).toHaveLength(22)
 
-      // THE ORDERING THAT WAS INVERTED. `oak_log` and `oak_planks` were 2 —
-      // Vanilla's float — which put a tree trunk BELOW dirt. `break-speed.ts`
-      // Scales mining time linearly in hardness, so this was a real difference
-      // In play and not a cosmetic one.
-      expect(propertyOfBlockId(blockIdOf('oak_log'), 'hardness')).toBeGreaterThan(
-        propertyOfBlockId(blockIdOf('dirt'), 'hardness'),
-      )
+      for (const [type, category] of [['bookshelf', 'axe'], ['chest', 'axe'], ['stone', 'pickaxe'], ['dirt', 'shovel']] as const) {
+        expect(propertyOfBlockId(blockIdOf(type), 'harvestTool'), type).toMatchObject({ category })
+      }
 
-      // THE ONE GROUP THAT IS NOT ON THIS SCALE, transcribed rather than
-      // Converted. `blocks.config.end.ts` passes vanilla floats to its helper,
-      // So purpur reads as softer than dirt. Pinned so that the inconsistency is
-      // A checked fact with a citation rather than something a reader has to
-      // Notice; see audit §4.5.2 for why converting would be inventing content.
-      expect(propertyOfBlockId(blockIdOf('purpur_block'), 'hardness')).toBeLessThan(
-        propertyOfBlockId(blockIdOf('dirt'), 'hardness'),
-      )
-      // ...while its sibling in the SAME reference file is on the 0-100 scale,
-      // Which is what makes this the reference's inconsistency and not kernel's.
-      // `end_gateway` is -1 in the reference. Preserve it as the explicit
-      // unbreakable sentinel; zero means instant break. Values below it are
-      // invalid.
+      // Unbreakable is the single negative sentinel; every other value is a
+      // non-negative destroy time.
       for (const id of BLOCK_IDS) {
         const hardness = propertyOfBlockId(id, 'hardness')
         expect(hardness === UNBREAKABLE_HARDNESS || hardness >= 0).toBe(true)

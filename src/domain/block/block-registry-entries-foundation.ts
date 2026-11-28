@@ -4,7 +4,8 @@ import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
 import { StackCount } from '../time/quantities.js'
 import { DEFAULT_BLOCK_DROP } from './block-harvest-data.js'
 import { NEEDS_ANY_SUPPORT } from './block-support-data.js'
-import { DROPS_NOTHING, NEEDS_WOODEN_PICKAXE, FASTER_WITH_SHOVEL, FASTER_WITH_AXE, FASTER_WITH_SHEARS } from './block-registry-rules.js'
+import { DROPS_NOTHING, NEEDS_WOODEN_PICKAXE, FASTER_WITH_SHOVEL, FASTER_WITH_AXE, FASTER_WITH_SHEARS, FASTER_WITH_PICKAXE } from './block-registry-rules.js'
+import { UNBREAKABLE_HARDNESS } from './block-property-data.js'
 
 export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> = [
   {
@@ -54,7 +55,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // (`block-vocabulary.ts:610`), which marks bedrock
       // `resistsNormalExplosion: true` — kernel had no such column before.
       properties: {
-        hardness: 100,
+        hardness: UNBREAKABLE_HARDNESS,
         friction: 0.8,
         footstepMaterial: 'stone',
         blastResistance: Number.POSITIVE_INFINITY,
@@ -70,10 +71,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'stone',
       properties: {
-        // CORRECTED, with the whole `hardness` column — see the block comment
-        // above `BLOCK_REGISTRY`. This row said nothing and so resolved to the
-        // default 8, which claimed stone is exactly as hard as dirt.
-        hardness: 25,
+        hardness: 1.5,
         friction: 0.8,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_WOODEN_PICKAXE,
@@ -86,7 +84,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'dirt',
       capabilities: { tillable: true },
-      properties: { harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'grass' },
+      properties: { harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'grass', hardness: 0.5 },
     },
   },
   {
@@ -97,7 +95,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       type: 'grass_block',
       capabilities: { tillable: true },
       properties: {
-        hardness: 10,
+        hardness: 0.6,
         harvestTool: FASTER_WITH_SHOVEL,
         footstepMaterial: 'grass',
         drops: { ...DEFAULT_BLOCK_DROP, item: 'dirt', silkTouchItem: 'grass_block' },
@@ -112,7 +110,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'sand',
       capabilities: { fallsWhenUnsupported: true },
-      properties: { hardness: 8, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
+      properties: { hardness: 0.5, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
     },
   },
   {
@@ -131,7 +129,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         fluid: 'water',
         collisionShape: 'none',
         renderKind: 'fluid',
-        hardness: 0,
+        hardness: 100,
         friction: 0,
         drops: DROPS_NOTHING,
       },
@@ -155,7 +153,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // `count: 4` is `BLOCK_BASE_DROP_COUNT` (:204-215), which lists SNOW with
       // the ores. A shovelled snow layer yields four snowballs.
       properties: {
-        hardness: 2,
+        hardness: 0.1,
         friction: 0.3,
         footstepMaterial: 'grass',
         harvestTool: FASTER_WITH_SHOVEL,
@@ -171,7 +169,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // Vanilla's 10% flint is a RANDOM drop, and audit §6-9 places random drop
       // rules in mx-gameplay ("`drops` では表現できない"). The deterministic
       // half — gravel yields gravel — is what belongs here.
-      properties: { hardness: 10, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
+      properties: { hardness: 0.6, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
     },
   },
   {
@@ -196,11 +194,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         // `validSpawnSurface` had no probe in `MIRROR_SPECS`. It has one now.
         validSpawnSurface: false,
       },
-      // CORRECTED. hardness was 2 — vanilla's float — which put a tree trunk
-      // BELOW the default 8 and so made a log softer than dirt. The reference
-      // has 35, above cobblestone. The direction of the error is the reason the
-      // whole column was re-derived rather than spot-fixed.
-      properties: { hardness: 35, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
+      properties: { hardness: 2, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
     },
   },
   {
@@ -220,7 +214,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // RNG adds the saplings.
       properties: {
         opacity: 'transparentSolid',
-        hardness: 3,
+        hardness: 0.2,
         footstepMaterial: 'wood',
         // DECLARED DIVERGENCE, kept. `shears` is not a category the reference's
         // `isEffectiveTool` (`block-utils.ts:32-63`) knows — it has only
@@ -253,7 +247,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         renderKind: 'fluid',
         lightEmission: 15,
         contactDamage: 4,
-        hardness: 0,
+        hardness: 100,
         friction: 0,
         drops: DROPS_NOTHING,
       },
@@ -267,7 +261,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // `PLANKS` is 35 in the reference with the comment "Vanilla planks 2.0 =
       // wood (35 on this scale), not stone-soft" — the reference wrote down the
       // exact mistake this row used to make.
-      properties: { hardness: 35, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
+      properties: { hardness: 2, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
     },
   },
   {
@@ -281,7 +275,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // ores are modelled separately by `silkTouchItem` in block-harvest.
       properties: {
         opacity: 'transparentSolid',
-        hardness: 4,
+        hardness: 0.3,
         footstepMaterial: 'stone',
         drops: { ...DEFAULT_BLOCK_DROP, requiresSilkTouch: true },
       },
@@ -310,7 +304,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         // one-level gap from glowstone is the reason `lightEmission` is a number
         // and not the `emissive: boolean` the design contract asked for.
         lightEmission: 14,
-        hardness: 1,
+        hardness: 0,
         friction: 0.1,
         // `block-support.ts:23` puts TORCH in the sensitive set and :75-89 gives
         // it NO entry, so the reference answers it with the negative list. The
@@ -331,7 +325,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       type: 'glowstone',
       properties: {
         lightEmission: 15,
-        hardness: 4,
+        hardness: 0.3,
         footstepMaterial: 'stone',
         // NOTE: `count: 2` is kernel's and diverges from the reference's
         // `BLOCK_BASE_DROP_COUNT` (`block-service.config.ts:204-215`), which
@@ -375,9 +369,6 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     //   note on that row already says the damage is done silently because the
     //   flag defaults the wrong way for anything that is not a plain cube.
     //
-    //   `hardness` — 55 in the reference, not the default 8. A piston is
-    //   furnace-tier, and 8 made it as soft as dirt.
-    //
     // The lesson recorded rather than the fix: a row that states nothing is
     // only honest when the block really is a plain cube, and "I did not check"
     // and "I checked and there was nothing to say" are written identically.
@@ -387,7 +378,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'piston',
       capabilities: { validSpawnSurface: false },
-      properties: { hardness: 55, footstepMaterial: 'stone' },
+      properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
@@ -407,7 +398,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // an infinite bare-handed cobblestone supply from any stone wall. Flagged
       // rather than silently matched, since it is the one row in this file
       // where kernel is deliberately STRICTER than its source.
-      properties: { hardness: 35, friction: 0.8, harvestTool: NEEDS_WOODEN_PICKAXE, footstepMaterial: 'stone' },
+      properties: { hardness: 2, friction: 0.8, harvestTool: NEEDS_WOODEN_PICKAXE, footstepMaterial: 'stone' },
     },
   },
 ]

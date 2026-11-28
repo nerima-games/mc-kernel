@@ -27,6 +27,7 @@ export const NEEDS_DIAMOND_PICKAXE = {
 /** Category-only requirements: faster with the named tool, but not gated. */
 export const FASTER_WITH_SHOVEL = { category: 'shovel', minTier: 'none' } as const
 export const FASTER_WITH_AXE = { category: 'axe', minTier: 'none' } as const
+export const FASTER_WITH_PICKAXE = { category: 'pickaxe', minTier: 'none' } as const
 export const FASTER_WITH_SHEARS = { category: 'shears', minTier: 'none' } as const
 
 /** Shared capabilities for the small surface plants. */

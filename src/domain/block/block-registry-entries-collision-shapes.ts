@@ -33,13 +33,14 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
       },
       properties: {
         // `cactusBlockProperties` (`blocks.config.flora.ts:9-15`): solid AND
-        // transparent, hardness 8, friction 0.6 — the only block in the flora
+        // transparent, friction 0.6 — the only block in the flora
         // config that is not `plantBlockProperties`.
         opacity: 'transparentSolid',
         collisionShape: 'cactus', // block-collision-predicates.ts:136
         renderKind: 'cactus', // plant-mesh.ts:30
         contactDamage: 1, // environment-hazard.config.ts:26 (`CACTUS_DAMAGE`)
-        supportRule: NEEDS_SAND_OR_CACTUS, // block-support.ts:83
+        supportRule: NEEDS_SAND_OR_CACTUS,
+        hardness: 0.4, // block-support.ts:83
       },
     },
   },
@@ -62,9 +63,9 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
         collisionShape: 'pressurePlate', // block-collision-predicates.ts:137
         // harvestable-blocks.ts:16-17 lists PRESSURE_PLATE in
         // WOODEN_PICKAXE_HARVESTABLE_BLOCKS — a tier GATE, so bare hands yield
-        // nothing. hardness 5: blocks.config.crafted.ts.
+        // nothing.
         harvestTool: NEEDS_WOODEN_PICKAXE,
-        hardness: 5,
+        hardness: 0.5,
         footstepMaterial: 'stone',
         supportRule: NEEDS_ANY_SUPPORT, // block-support.ts:26, no entry at :75-89
       },
@@ -95,7 +96,7 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
         opacity: 'transparentSolid', // transparency: true in blocks.config.crafted.ts
         collisionShape: 'slab', // block-collision-predicates.ts:56-59, applied at :138
         harvestTool: NEEDS_WOODEN_PICKAXE, // harvestable-blocks.ts:18
-        hardness: 25,
+        hardness: 2,
         footstepMaterial: 'stone',
       },
     },

@@ -3,7 +3,7 @@ import { BlockId } from './block-registry-types.js'
 import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
 import { DEFAULT_BLOCK_DROP } from './block-harvest-data.js'
 import { NEEDS_ANY_SUPPORT } from './block-support-data.js'
-import { DROPS_NOTHING, NEEDS_FARMLAND, NEEDS_SOUL_SAND } from './block-registry-rules.js'
+import { DROPS_NOTHING, NEEDS_FARMLAND, NEEDS_SOUL_SAND, FASTER_WITH_PICKAXE } from './block-registry-rules.js'
 
 export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntryInput> = [
   // ---------------------------------------------------------------------------
@@ -151,7 +151,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       properties: {
         opacity: 'transparentSolid',
         lightEmission: 7,
-        hardness: 1,
+        hardness: 0,
         friction: 0.1,
         supportRule: NEEDS_ANY_SUPPORT, // block-support.ts:24, no entry at :75-89
       },
@@ -162,7 +162,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'lever',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 5, footstepMaterial: 'stone' },
+      properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone' },
     },
   },
   {
@@ -170,7 +170,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'stone_button',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 5, footstepMaterial: 'stone' },
+      properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
@@ -178,28 +178,28 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'repeater',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 35, footstepMaterial: 'stone' },
+      properties: { opacity: 'transparentSolid', hardness: 0, footstepMaterial: 'stone' },
     },
   },
-  { id: BlockId(79), definition: { type: 'redstone_lamp', properties: { hardness: 10, footstepMaterial: 'stone' } } },
+  { id: BlockId(79), definition: { type: 'redstone_lamp', properties: { hardness: 0.3, footstepMaterial: 'stone' } } },
   {
     id: BlockId(80),
     definition: {
       type: 'redstone_lamp_lit',
       properties: {
         lightEmission: 15,
-        hardness: 10,
+        hardness: 0.3,
         footstepMaterial: 'stone',
         drops: { ...DEFAULT_BLOCK_DROP, item: 'redstone_lamp' },
       },
     },
   },
-  { id: BlockId(81), definition: { type: 'observer', properties: { hardness: 55, footstepMaterial: 'stone' } } },
-  { id: BlockId(82), definition: { type: 'comparator', properties: { hardness: 5, footstepMaterial: 'stone' } } },
-  { id: BlockId(83), definition: { type: 'dispenser', properties: { hardness: 60, footstepMaterial: 'stone' } } },
-  { id: BlockId(84), definition: { type: 'hopper', properties: { hardness: 55, footstepMaterial: 'stone' } } },
+  { id: BlockId(81), definition: { type: 'observer', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(82), definition: { type: 'comparator', properties: { hardness: 0, footstepMaterial: 'stone' } } },
+  { id: BlockId(83), definition: { type: 'dispenser', properties: { hardness: 3.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(84), definition: { type: 'hopper', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
   {
     id: BlockId(85),
-    definition: { type: 'piston_head', properties: { hardness: 1, footstepMaterial: 'stone', drops: DROPS_NOTHING } },
+    definition: { type: 'piston_head', properties: { hardness: 1.5, footstepMaterial: 'stone', drops: DROPS_NOTHING, harvestTool: FASTER_WITH_PICKAXE } },
   },
 ]
