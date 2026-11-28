@@ -65,7 +65,7 @@ const expectPropertyFailure = (
 }
 
 const TORCH_LIGHT_LEVEL = 14
-const DEFAULT_HARDNESS = 8
+const DEFAULT_HARDNESS = 1.5
 const NO_PROPERTIES = 0
 const EXPECTED_LIGHT_LEVEL_MINIMUM = 0
 const EXPECTED_LIGHT_LEVEL_MAXIMUM = 15
@@ -503,6 +503,17 @@ describe('light level branding', () => {
     }
     const normalized = resultValue(normalizeBlockRegistryEntry(withProperties))
     expect(normalized.definition.properties?.friction).toBe(0.6)
+
+    // The trusted-literal path leaves an omitted hardness absent, so it
+    // resolves to the default; an explicit one is kept.
+    const trusted = normalizeRegistryEntry(withProperties)
+    expect(trusted.definition.properties).toStrictEqual({ friction: 0.6 })
+    expect(trusted.definition.properties).not.toHaveProperty('hardness')
+    const withHardness: BlockRegistryEntryInput = {
+      id: BlockId(1),
+      definition: { type: 'stone', properties: { hardness: 1.5 } },
+    }
+    expect(normalizeRegistryEntry(withHardness).definition.properties).toStrictEqual({ hardness: 1.5 })
   })
 
   it('fills a default when friction is omitted from the overrides', () => {

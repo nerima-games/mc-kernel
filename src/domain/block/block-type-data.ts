@@ -80,9 +80,10 @@ export const BLOCK_TYPES = [
   // Everything below arrived in ONE change, and the grouping is by the
   // Reference FILE that defines each block's properties rather than by theme.
   // That is deliberate: `blocks.config.{terrain,ores,crafted,end,flora}.ts` are
-  // The tables that actually carry `hardness` / `friction` / `transparency` /
-  // `emissive`, so a group here is a group whose values came out of one place
-  // And can be re-checked against it in one read.
+  // The tables that carry `friction` / `transparency` / `emissive`, so a group
+  // Here is a group whose values came out of one place and can be re-checked
+  // Against it in one read. (`hardness` no longer comes from those files; see
+  // The note at the End group.)
   //
   // Capabilities did NOT come from those files. Each flag was read out of the
   // Membership table that owns it (`PASSABLE_BLOCK_IDS`, `NON_SUFFOCATING_BLOCKS`,
@@ -191,11 +192,9 @@ export const BLOCK_TYPES = [
   // Kernel and two in the reference. `collisionShape: 'slab'` is therefore a
   // Value with a closed two-member table behind it rather than a single case.
   //
-  // READ `./block-registry` BEFORE TRUSTING THE `hardness` COLUMN HERE. This is
-  // The one reference file whose hardness values are NOT on the 0-100 scale the
-  // Other four use; the divergence is the reference's, is transcribed rather
-  // Than silently converted, and is documented at the group in the registry and
-  // In `historical design audit` §4.5.2.
+  // Every `hardness` value, here and in the other groups, is the vanilla
+  // Java-edition destroy time from the pinned minecraft-data file named in
+  // `scripts/generate-block-hardness.ts`; see `historical design audit` §4.5.4.
   'end_stone',
   'end_portal_frame',
   'end_portal_frame_filled',

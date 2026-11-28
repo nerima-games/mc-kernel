@@ -3,7 +3,7 @@ import { BlockId } from './block-registry-types.js'
 import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
 import { DEFAULT_BLOCK_DROP } from './block-harvest-data.js'
 import { NEEDS_ANY_SUPPORT } from './block-support-data.js'
-import { SURFACE_PLANT_CAPABILITIES, PLANT_PROPERTIES, DROPS_NOTHING, NEEDS_PLANTABLE_GROUND, NEEDS_SUGAR_CANE_GROUND, NEEDS_WATER } from './block-registry-rules.js'
+import { SURFACE_PLANT_CAPABILITIES, PLANT_PROPERTIES, DROPS_NOTHING, NEEDS_PLANTABLE_GROUND, NEEDS_SUGAR_CANE_GROUND, NEEDS_WATER, FASTER_WITH_AXE, FASTER_WITH_PICKAXE } from './block-registry-rules.js'
 
 export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
   // -------------------------------------------------------------------------
@@ -53,8 +53,8 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         suffocates: false, // environment-hazard.config.ts:63 (`NON_SUFFOCATING_BLOCKS`)
         validSpawnSurface: false, // spawn-selection-search.ts:46
       },
-      // hardness 4 / friction 0.6: blocks.config.crafted.ts (`block:ladder`).
-      properties: { opacity: 'transparentSolid', collisionShape: 'none', hardness: 4, footstepMaterial: 'wood' },
+      // friction 0.6: blocks.config.crafted.ts (`block:ladder`).
+      properties: { opacity: 'transparentSolid', collisionShape: 'none', hardness: 0.4, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -84,7 +84,7 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         opacity: 'transparentSolid',
         collisionShape: 'none',
         movementDrag: 0.75,
-        // hardness 4 / friction 0.2: blocks.config.crafted.ts (`block:cobweb`).
+        // friction 0.2: blocks.config.crafted.ts (`block:cobweb`).
         hardness: 4,
         friction: 0.2,
         // `INVENTORY_DROP_OVERRIDES` maps COBWEB -> STRING
@@ -313,10 +313,11 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         collisionShape: 'none',
         renderKind: 'rail', // plant-mesh.ts:32
         railKind: 'normal', // block-collision-predicates.ts:184-195 (`isOnRail`)
-        // hardness 7 / friction 0.6: blocks.config.crafted.ts (`block:rail`).
-        hardness: 7,
+        // friction 0.6: blocks.config.crafted.ts (`block:rail`).
+        hardness: 0.7,
         footstepMaterial: 'stone',
-        supportRule: NEEDS_ANY_SUPPORT, // block-support.ts:27, no entry at :75-89
+        supportRule: NEEDS_ANY_SUPPORT,
+        harvestTool: FASTER_WITH_PICKAXE, // block-support.ts:27, no entry at :75-89
       },
     },
   },
@@ -339,9 +340,10 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         collisionShape: 'none',
         renderKind: 'rail', // plant-mesh.ts:33
         railKind: 'powered', // block-collision-predicates.ts:197-201
-        hardness: 7,
+        hardness: 0.7,
         footstepMaterial: 'stone',
-        supportRule: NEEDS_ANY_SUPPORT, // block-support.ts:28, no entry at :75-89
+        supportRule: NEEDS_ANY_SUPPORT,
+        harvestTool: FASTER_WITH_PICKAXE, // block-support.ts:28, no entry at :75-89
       },
     },
   },

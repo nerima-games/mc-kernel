@@ -70,7 +70,7 @@ export const LightLevelCandidate: Brand.Constructor<LightLevelCandidate> = Brand
       : `LightLevelCandidate must not be NaN, received ${describeUnknown(value)}`,
 )
 
-/** Mining resistance. `-1` is the explicit unbreakable sentinel. */
+/** Vanilla destroy time as a float. `-1` is the explicit unbreakable sentinel. */
 export type BlockHardness = number & Brand.Brand<'BlockHardness'>
 export const BlockHardness: Brand.Constructor<BlockHardness> = Brand.make<BlockHardness>(
   (value) =>
@@ -146,7 +146,14 @@ export type BlockProperties = {
   readonly renderKind: RenderKind
   /** Sound material selected by the gameplay footstep rule. */
   readonly footstepMaterial: FootstepMaterial
-  /** Reference-scale break-time base; -1 is the explicit unbreakable sentinel. */
+  /**
+   * Vanilla Java-edition destroy time as a float: `0` breaks instantly, `-1`
+   * is unbreakable (`UNBREAKABLE_HARDNESS`), and every other value is the
+   * vanilla destroy time (stone 1.5, obsidian 50). Values come from the pinned
+   * minecraft-data file named in `scripts/generate-block-hardness.ts`, which
+   * also writes the fixture the registry is tested against. Fluids carry the
+   * source's 100 and are not special-cased.
+   */
   readonly hardness: BlockHardness
   /** Surface friction, 0..1. */
   readonly friction: BlockFriction
@@ -181,7 +188,7 @@ export const BLOCK_PROPERTY_DEFAULTS: BlockProperties = {
   collisionShape: 'full',
   renderKind: 'cube',
   footstepMaterial: 'default',
-  hardness: BlockHardness(8),
+  hardness: BlockHardness(1.5),
   friction: BlockFriction(0.6),
   blastResistance: BlockBlastResistance(0),
   contactDamage: BlockContactDamage(0),
@@ -196,7 +203,7 @@ export const BLOCK_PROPERTY_DEFAULTS: BlockProperties = {
 /** A property key in the resolved table. */
 export type BlockPropertyName = keyof BlockProperties
 
-/** Reference-scale hardness sentinel for blocks that cannot be mined. */
+/** Vanilla destroy-time sentinel for blocks that cannot be mined. */
 export const UNBREAKABLE_HARDNESS = -1
 
 /** Iteration order is the declaration order of `BLOCK_PROPERTY_DEFAULTS`. */
