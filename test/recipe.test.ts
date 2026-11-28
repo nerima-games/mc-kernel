@@ -1056,6 +1056,39 @@ describe("vanilla recipe data", () => {
       1,
     );
     expectShapelessVanillaRecipe("minecraft:black_dye", ["ink_sac"], "black_dye", 1);
+    expectShapedVanillaRecipe("minecraft:arrow", 1, 3, ["flint", "stick", "feather"], "arrow", 4);
+    expectShapedVanillaRecipe(
+      "minecraft:glass-bottle",
+      3,
+      2,
+      ["glass", undefined, "glass", undefined, "glass", undefined],
+      "glass_bottle",
+      3,
+    );
+    expectShapedVanillaRecipe(
+      "minecraft:golden-apple",
+      3,
+      3,
+      ["gold_ingot", "gold_ingot", "gold_ingot", "gold_ingot", "apple", "gold_ingot", "gold_ingot", "gold_ingot", "gold_ingot"],
+      "golden_apple",
+      1,
+    );
+    expectShapedVanillaRecipe(
+      "minecraft:powered-rail",
+      3,
+      3,
+      ["gold_ingot", undefined, "gold_ingot", "gold_ingot", "stick", "gold_ingot", "gold_ingot", "redstone_dust", "gold_ingot"],
+      "powered_rail",
+      6,
+    );
+    expectShapedVanillaRecipe(
+      "minecraft:shield",
+      3,
+      3,
+      ["oak_planks", "iron_ingot", "oak_planks", "oak_planks", "oak_planks", "oak_planks", undefined, "oak_planks", undefined],
+      "shield",
+      1,
+    );
 
     const torch = vanillaRecipeById("minecraft:torch");
     if (torch._tag !== "Shaped") throw new Error("Expected a shaped torch recipe");
