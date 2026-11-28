@@ -7,10 +7,12 @@ import {
   DataPackResourcePath,
   dataPackLayer,
   dataPackLayerFromUnknown,
+  dataPackIdCollisions,
   dataPackLayerFromUnknownWithId,
   dataPackResourcePath,
   mapDataPackLayer,
   selectDataPackRegistry,
+  selectDataPackRegistryChecked,
   type DataPackLayer,
   type DataPackRegistryFailure,
 } from "../src/domain/world/data-pack-registry";
@@ -460,6 +462,80 @@ describe("data-pack registry", () => {
     expect(
       equalPrioritySelected.get(NamespacedResourceLocation("example:regular")),
     ).toBe("second");
+  });
+
+  describe("same-priority id collisions", () => {
+    const layer = (pack: string, priority: number, ids: ReadonlyArray<string>, format = 107.1) =>
+      resultValue(dataPackLayerFromRaw({
+        pack,
+        format,
+        priority,
+        entries: ids.map((id) => ({ id, value: `${pack}/${id}` })),
+      }));
+    const format = resultValue(DataPackFormat(107.1));
+    const id = (value: string) => NamespacedResourceLocation(value);
+
+    it("reports an id that two layers define at one priority, in layer order", () => {
+      const first = layer("example:first", 1, ["example:regular", "example:only-first"]);
+      const second = layer("example:second", 1, ["example:regular", "example:only-second"]);
+
+      const collisions = dataPackIdCollisions([first, second], format);
+
+      expect(collisions).toEqual([
+        { id: id("example:regular"), priority: 1, packs: [id("example:first"), id("example:second")] },
+      ]);
+    });
+
+    it("does not report a higher priority overriding a lower one", () => {
+      const base = layer("example:base", 0, ["example:regular"]);
+      const higher = layer("example:higher", 2, ["example:regular"]);
+
+      expect(dataPackIdCollisions([base, higher], format)).toEqual([]);
+      expect(resultValue(selectDataPackRegistryChecked([base, higher], format)).get(id("example:regular")))
+        .toBe("example:higher/example:regular");
+    });
+
+    it("ignores layers of another format and different ids at one priority", () => {
+      const current = layer("example:current", 1, ["example:regular"]);
+      const otherFormat = layer("example:other-format", 1, ["example:regular"], 107);
+      const otherId = layer("example:other-id", 1, ["example:other"]);
+
+      expect(dataPackIdCollisions([current, otherFormat, otherId], format)).toEqual([]);
+    });
+
+    it("reports a collision that a higher-priority layer masks, and every id separately", () => {
+      const a = layer("example:a", 1, ["example:x", "example:y"]);
+      const b = layer("example:b", 1, ["example:x", "example:y"]);
+      const top = layer("example:top", 5, ["example:x"]);
+
+      expect(dataPackIdCollisions([a, b, top], format).map((collision) => collision.id)).toEqual([
+        id("example:x"),
+        id("example:y"),
+      ]);
+    });
+
+    it("reports a pack that is passed twice at the same priority", () => {
+      const pack = layer("example:twice", 1, ["example:regular"]);
+
+      expect(dataPackIdCollisions([pack, pack], format)).toEqual([
+        { id: id("example:regular"), priority: 1, packs: [id("example:twice"), id("example:twice")] },
+      ]);
+    });
+
+    it("returns the unchecked map when nothing collides and fails closed when something does", () => {
+      const base = layer("example:base", 0, ["example:regular", "example:other"]);
+      const higher = layer("example:higher", 1, ["example:regular"]);
+      expect(resultValue(selectDataPackRegistryChecked([base, higher], format)))
+        .toEqual(selectDataPackRegistry([base, higher], format));
+
+      const clash = layer("example:clash", 1, ["example:regular"]);
+      const failed = selectDataPackRegistryChecked([base, higher, clash], format);
+      if (Result.isSuccess(failed)) throw new Error("Expected a collision failure");
+      expect(failed.failure).toMatchObject({
+        _tag: "DataPackIdCollisionFailure",
+        collisions: [{ id: id("example:regular"), priority: 1, packs: [id("example:higher"), id("example:clash")] }],
+      });
+    });
   });
 
   it("maps registry ids to vanilla data paths", () => {
