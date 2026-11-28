@@ -1,5 +1,25 @@
 # @nerima-games/mc-kernel
 
+## 0.18.0
+
+### Minor Changes
+
+- Add `dataPackIdCollisions` and `selectDataPackRegistryChecked`, which report or reject an id that two layers of one format define at the same priority. `selectDataPackRegistry` is unchanged and still resolves such an id by layer order.
+
+- Add the blank `map` item, appended to `ITEM_TYPES` with the next permanent id and the vanilla stack limit of 64, and register the vanilla `minecraft:map` crafting recipe (eight paper around a compass).
+
+- Add the `minecraft:awkward_and_glowstone_to_healing` brewing recipe (awkward potion and glowstone dust brew a potion of healing). The melon-slice route stays, so `VANILLA_BREWING_RECIPES` has nine recipes.
+
+- Register the vanilla arrow, glass bottle, golden apple, powered rail and shield crafting recipes in `VANILLA_CRAFTING_RECIPES`.
+
+- Change the meaning of the block property `hardness` from the hand-made 0-100 reference scale to the vanilla Java Edition destroy time as a float (stone 1.5, dirt 0.5, obsidian 50). The values are generated from pinned upstream files (PrismarineJS/minecraft-data 26.1 for hardness, misode/mcmeta for the `mineable/*` tags) by `pnpm generate:block-hardness`, and a test compares every registered block with the generated fixture. This is breaking for consumers that read `hardness`:
+  
+  - Consumers that computed break time from the old scale must drop their rescaling and use the vanilla formula directly.
+  - `BLOCK_PROPERTY_DEFAULTS.hardness` is now `1.5` (was `8`).
+  - Unbreakable blocks (`bedrock`, `end_portal_frame`, `end_portal_frame_filled`, `end_portal`, `nether_portal`, `end_gateway`) are now `-1` (`UNBREAKABLE_HARDNESS`) instead of 100, 9000 or 0. `water` and `lava` carry the source value 100.
+  - `harvestTool.category` is now set for many blocks that had `'none'`, taken from the `mineable/*` tags (`chest` is now `'axe'`). `minTier` is unchanged. An existing category is never overridden: `oak_leaves` stays `'shears'` although the vanilla tag says hoe.
+  - Consumers that treated `hardness` as explosion resistance (mc-host-web) must read `blastResistance`. Consumers that compared `hardness` with the 100 or 9000 sentinels (mc-sim) must test `hardness < 0`.
+
 ## 0.17.0
 
 ### Minor Changes
