@@ -742,6 +742,13 @@ export const VANILLA_CRAFTING_RECIPES: RecipeTable = [
     CRAFTING_TABLE_OPTIONS,
   ),
   shapedRecipe(
+    'minecraft:map',
+    ['PPP', 'PCP', 'PPP'],
+    { P: 'paper', C: 'compass' },
+    canonicalStack('map', 1),
+    CRAFTING_TABLE_OPTIONS,
+  ),
+  shapedRecipe(
     'minecraft:shield',
     ['PIP', 'PPP', ' P '],
     { P: 'oak_planks', I: 'iron_ingot' },

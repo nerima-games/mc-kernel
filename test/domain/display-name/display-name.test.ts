@@ -97,6 +97,13 @@ describe('display names', () => {
     expect(japaneseNameMethodForId('bookshelf')).toBe('common')
   })
 
+  it('names the blank map apart from the filled map', () => {
+    expect(englishDisplayNameForId('map')).toBe('Map')
+    expect(japaneseDisplayNameForId('map')).toBe('白紙の地図')
+    expect(japaneseNameMethodForId('map')).toBe('common')
+    expect(japaneseDisplayNameForId('filled_map')).toBe('内容入り地図')
+  })
+
   it('uses the pinned English and Japanese names for the redstone variants', () => {
     expect(englishDisplayNameForId('sticky_piston')).toBe('Sticky Piston')
     expect(japaneseDisplayNameForId('sticky_piston')).toBe('粘着ピストン')

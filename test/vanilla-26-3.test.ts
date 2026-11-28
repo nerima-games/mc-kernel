@@ -103,8 +103,8 @@ describe('Minecraft Java Edition 26.3 V-1 golden', () => {
       return recipeExtensions.has(id) || golden.recipe[id] !== undefined
     })).toBe(true)
     expect(BLOCK_TYPES).toHaveLength(128)
-    expect(ITEM_TYPES).toHaveLength(310)
-    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(123)
+    expect(ITEM_TYPES).toHaveLength(311)
+    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(124)
   })
 
   it('keeps conformance catalog counts aligned with the exposed tables', () => {

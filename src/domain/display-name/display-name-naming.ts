@@ -231,6 +231,7 @@ const JAPANESE_NAME_TRANSLATIONS: Readonly<Record<DisplayNameId, JapaneseNameTra
   lime_dye: { name: "黄緑色の染料", method: 'common' },
   magenta_banner: { name: "赤紫色の旗", method: 'common' },
   magenta_dye: { name: "赤紫色の染料", method: 'common' },
+  map: { name: "白紙の地図", method: 'common' },
   melon_slice: { name: "メロンの薄切り", method: 'common' },
   minecart: { name: "鉱山のトロッコ", method: 'common' },
   mushroom_stew: { name: "きのこシチュー", method: 'common' },

@@ -1089,6 +1089,14 @@ describe("vanilla recipe data", () => {
       "shield",
       1,
     );
+    expectShapedVanillaRecipe(
+      "minecraft:map",
+      3,
+      3,
+      ["paper", "paper", "paper", "paper", "compass", "paper", "paper", "paper", "paper"],
+      "map",
+      1,
+    );
 
     const torch = vanillaRecipeById("minecraft:torch");
     if (torch._tag !== "Shaped") throw new Error("Expected a shaped torch recipe");
