@@ -314,9 +314,12 @@ type DisplayReading = string & Brand.Brand<"DisplayReading"> // hiragana reading
 type DisplayNames = Readonly<{ en: DisplayName; ja: DisplayName; jaReading?: DisplayReading }>
 const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>>
 const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>>
+const STATUS_EFFECT_DISPLAY_NAMES: Readonly<Record<StatusEffectName, DisplayNames>>
 ```
 
 `jaReading` は検索用の読み仮名で、省略できる欄である。読みを持つ項目だけがこの欄を持ち、持たない項目は従来どおり `{ en, ja }` のままである。
+
+`STATUS_EFFECT_DISPLAY_NAMES` は 40 の状態効果すべての `en` / `ja` を持つ。70 §X10 の 10 効果は同表の日本語名で、残りは vanilla の `ja_jp` に合わせる。`getDisplayName` の要求の型は変えていないので、効果の名前はこの表から直接引く。
 
 英語名はIDをアンダースコアで単語に分け、各単語の先頭を大文字にして空白でつなぐ。
 語順や略語を調整するIDだけ、ソース内の上書き表で整える。

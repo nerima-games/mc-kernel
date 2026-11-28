@@ -1990,6 +1990,9 @@ describe("public API surface", () => {
         expect(displayName.BLOCK_DISPLAY_NAMES).toBe(
           packageRoot.BLOCK_DISPLAY_NAMES,
         );
+        expect(displayName.STATUS_EFFECT_DISPLAY_NAMES).toBe(
+          packageRoot.STATUS_EFFECT_DISPLAY_NAMES,
+        );
       }),
     ));
 
