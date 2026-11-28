@@ -6,13 +6,14 @@ import {
   englishDisplayNameForId,
   japaneseDisplayNameForId,
   japaneseNameMethodForId,
+  japaneseReadingForId,
 } from '../../../src/domain/display-name/display-name-naming.js'
 
 const ALLOWED_SHARED_NAME_IDS = [
   'amethyst_block', 'andesite', 'anvil', 'bed', 'bookshelf', 'brewing_stand',
   'brown_mushroom', 'cactus', 'calcite', 'cauldron', 'chest',
   'chorus_flower', 'chorus_plant', 'coal_block', 'coal_ore', 'cobblestone',
-  'comparator', 'copper_ore', 'crafting_table', 'dandelion', 'deepslate', 'deepslate_coal_ore',
+  'comparator', 'copper_block', 'copper_ore', 'crafting_table', 'dandelion', 'deepslate', 'deepslate_coal_ore',
   'deepslate_copper_ore', 'deepslate_diamond_ore', 'deepslate_emerald_ore', 'deepslate_gold_ore', 'deepslate_iron_ore', 'deepslate_lapis_ore',
   'deepslate_redstone_ore', 'diamond_block', 'diamond_ore', 'diorite', 'dirt',
   'dispenser', 'door', 'dragon_egg', 'dropper', 'emerald_block',
@@ -95,6 +96,34 @@ describe('display names', () => {
     expect(englishDisplayNameForId('bookshelf')).toBe('Bookshelf')
     expect(japaneseDisplayNameForId('bookshelf')).toBe('本棚')
     expect(japaneseNameMethodForId('bookshelf')).toBe('common')
+  })
+
+  it('names the copper block as an item and a block and the slime ball as an item', () => {
+    expect(kernel.ITEM_DISPLAY_NAMES.copper_block).toMatchObject({ en: 'Copper Block', ja: '銅ブロック' })
+    expect(kernel.BLOCK_DISPLAY_NAMES.copper_block).toEqual(kernel.ITEM_DISPLAY_NAMES.copper_block)
+    expect(japaneseNameMethodForId('copper_block')).toBe('common')
+    expect(kernel.ITEM_DISPLAY_NAMES.slime_ball).toMatchObject({ en: 'Slime Ball', ja: 'スライムボール' })
+    expect(japaneseNameMethodForId('slime_ball')).toBe('katakana')
+  })
+
+  it('carries a hiragana reading only for the entries that have one', () => {
+    expect(kernel.ITEM_DISPLAY_NAMES.copper_block.jaReading).toBe('どうぶろっく')
+    expect(kernel.ITEM_DISPLAY_NAMES.slime_ball.jaReading).toBe('すらいむぼーる')
+    expect(kernel.ITEM_DISPLAY_NAMES.copper_ingot.jaReading).toBe('どういんごっと')
+    expect(kernel.ITEM_DISPLAY_NAMES.copper_ore.jaReading).toBe('どうこうせき')
+    // An entry without a reading has no `jaReading` key, so existing `{ en, ja }` equality still holds.
+    expect(kernel.ITEM_DISPLAY_NAMES.stone).toStrictEqual({ en: 'Stone', ja: '石' })
+    expect(japaneseReadingForId('stone')).toBeUndefined()
+  })
+
+  it('writes every reading in hiragana and prolonged-sound marks only', () => {
+    const ids: ReadonlyArray<kernel.ItemType | kernel.BlockType> = [...kernel.ITEM_TYPES, ...kernel.BLOCK_TYPES]
+    const withReading = ids.filter((id) => japaneseReadingForId(id) !== undefined)
+
+    expect(withReading.length).toBeGreaterThan(0)
+    for (const id of withReading) {
+      expect(/^[\p{Script=Hiragana}\u30FC]+$/u.test(japaneseReadingForId(id) ?? ''), id).toBe(true)
+    }
   })
 
   it('names the blank map apart from the filled map', () => {

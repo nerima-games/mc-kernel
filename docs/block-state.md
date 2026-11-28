@@ -2,13 +2,13 @@
 
 ## Scope
 
-`mc-kernel` implements the per-cell state codec for all 128 current block types without changing existing `BlockId` values. Consumers can pair each ID cell with one `EncodedBlockState` value in a parallel buffer at the same cell index. The encoded value contains state only, not a block ID; this target storage pairing leaves the current chunk `BlockState` ID buffer unchanged. The vanilla reference is Java Edition 26.3: the crosswalk source is `test/golden/vanilla-block.json`, the Java block-state roster that `pnpm golden:fetch` fetches and verifies (see [conformance.md](./conformance.md)) and `test/vanilla-26-3.test.ts` pins. The [Minecraft Wiki Block states table](https://minecraft.wiki/w/Block_state) is the readable cross-check. Kernel-only names are mapped to a representative vanilla block in the table below.
+`mc-kernel` implements the per-cell state codec for all 129 current block types without changing existing `BlockId` values. Consumers can pair each ID cell with one `EncodedBlockState` value in a parallel buffer at the same cell index. The encoded value contains state only, not a block ID; this target storage pairing leaves the current chunk `BlockState` ID buffer unchanged. The vanilla reference is Java Edition 26.3: the crosswalk source is `test/golden/vanilla-block.json`, the Java block-state roster that `pnpm golden:fetch` fetches and verifies (see [conformance.md](./conformance.md)) and `test/vanilla-26-3.test.ts` pins. The [Minecraft Wiki Block states table](https://minecraft.wiki/w/Block_state) is the readable cross-check. Kernel-only names are mapped to a representative vanilla block in the table below.
 
-The vocabulary includes a property when it changes gameplay, rendering, redstone behavior, or world generation for one of the 128 kernel block types. It contains 40 vanilla property names after the ID-backed exclusions below. The six directional boolean/connection properties (`down`, `east`, `north`, `south`, `up`, `west`) share the API field `connections`; redstone wire uses `none`, `side`, or `up` for its four horizontal directions, while fire and chorus plant use booleans. The `power` property is a numeric signal level from 0 through 15 and remains distinct from boolean `powered`.
+The vocabulary includes a property when it changes gameplay, rendering, redstone behavior, or world generation for one of the 129 kernel block types. It contains 40 vanilla property names after the ID-backed exclusions below. The six directional boolean/connection properties (`down`, `east`, `north`, `south`, `up`, `west`) share the API field `connections`; redstone wire uses `none`, `side`, or `up` for its four horizontal directions, while fire and chorus plant use booleans. The `power` property is a numeric signal level from 0 through 15 and remains distinct from boolean `powered`.
 
-All properties in the vanilla-state column are represented by codec state or by the exact ID-backed cases listed in “Excluded properties”. After those exclusions, 61 kernel types have encoded state and 67 accept only the empty state. `—` means the vanilla block has no block-state properties. The kernel `end_crystal` type is an extension for a vanilla entity and has no vanilla block-state row. Other vanilla blocks are outside this crosswalk because the kernel has no corresponding block type.
+All properties in the vanilla-state column are represented by codec state or by the exact ID-backed cases listed in “Excluded properties”. After those exclusions, 61 kernel types have encoded state and 68 accept only the empty state. `—` means the vanilla block has no block-state properties. The kernel `end_crystal` type is an extension for a vanilla entity and has no vanilla block-state row. Other vanilla blocks are outside this crosswalk because the kernel has no corresponding block type.
 
-## Complete 128-type crosswalk
+## Complete 129-type crosswalk
 
 Each state is shown as `property=allowed-values (default value)`. ID-fixed properties instead show `property=fixed-value (ID-fixed; vanilla default value)`. Numeric ranges are inclusive. For aliased types, the vanilla name is the representative whose shared block-state schema is used.
 
@@ -142,6 +142,7 @@ Each state is shown as `property=allowed-values (default value)`. ID-fixed prope
 | `bookshelf` | `bookshelf` | — |
 | `sticky_piston` | `sticky_piston` | extended=true/false (default false); facing=north/east/south/west/up/down (default north) |
 | `redstone_wall_torch` | `redstone_wall_torch` | facing=north/south/west/east (default north); lit=true/false (default true) |
+| `copper_block` | `copper_block` | — |
 
 ## Included property vocabulary
 

@@ -301,6 +301,7 @@ describe('every block resolves to a drop or explicitly to nothing', () => {
     ['bookshelf', 'book', 'book'],
     ['sticky_piston', 'sticky_piston', 'sticky_piston'],
     ['redstone_wall_torch', 'redstone_torch', 'redstone_torch'],
+    ['copper_block', 'nothing', 'copper_block'],
   ]
 
   it('covers the registry exactly, so a new block without a decision fails here', () =>
@@ -834,6 +835,7 @@ describe('the rule that keeps a `self` drop honest', () => {
         'writable_book',
         'filled_map',
         'map',
+        'slime_ball',
         'firework_star',
         'firework_rocket',
         'decorated_pot',

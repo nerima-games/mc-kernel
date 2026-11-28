@@ -153,6 +153,8 @@ const VANILLA_PARITY_ITEM_IDS = {
   bookshelf: 308,
   sticky_piston: 309,
   map: 310,
+  copper_block: 311,
+  slime_ball: 312,
 } as const satisfies Readonly<Partial<Record<ItemType, number>>>
 
 const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
@@ -467,6 +469,8 @@ const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
   'bookshelf',
   'sticky_piston',
   'map',
+  'copper_block',
+  'slime_ball',
 ]
 
 /**
@@ -640,6 +644,17 @@ describe('item registry', () => {
     })),
   )
 
+  it('appends the copper block and slime ball after the blank map with the vanilla stack limit of 64', () =>
+    Effect.runPromise(Effect.sync(() => {
+      expect(itemIdOf('copper_block')).toBe(311)
+      expect(itemIdOf('slime_ball')).toBe(312)
+      expect(itemTypeOfId(ItemId(311))).toBe('copper_block')
+      expect(itemTypeOfId(ItemId(312))).toBe('slime_ball')
+      expect(maxStackCountOfItem('copper_block')).toBe(64)
+      expect(maxStackCountOfItem('slime_ball')).toBe(64)
+    })),
+  )
+
   it('appends each brewing item after every pre-existing item', () =>
     Effect.runPromise(Effect.sync(() => {
       expectAppendedItemIds(BREWING_ITEM_IDS)
@@ -771,7 +786,7 @@ describe('item registry', () => {
         })
       }
       for (const [input, id] of [
-        [new Uint8Array([1, 55]), 311],
+        [new Uint8Array([1, 57]), 313],
         [new Uint8Array([0xff, 0xff]), 0xffff],
       ] as const) {
         const expected = {
@@ -890,8 +905,8 @@ describe('item registry', () => {
       expect(isKnownItemId(302)).toBe(true)
       expect(isKnownItemId(303)).toBe(true)
       expect(isKnownItemId(307)).toBe(true)
-      expect(isKnownItemId(310)).toBe(true)
-      expect(isKnownItemId(311)).toBe(false)
+      expect(isKnownItemId(312)).toBe(true)
+      expect(isKnownItemId(313)).toBe(false)
       expect(isKnownItemId(-1)).toBe(false)
       expect(isKnownItemId(1.5)).toBe(false)
     })),

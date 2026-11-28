@@ -51,7 +51,7 @@ const satisfiesSupportRule = (...args: Parameters<typeof satisfiesSupportRuleRes
   resultValue(satisfiesSupportRuleResult(...args))
 
 const UNNAMED_BLOCK_TYPE = BLOCK_TYPES.at(BLOCK_TYPES.length)
-const NON_SENSITIVE_BLOCK_COUNT = 107
+const NON_SENSITIVE_BLOCK_COUNT = 108
 const NO_NAMED_SUPPORTS = 0
 const UNKNOWN_BLOCK_ID = BlockId(200)
 const UNKNOWN_BLOCK_IDS = [UNKNOWN_BLOCK_ID, BlockId(255)]
@@ -386,7 +386,7 @@ describe('the supportRule column across the whole registry', () => {
     })),
   )
 
-  it('the other 107 require nothing below, so an ordinary cube is unaffected', () =>
+  it('the other 108 require nothing below, so an ordinary cube is unaffected', () =>
     Effect.runPromise(Effect.sync(() => {
       const indifferent = BLOCK_TYPES.filter((type) => !isSupportSensitiveBlockId(blockIdOf(type)))
       expect(indifferent.length).toBe(BLOCK_TYPES.length - SUPPORT_SENSITIVE.length)
