@@ -45,7 +45,7 @@ asset 境界として下流所有に固定した。ここでの「解決」は�
 | `opacity` | enum `opaque\|transparentSolid\|fluid` | kernel 実装 | `src/domain/block-properties.ts` |
 | `lightEmission` | number 0–15 | kernel 実装 | `src/domain/block-properties.ts` |
 | `pistonImmovable` | boolean | kernel 実装 | `src/domain/block-capabilities.ts` |
-| `hardness` | number (`-1` sentinel or non-negative reference scale) | kernel 実装 | `src/domain/block-properties.ts`, `src/domain/block-break-speed.ts` |
+| `hardness` | number (vanilla Java Edition の destroy time。`-1` は不破壊) | kernel 実装 | `src/domain/block-properties.ts`, `src/domain/block-break-speed.ts` |
 | `friction` | number 0–1 | kernel 実装 | `src/domain/block-properties.ts` |
 | `harvestTool` | struct `{category, minTier}` | kernel 実装 | `src/domain/block-properties.ts` |
 | `supportRule` | enum/struct | kernel 実装 | `src/domain/block-properties.ts` |
@@ -109,97 +109,28 @@ kernel 側では `src/domain/tool-component.ts` が Java Edition 公式 `minecra
 
 ドロップは `packages/world/application/block-service.config.ts:151-187` `INVENTORY_DROP_OVERRIDES`(29 エントリ)、:192-197 `blockDropsBaseItem`(ICE のみ false)、:204-215 `BLOCK_BASE_DROP_COUNT`、:270-276 `FORTUNE_ORE_BLOCKS`、`packages/app/.../interaction-break-handler.shared.ts:9` `NEVER_DROPPED_BLOCK_TYPES`。経験値は `packages/block/domain/blocks.config.ores.ts:8-45`。
 
-- 既定値: `hardness=8`(`blocks.config.terrain.ts:9-14` の `defaultBlockProperties` に一致) / `friction=0.6`(同、`DEFAULT_BLOCK_FRICTION` と一致) / `harvestTool=undefined`(素手可) / `drops={item: 自身, count: 1}` / `xpOnBreak=0`。
+- 既定値: `hardness=1.5`(vanilla の石状の通常固体。参照実装の既定 8 は §4.5.4 で取り消した) / `friction=0.6`(同、`DEFAULT_BLOCK_FRICTION` と一致) / `harvestTool=undefined`(素手可) / `drops={item: 自身, count: 1}` / `xpOnBreak=0`。
 
-#### 4.5.1 解決済み(2026-07-27): `hardness` 列の尺度混在
+#### 4.5.1 置き換え済み(§4.5.4): `hardness` 列の尺度混在
 
-**この節は当初「未解決」として記録されていたが、参照実装の語彙を 120 に対応し、kernel の
-123 行を完成させる作業で決着した。**
-決着させざるを得なかった理由は、84 行を新しく足す側にあった —— 一方の尺度で 84 行、
-もう一方で 13 行という表は、列の値どうしを一切比較できない表である。
+この節の決定は §4.5.4 で取り消された。経緯だけを残す。
 
-**採用したのは参照実装の 0-100 相対尺度**（`blocks.config.terrain.ts:4-8` が明示している）。
-この節が当初推奨していた方であり、理由も当初のまま: 監査 §4.5 が引く既定値 8 が
-`defaultBlockProperties.hardness` そのものであり、kernel の `bedrock` = 100 も同じ尺度で、
-**出典を引ける尺度はこれしかない**。vanilla float 側には「相対順序の由来」以上の地位が無い。
+2026-07-27 に、列の値が 2 つの尺度で混在していることを解決した。参照実装の 0-100 相対尺度
+(`blocks.config.terrain.ts:4-8`)を採り、`stone` 8→25、`cobblestone` 8→35、`oak_log` 2→35 など
+13 行を直した。値を書いていない行は既定値(当時 8)の主張なので、既定値が誤っていればその行も誤りになる。
+この形の誤りを目視では数え落とし、当初の記録は 8 行、機械的に導出し直すと 13 行だった。
 
-修正した行（当初 8 行として記録したが、機械的に導出し直したところ **13 行**あった）:
+同時に `friction` 列にも同じ形の誤りが 10 行あり(`air` / `bedrock` / `stone` / `sand` / `water` /
+`snow` / `gravel` / `lava` / `torch` / `cobblestone`)、参照実装の値に直した。`friction` の修正は現在も有効である。
 
-| ブロック | 修正前 | 修正後（参照実装） |
-| --- | --- | --- |
-| `stone` | 8（未指定） | **25** |
-| `grass_block` | 8（未指定） | **10** |
-| `cobblestone` | 8（未指定） | **35** |
-| `piston` | 8（未指定） | **55** |
-| `sand` | 0.5 | **8** |
-| `gravel` | 0.6 | **10** |
-| `snow` | 0.1 | **2** |
-| `glass` | 0.3 | **4** |
-| `glowstone` | 0.3 | **4** |
-| `oak_leaves` | 0.2 | **3** |
-| `torch` | 0 | **1** |
-| `oak_log` | 2 | **35** |
-| `oak_planks` | 2 | **35** |
+#### 4.5.2 置き換え済み(§4.5.4): 参照実装の `hardness` 列にある尺度境界
 
-**当初の記録が 8 行としていたのは、目視で拾ったからである。**
-`grass_block` / `cobblestone` / `piston` / `torch` / `glowstone` の 5 行は
-「値が書いていない」形の誤りだったので、値を見比べる読み方では見えなかった。
-**未指定は既定値の主張であり、既定値が正しくなければ未指定は誤りである** ——
-この形の誤りを数え落とした事実の方が、13 という数より重要である。
-
-`oak_log` / `oak_planks` の順序反転（既定 8 より柔らかい 2 → 参照実装は 35）は
-当初の記録どおり実挙動の差だった。`break-speed.ts:29-43` は hardness を採掘時間の基数に
-線形に使うので、丸太が土より速く掘れていた。
-
-**ついでに `friction` 列にも同じ形の誤りが 10 行あった**（`air` / `bedrock` / `stone` /
-`sand` / `water` / `snow` / `gravel` / `lava` / `torch` / `cobblestone`）。
-いずれも参照実装が値を持つ行で kernel が既定 0.6 を取っていたもので、
-`getBlockFrictionAt`（`block-collision-predicates.ts:152-161`）は
-プレイヤーが立っているブロックの値を読むため、全て挙動の差である。
-石の 0.8 / 砂の 0.5 / 雪の 0.3 / 氷の 0.98 が全て 0.6 になっていた。
-
-両列とも `test/block-registry-reference-tables.test.ts` がブロックごとに参照実装の値で固定した。
-
-#### 4.5.2 既知の尺度境界(2026-07-27 記録): 参照実装の `hardness` 列自体に尺度が 2 つある
-
-§4.5.1 を解決した際に、**同じ欠陥が参照実装の側にもあることが分かった**。
-kernel はこの境界を明示したうえで転記しており、**尺度変換はしていない**。
-
-`packages/block/domain/blocks.config.end.ts` は 13 エントリを 1 つのヘルパー経由で作るが、
-そのうち **12 個は vanilla の float**、1 個だけが 0-100 尺度である:
-
-| ブロック | 参照実装の値 | どちらの尺度か |
-| --- | --- | --- |
-| `PURPUR_BLOCK` / `PURPUR_PILLAR` / `PURPUR_SLAB` / `PURPUR_STAIRS` | 1.5 | vanilla float |
-| `SHULKER_BOX` | 2 | vanilla float |
-| `DRAGON_EGG` | 3 | vanilla float |
-| `ENDER_CHEST` | 22.5 | vanilla float |
-| `CHORUS_FLOWER` / `CHORUS_PLANT` | 0.4 | vanilla float |
-| `END_CRYSTAL` / `END_ROD` | 0 | どちらでも同じ |
-| `END_GATEWAY` | **-1** | どちらでもない（下記） |
-| `END_STONE_BRICKS` | 45 | **0-100 尺度** |
-
-**変換せず転記した理由**: 参照実装自身の float → 尺度の対応は式ではなく手作りの順序である
-（0.5→8, 1.5→25, 2.0→35, 3.0→50, 50→90）。変換するとは数値を選ぶことであり、
-それは「列の見た目を整えるために内容を捏造する」ことになる。
-**目に見える帰結**: purpur は土（8）より柔らかく読める。これは出典がそう言っている。
-
-**したがって `hardness` 列はグループ境界を越えて比較してはならない。**
-0-100 尺度に乗っているのは The End 以外の 103 行であり、The End の 17 行は別尺度または不破壊センチネルである。
-
-##### 範囲外の 2 値
-
-旧監査文書は `domain/block-properties.ts` の `hardness` を「0..100」と述べていたが、
-現行の `src/domain/block-property-data.ts` は「`-1` または非負の参照尺度」としており、
-参照実装には両側にはみ出す値がある。扱いを分けた:
-
-- **`END_PORTAL_FRAME` / `_FILLED` = 9000**: そのまま転記した。
-  参照実装の「破壊不能」の綴りで、`bedrock` の 100 より上。
-  **列の単調性（大きいほど硬い）を保つので、範囲外でも比較可能**である。
-- **`END_GATEWAY` = -1**: **不破壊センチネルとして転記した。**
-  `computeBreakTicks`（`src/domain/block-break-speed.ts`）は `-1` を `Infinity`、
-  `0` を即時破壊として分ける。`-1` 未満の値は境界で拒否する。なお `end_gateway` は
-  `endBlockDrops` が `AIR` に写すのでいずれにせよ何も落とさない。
+参照実装の `blocks.config.end.ts` は `PURPUR_BLOCK` 1.5 や `ENDER_CHEST` 22.5 を vanilla の float で持っていた。
+一方で `END_STONE_BRICKS` は 45(0-100 尺度)、`END_PORTAL_FRAME` は 9000 だった。
+kernel は尺度を変換せずに転記し、`hardness` 列はグループ境界を越えて比較できないと記していた。
+§4.5.4 で全行が vanilla の float になったので、この境界は存在しない。
+`END_GATEWAY` の `-1` は不破壊センチネルとして、そのまま残る。`computeBreakTicks`
+(`src/domain/block-break-speed.ts`)は `-1` を `Infinity`、`0` を即時破壊として分ける。
 
 #### 4.5.3 `INVENTORY_DROP_OVERRIDES` は 24 エントリではなく 29 エントリ
 
@@ -212,6 +143,83 @@ kernel はこの境界を明示したうえで転記しており、**尺度変�
 という点で記録する価値がある。§2-1 の「参照実装のリテラル数 120」は再計数して正しいことが
 確認されている（`docs/testing.md` §5.2）。現行kernelの`BlockType`は125種である。参照実装の
 120種にkernel固有の3種と、vanilla blockの`copper_ore`と`deepslate_copper_ore`を加えた数である。
+
+#### 4.5.4 `hardness` は vanilla Java Edition の destroy time である(§4.5.1 と §4.5.2 を置き換える)
+
+##### 決定
+
+§4.5.1 で採った参照実装の 0-100 尺度を取り消す。`hardness` は vanilla Java Edition のブロックの
+destroy time を float のまま持つ。`0` は即時破壊、`-1` は不破壊(`UNBREAKABLE_HARDNESS`)で、
+それ以外は vanilla の値である(石 1.5、黒曜石 50)。既定値は石状の通常固体に合わせて 1.5 とする。
+
+##### 取り消した理由
+
+下流の mx-gameplay は採掘時間を `ceil(hardness * divisor / speed) / 20` で求める。
+この式は vanilla の float を前提にしており、0-100 尺度の値を渡すと素手で石を掘るのに 125 秒かかった。
+参照実装の尺度は手作りの順序である(0.5→8、1.5→25、2.0→35)。式がないので、
+下流で vanilla の値へ戻す変換を書く根拠がない。そこで値の側を vanilla に戻した。
+
+##### 値の出典
+
+`hardness` と道具カテゴリは手で書かず、固定した 2 つのファイルから機械的に導く。
+
+| 用途 | ファイル | 固定 |
+| --- | --- | --- |
+| `hardness` | PrismarineJS/minecraft-data の `data/pc/26.1/blocks.json`(`name` と `hardness`。`-1` は不破壊) | コミット `58d24389309b26db59454cf8b7813ad688beeb55` |
+| 道具カテゴリ | misode/mcmeta の `data/tag/block/data.json` のタグ `mineable/pickaxe` / `axe` / `shovel` / `hoe`(`#minecraft:` の参照は再帰的に展開する) | コミット `d96c75fec200c4580dd75e033a76341521165461`(`scripts/fetch-vanilla-golden.ts` の `PINS.summary` と同じ) |
+
+`scripts/generate-block-hardness.ts`(`pnpm generate:block-hardness`)が両ファイルを取得し、
+スクリプトに記録した SHA-256 と照合する。一致しなければ失敗し、何も書かない。
+成功すると `test/fixtures/vanilla-26-3-block-properties.json` に、kernel の `BLOCK_TYPES` 1 つにつき 1 行、
+vanilla 側のブロック名・`hardness`・`toolCategory` を書く。
+`test/block-vanilla-hardness.test.ts` が、全ブロックでレジストリの値とこのフィクスチャを突き合わせる。
+フィクスチャが `BLOCK_TYPES` と過不足なく一致することも、同じテストで検査する。
+新しいブロックを登録して出典の行を足さなければ、このテストが失敗する。
+
+##### 26.1 と 26.3 のずれ
+
+kernel のゴールデンのピンは Minecraft 26.3 だが、そのピンの misode/mcmeta には hardness のデータがなく、
+minecraft-data にも 26.3 のディレクトリがまだない。最新の 26.1 から `hardness` を取り、
+タグだけを 26.3 のピンから取る。これは意図した逸脱である。
+minecraft-data が 26.3 を公開したら、ピンを移して SHA-256 を更新する。
+26.1 と 26.3 のあいだで destroy time が変わったブロックがあるかは確かめていない。
+
+##### ブロックの対応づけ
+
+kernel の型は同名の vanilla ブロックの値を取る。例外は、kernel だけが別の型として持つ次の型で、
+スクリプトの `EXTENSION_SOURCES` に 1 つずつ明示している。
+
+| kernel の型 | vanilla のブロック |
+| --- | --- |
+| `sapling` | `oak_sapling` |
+| `pressure_plate` | `stone_pressure_plate` |
+| `wheat_crop` | `wheat` |
+| `potato_crop` | `potatoes` |
+| `nether_wart_crop` | `nether_wart` |
+| `redstone_lamp_lit` | `redstone_lamp` |
+| `end_portal_frame_filled` | `end_portal_frame` |
+| `door` / `door_open` | `oak_door` |
+| `bed` | `red_bed` |
+| `nether_brick` | `nether_bricks` |
+
+`end_crystal` は vanilla ではエンティティであり、対応するブロックがない。
+レジストリの値(`hardness` 0)は変えず、フィクスチャには `"source": null` として記録する。
+生成スクリプトとテストはこれを名前付きの例外として扱う。
+これ以外の型が出典にない場合は、値を推測せず、生成が失敗する。
+
+##### 道具カテゴリ
+
+`mineable/*` タグに含まれ、kernel の `harvestTool.category` が `none` だったブロックには、そのタグの道具を設定する。
+`minTier` は変えない。`none` だった `minTier` は `none` のままで、ドロップのティア制限は今回の対象外である。
+`none` 以外のカテゴリは上書きしない。既知の衝突は `oak_leaves` で、kernel は `shears`、タグは `hoe` を指す。
+この衝突は直さずに記録した。
+
+##### 値を読む側の注意
+
+- 水と溶岩は出典が 100 としているので、そのまま 100 を持つ。特別扱いはしない。
+- `bedrock`、`end_portal_frame`(`end_portal_frame_filled` を含む)、`end_portal`、`nether_portal`、`end_gateway` は `-1` である。
+  以前は 100、9000、0 だった。不破壊の判定には `hardness < 0` を使う。
+- 爆発耐性を表す列は `blastResistance` であり、`hardness` ではない。
 
 ### 4.6 `supportRule` / `canSupportAttachments` / `brokenByWaterFlow`
 
@@ -385,7 +393,7 @@ kernel はこの境界を明示したうえで転記しており、**尺度変�
 不一致は参照実装側だけではなかった。kernel の `piston` 行は**オーバーライドを 1 つも
 書かない行**で、「普通の不透明立方体である」という主張の実例として置かれていた。
 その主張は 2 列で偽だった —— `PISTON` は `NON_SPAWN_SURFACE_BLOCK_IDS` に記載があり
-（`spawn-selection-search.ts:68`）、`hardness` も 55 である。
+（`spawn-selection-search.ts:68`）、`hardness` も参照実装では 55 だった(当時の尺度の値。現在は §4.5.4 の vanilla の値)。
 
 **`validSpawnSurface` のような既定 `true` のフラグでは、「何も書かない」が
 「その挙動を選ぶ」になる。** `oak_log` で一度直したのと同じ欠陥であり、
