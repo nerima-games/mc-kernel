@@ -100,10 +100,10 @@ asset 境界として下流所有に固定した。ここでの「解決」は�
 
 ### 4.5 `hardness` / `friction` / `harvestTool` / `drops` / `xpOnBreak`
 
-`packages/block/domain/block.ts:9-15` の `BlockPropertiesSchema` は既に `hardness: number` と `friction: number` を持つ。`packages/block/domain/break-speed.ts:6-10` が hardness テーブルを構築し、:29-43 `computeBreakTicks` が道具倍率と合成。`packages/game/domain/block-collision-predicates.ts:61-63,152-161` が friction を物理へ流す。
+参照実装では、`packages/block/domain/block.ts:9-15` の `BlockPropertiesSchema` は既に `hardness: number` と `friction: number` を持つ。`packages/block/domain/break-speed.ts:6-10` が hardness テーブルを構築し、:29-43 `computeBreakTicks` が道具倍率と合成。`packages/game/domain/block-collision-predicates.ts:61-63,152-161` が friction を物理へ流す。
 
-kernel 側では `src/domain/tool-component.ts` が Java Edition 公式 `minecraft:tool` の単一ブロック・ブロック配列・`#` 付きタグを含む順序付き rule（`speed` / `correct_for_drops` / `default_mining_speed` / `damage_per_block` / `can_destroy_blocks_in_creative`）を検証・解決する。タグ membership は `ToolResolutionContext.blockTags` の `ReadonlyMap<ToolBlockTag, ReadonlySet<BlockType>>` として明示的に渡し、実行時には Map-like / Set-like の反復可能な値も受理する。`src/domain/block-break-speed-data.ts` と `src/domain/block-break-speed.ts` は道具倍率表、registry からの hardness lookup、純粋な tick 計算を所有する。`src/domain/bedrock-mining.ts` は Bedrock Edition の `minecraft:digger` と `minecraft:destructible_by_mining` を Java 契約とは別の純粋なデータ解決として所有し、ブロック状態・タグ query・アイテム別速度を検証する。`src/domain/equipment.ts` は装備スナップショット内の耐久値検証と純粋な減少・破損遷移を所有する。タグ membership の構築、プレイヤー操作の進行状態、効率適用以外のゲームプレイ統合、採掘イベントへの耐久適用、ドロップ生成、サーバー権威判定は上位 gameplay の責務である。
-`src/domain/enchantment-data.ts` / `src/domain/enchantment.ts` は現在の `ItemType` roster に対応する 32 種の vanilla enchantment rule と Anvil の計画・適用を、`src/domain/enchantment-table-data.ts` / `src/domain/enchantment-table.ts` は enchantability、level cost、3 offers の純粋な計算を所有する。乱数 seed、経験値・ラピスラズリ・インベントリ消費、付与結果の保存、GUI、サーバー権威は上位 gameplay の責務であり、全バージョン・全エディションの完全な registry はこの監査の対象外である。
+kernel 側では `src/domain/item/tool-component.ts` が Java Edition 公式 `minecraft:tool` の単一ブロック・ブロック配列・`#` 付きタグを含む順序付き rule（`speed` / `correct_for_drops` / `default_mining_speed` / `damage_per_block` / `can_destroy_blocks_in_creative`）を検証・解決する。タグ membership は `ToolResolutionContext.blockTags` の `ReadonlyMap<ToolBlockTag, ReadonlySet<BlockType>>` として明示的に渡し、実行時には Map-like / Set-like の反復可能な値も受理する。`src/domain/block/block-break-speed-data.ts`（`src/domain/block/block-break-speed.ts` が再 export する）は道具倍率表 `TOOL_BREAK_SPEED` と `DEFAULT_MINING_SPEED` だけを所有する。hardness は registry の列として `propertyOfBlockId(id, 'hardness')` で読み、vanilla の float(§4.5.4)である。hardness と道具倍率から break tick を計算する処理は kernel に無く、上位 gameplay の責務である。`src/domain/item/equipment-data.ts` は装備スナップショット内の耐久値検証と純粋な減少・破損遷移を所有する。タグ membership の構築、プレイヤー操作の進行状態、効率適用以外のゲームプレイ統合、採掘イベントへの耐久適用、ドロップ生成、サーバー権威判定は上位 gameplay の責務である。
+`src/domain/item/enchantment-data.ts` / `src/domain/item/enchantment.ts` は現在の `ItemType` roster に対応する 32 種の vanilla enchantment rule と Anvil の計画・適用を、`src/domain/item/enchantment-table-data.ts` は enchantability、level cost、3 offers の純粋な計算を所有する。乱数 seed、経験値・ラピスラズリ・インベントリ消費、付与結果の保存、GUI、サーバー権威は上位 gameplay の責務であり、全バージョン・全エディションの完全な registry はこの監査の対象外である。
 
 道具要件は `packages/world/domain/harvestable-blocks.ts:14-67` の 4 段階 HashSet(wooden→stone→iron→diamond) を基礎に、kernel が Java Edition の netherite tier を拡張している。`packages/world/domain/block-utils.ts:22-27` `canHarvestBlock` / :32-63 `isEffectiveTool`(axe/shovel カテゴリ)。ゲートは `packages/world/application/block-service-break-helpers.ts:65,158`。**ティア(ドロップ可否)とカテゴリ(速度ボーナス)は別軸**なので struct 化する。
 
@@ -129,8 +129,8 @@ kernel 側では `src/domain/tool-component.ts` が Java Edition 公式 `minecra
 一方で `END_STONE_BRICKS` は 45(0-100 尺度)、`END_PORTAL_FRAME` は 9000 だった。
 kernel は尺度を変換せずに転記し、`hardness` 列はグループ境界を越えて比較できないと記していた。
 §4.5.4 で全行が vanilla の float になったので、この境界は存在しない。
-`END_GATEWAY` の `-1` は不破壊センチネルとして、そのまま残る。`computeBreakTicks`
-(`src/domain/block-break-speed.ts`)は `-1` を `Infinity`、`0` を即時破壊として分ける。
+`END_GATEWAY` の `-1` は不破壊センチネルとして、そのまま残る。`0` は即時破壊、`-1` は不破壊で、
+どちらも kernel は値として持つだけであり、break 時間の計算は上位 gameplay が行う。
 
 #### 4.5.3 `INVENTORY_DROP_OVERRIDES` は 24 エントリではなく 29 エントリ
 
