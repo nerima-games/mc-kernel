@@ -104,7 +104,8 @@ re-exports that barrel.
 
 ### display-name
 
-`display-name-data.ts`, `display-name-naming.ts`, `display-name.ts`
+`display-name-data.ts`, `display-name-naming.ts`, `display-name.ts`,
+`status-effect-display-name-data.ts`
 
 ### presentation
 
