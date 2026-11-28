@@ -80,6 +80,9 @@ export const VANILLA_BREWING_RECIPES: BrewingRecipeTable = [
   brewingRecipe('minecraft:regeneration', 'awkward_potion', 'ghast_tear', 'potion_of_regeneration'),
   brewingRecipe('minecraft:healing', 'awkward_potion', 'glistering_melon_slice', 'potion_of_healing'),
   brewingRecipe('minecraft:strong_healing', 'potion_of_healing', 'glowstone_dust', 'potion_of_healing_ii'),
+  // The reference brews healing from glowstone dust (`awkward-and-glowstone-to-healing`).
+  // Appended last so the indexes of the recipes above stay put.
+  brewingRecipe('minecraft:awkward_and_glowstone_to_healing', 'awkward_potion', 'glowstone_dust', 'potion_of_healing'),
 ]
 
 export const brewingOutput = (
