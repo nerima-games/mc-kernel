@@ -4,10 +4,21 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The status site marks a result older than 48 hours as stale, so a main that
+  # does not move still needs a fresh run. Publishing happens only on the head
+  # of main (status-publish checks the ref and the SHA).
+  schedule:
+    - cron: "17 3 * * *"
+
+# Runs of the same ref queue instead of overlapping, so two main runs cannot
+# publish out of order (docs/ux/55 §3.2 of mc-compose). In-progress runs are
+# not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
 
 # These are public repositories, so a fork PR runs this workflow. `packages:
 # read` lets Install dependencies authenticate against GitHub Packages for
-# @nerima-games/* reads; nothing here needs write access.
+# @nerima-games/* reads; only the ci job's Publish status step asks for more.
 permissions:
   contents: read
   packages: read
@@ -16,6 +27,12 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # A job-level `permissions` replaces the workflow-level one, so `packages:
+    # read` is repeated. `contents: write` is for status-publish, which uploads
+    # to the status-v1 prerelease and does nothing outside the head of main.
+    permissions:
+      contents: write
+      packages: read
 
     steps:
       - name: Checkout
@@ -93,6 +110,7 @@ jobs:
       # and the dependency-boundary typecheck are their own steps below so a
       # failure names which concern broke.
       - name: Verify
+        id: verify
         run: nix develop --command pnpm verify
 
       # Checks src/ against tsconfig.dependency-check.json's DOM-augmented lib
@@ -136,3 +154,42 @@ jobs:
           name: coverage
           path: coverage/
           retention-days: 7
+
+      # Ledger rows of mc-kernel whose package test is in the unit suite that
+      # Verify runs (`pnpm test`). The verdict is Verify's outcome, not a per-file
+      # result: a failure anywhere in typecheck, lint or the suite marks all four
+      # rows failed. Rows without a direct test here (content counts, ci/*) are
+      # not reported.
+      - name: Write status checks
+        if: ${{ !cancelled() }}
+        env:
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          case "${VERIFY_OUTCOME}" in
+            success) verdict=pass; reason="" ;;
+            failure) verdict=fail; reason="pnpm verify（型検査・lint・単体テスト）が失敗した。" ;;
+            *) verdict=unmeasurable; reason="pnpm verify まで到達せず測れなかった。" ;;
+          esac
+          jq -n --arg verdict "${verdict}" --arg reason "${reason}" \
+            --arg measuredAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+            [
+              {id: "ledger/content/block-types", title: "ブロック種別の登録テスト", file: "test/block-registry.test.ts"},
+              {id: "ledger/content/item-types", title: "アイテム種別の登録テスト", file: "test/item-registry.test.ts"},
+              {id: "ledger/content/recipes", title: "レシピの登録テスト", file: "test/recipe-registry.test.ts"},
+              {id: "ledger/gap/modding", title: "データパックの登録テスト", file: "test/data-pack-registry.test.ts"}
+            ]
+            | map({
+                id, title, group: "ledger", owner: "mc-kernel",
+                verdict: $verdict, evidence: [], testRef: {file}, measuredAt: $measuredAt
+              } + (if $reason == "" then {} else {reason: $reason} end))
+          ' > status-checks.json
+
+      # Last step of the job. Outside refs/heads/main this prints a notice and
+      # exits, so pull requests run it without publishing. Pinned to a commit
+      # (SUPPLY_CHAIN.md "アクションの固定").
+      - name: Publish status
+        if: ${{ !cancelled() }}
+        uses: nerima-games/mc-compose/.github/actions/status-publish@cae54a6f4d54f2f2ac30c44508d6259a02f12f28
+        with:
+          workflow: ci
+          checks-file: status-checks.json
