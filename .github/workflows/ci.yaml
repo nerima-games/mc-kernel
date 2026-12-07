@@ -10,9 +10,10 @@ on:
   schedule:
     - cron: "17 3 * * *"
 
-# Runs of the same ref queue instead of overlapping, so two main runs cannot
-# publish out of order (docs/ux/55 §3.2 of mc-compose). In-progress runs are
-# not cancelled.
+# A running run is never cancelled, but a run waiting in the same group is
+# replaced by a newer one, and push and schedule runs share the group. The
+# newest main run always runs, which is the one the status site compares with
+# the head of main (docs/ux/55 §3.2 of mc-compose).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
@@ -172,12 +173,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # Ledger rows of mc-kernel whose package test is in the unit suite that
-      # the ci job's Verify step runs (`pnpm test`). The verdict is that step's
-      # outcome, not the job's result and not a per-file result: an Audit or
-      # Coverage failure leaves the rows passed, and a failure in typecheck, lint
-      # or the suite marks all four failed. Rows without a direct test here
-      # (content counts, ci/*) are not reported.
+      # Only ledger rows whose audit status in completion-criteria.md of
+      # mc-compose is `implemented` and that a package test measures directly.
+      # A `partial` row is added once its implementation lands. The verdict is
+      # the ci job's Verify step outcome, not the job's result: an Audit or
+      # Coverage failure leaves the row passed, and a failure in typecheck, lint
+      # or the suite marks it failed.
       - name: Write status checks
         env:
           VERIFY_OUTCOME: ${{ needs.ci.outputs.verify_outcome }}
@@ -190,10 +191,7 @@ jobs:
           jq -n --arg verdict "${verdict}" --arg reason "${reason}" \
             --arg measuredAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
             [
-              {id: "ledger/content/block-types", title: "ブロック種別の登録テスト", file: "test/block-registry.test.ts"},
-              {id: "ledger/content/item-types", title: "アイテム種別の登録テスト", file: "test/item-registry.test.ts"},
-              {id: "ledger/content/recipes", title: "レシピの登録テスト", file: "test/recipe-registry.test.ts"},
-              {id: "ledger/gap/modding", title: "データパックの登録テスト", file: "test/data-pack-registry.test.ts"}
+              {id: "ledger/content/block-types", title: "ブロック種別の登録テスト", file: "test/block-registry.test.ts"}
             ]
             | map({
                 id, title, group: "ledger", owner: "mc-kernel",
