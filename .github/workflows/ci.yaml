@@ -4,10 +4,22 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The status site marks a result older than 48 hours as stale, so a main that
+  # does not move still needs a fresh run. Publishing happens only on the head
+  # of main (status-publish checks the ref and the SHA).
+  schedule:
+    - cron: "17 3 * * *"
+
+# A running run is never cancelled, but a run waiting in the same group is
+# replaced by a newer one, and push and schedule runs share the group. The
+# newest main run always runs, which is the one the status site compares with
+# the head of main (docs/ux/55 §3.2 of mc-compose).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
 
 # These are public repositories, so a fork PR runs this workflow. `packages:
 # read` lets Install dependencies authenticate against GitHub Packages for
-# @nerima-games/* reads; nothing here needs write access.
+# @nerima-games/* reads; only the status job asks for more.
 permissions:
   contents: read
   packages: read
@@ -16,6 +28,8 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      verify_outcome: ${{ steps.verify.outcome }}
 
     steps:
       - name: Checkout
@@ -93,6 +107,7 @@ jobs:
       # and the dependency-boundary typecheck are their own steps below so a
       # failure names which concern broke.
       - name: Verify
+        id: verify
         run: nix develop --command pnpm verify
 
       # Checks src/ against tsconfig.dependency-check.json's DOM-augmented lib
@@ -136,3 +151,57 @@ jobs:
           name: coverage
           path: coverage/
           retention-days: 7
+
+  # Publishing is a separate job so that the write token never reaches the
+  # install, build and test steps, which run code from the pull request. It
+  # runs only on the head of main (push or schedule); status-publish checks the
+  # ref and the SHA again before it touches the release.
+  status:
+    needs: ci
+    if: ${{ github.ref == 'refs/heads/main' && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        # Pinned to a commit, not the mutable v6 tag: a tag is a mutable
+        # reference the upstream owner can repoint at any time (SUPPLY_CHAIN.md
+        # "アクションの固定"). status-publish reads the version from package.json.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Only ledger rows whose audit status in completion-criteria.md of
+      # mc-compose is `implemented` and that a package test measures directly.
+      # A `partial` row is added once its implementation lands. The verdict is
+      # the ci job's Verify step outcome, not the job's result: an Audit or
+      # Coverage failure leaves the row passed, and a failure in typecheck, lint
+      # or the suite marks it failed.
+      - name: Write status checks
+        env:
+          VERIFY_OUTCOME: ${{ needs.ci.outputs.verify_outcome }}
+        run: |
+          case "${VERIFY_OUTCOME}" in
+            success) verdict=pass; reason="" ;;
+            failure) verdict=fail; reason="pnpm verify（型検査・lint・単体テスト）が失敗した。" ;;
+            *) verdict=unmeasurable; reason="pnpm verify まで到達せず測れなかった。" ;;
+          esac
+          jq -n --arg verdict "${verdict}" --arg reason "${reason}" \
+            --arg measuredAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+            [
+              {id: "ledger/content/block-types", title: "ブロック種別の登録テスト", file: "test/block-registry.test.ts"}
+            ]
+            | map({
+                id, title, group: "ledger", owner: "mc-kernel",
+                verdict: $verdict, evidence: [], testRef: {file}, measuredAt: $measuredAt
+              } + (if $reason == "" then {} else {reason: $reason} end))
+          ' > status-checks.json
+
+      # Pinned to a commit (SUPPLY_CHAIN.md "アクションの固定").
+      - name: Publish status
+        uses: nerima-games/mc-compose/.github/actions/status-publish@cae54a6f4d54f2f2ac30c44508d6259a02f12f28
+        with:
+          workflow: ci
+          checks-file: status-checks.json
