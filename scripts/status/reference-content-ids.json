@@ -1,0 +1,1685 @@
+{
+  "source": {
+    "repository": "nerima-games/mc-compose",
+    "path": "docs/execution/reference-content-ids.md",
+    "commit": "cae54a6f4d54f2f2ac30c44508d6259a02f12f28"
+  },
+  "blocks": [
+    {
+      "id": "AIR",
+      "key": "air"
+    },
+    {
+      "id": "DIRT",
+      "key": "dirt"
+    },
+    {
+      "id": "STONE",
+      "key": "stone"
+    },
+    {
+      "id": "WOOD",
+      "key": "oak_log"
+    },
+    {
+      "id": "GRASS",
+      "key": "grass_block"
+    },
+    {
+      "id": "SAND",
+      "key": "sand"
+    },
+    {
+      "id": "WATER",
+      "key": "water"
+    },
+    {
+      "id": "LEAVES",
+      "key": "oak_leaves"
+    },
+    {
+      "id": "GLASS",
+      "key": "glass"
+    },
+    {
+      "id": "SNOW",
+      "key": "snow"
+    },
+    {
+      "id": "GRAVEL",
+      "key": "gravel"
+    },
+    {
+      "id": "COBBLESTONE",
+      "key": "cobblestone"
+    },
+    {
+      "id": "GRANITE",
+      "key": "granite"
+    },
+    {
+      "id": "DIORITE",
+      "key": "diorite"
+    },
+    {
+      "id": "ANDESITE",
+      "key": "andesite"
+    },
+    {
+      "id": "DEEPSLATE",
+      "key": "deepslate"
+    },
+    {
+      "id": "BEDROCK",
+      "key": "bedrock"
+    },
+    {
+      "id": "LAVA",
+      "key": "lava"
+    },
+    {
+      "id": "OBSIDIAN",
+      "key": "obsidian"
+    },
+    {
+      "id": "COAL_ORE",
+      "key": "coal_ore"
+    },
+    {
+      "id": "IRON_ORE",
+      "key": "iron_ore"
+    },
+    {
+      "id": "GOLD_ORE",
+      "key": "gold_ore"
+    },
+    {
+      "id": "DIAMOND_ORE",
+      "key": "diamond_ore"
+    },
+    {
+      "id": "REDSTONE_ORE",
+      "key": "redstone_ore"
+    },
+    {
+      "id": "LAPIS_ORE",
+      "key": "lapis_ore"
+    },
+    {
+      "id": "EMERALD_ORE",
+      "key": "emerald_ore"
+    },
+    {
+      "id": "DEEPSLATE_COAL_ORE",
+      "key": "deepslate_coal_ore"
+    },
+    {
+      "id": "DEEPSLATE_IRON_ORE",
+      "key": "deepslate_iron_ore"
+    },
+    {
+      "id": "DEEPSLATE_GOLD_ORE",
+      "key": "deepslate_gold_ore"
+    },
+    {
+      "id": "DEEPSLATE_DIAMOND_ORE",
+      "key": "deepslate_diamond_ore"
+    },
+    {
+      "id": "DEEPSLATE_REDSTONE_ORE",
+      "key": "deepslate_redstone_ore"
+    },
+    {
+      "id": "DEEPSLATE_LAPIS_ORE",
+      "key": "deepslate_lapis_ore"
+    },
+    {
+      "id": "DEEPSLATE_EMERALD_ORE",
+      "key": "deepslate_emerald_ore"
+    },
+    {
+      "id": "COAL_BLOCK",
+      "key": "coal_block"
+    },
+    {
+      "id": "IRON_BLOCK",
+      "key": "iron_block"
+    },
+    {
+      "id": "GOLD_BLOCK",
+      "key": "gold_block"
+    },
+    {
+      "id": "DIAMOND_BLOCK",
+      "key": "diamond_block"
+    },
+    {
+      "id": "REDSTONE_BLOCK",
+      "key": "redstone_block"
+    },
+    {
+      "id": "LAPIS_BLOCK",
+      "key": "lapis_block"
+    },
+    {
+      "id": "EMERALD_BLOCK",
+      "key": "emerald_block"
+    },
+    {
+      "id": "PLANKS",
+      "key": "oak_planks"
+    },
+    {
+      "id": "CRAFTING_TABLE",
+      "key": "crafting_table"
+    },
+    {
+      "id": "FURNACE",
+      "key": "furnace"
+    },
+    {
+      "id": "TORCH",
+      "key": "torch"
+    },
+    {
+      "id": "NETHERRACK",
+      "key": "netherrack"
+    },
+    {
+      "id": "NETHER_PORTAL",
+      "key": "nether_portal"
+    },
+    {
+      "id": "FARMLAND",
+      "key": "farmland"
+    },
+    {
+      "id": "WHEAT_CROP",
+      "key": "wheat_crop"
+    },
+    {
+      "id": "POTATO_CROP",
+      "key": "potato_crop"
+    },
+    {
+      "id": "REDSTONE_WIRE",
+      "key": "redstone_wire"
+    },
+    {
+      "id": "REDSTONE_TORCH",
+      "key": "redstone_torch"
+    },
+    {
+      "id": "LEVER",
+      "key": "lever"
+    },
+    {
+      "id": "STONE_BUTTON",
+      "key": "stone_button"
+    },
+    {
+      "id": "REPEATER",
+      "key": "repeater"
+    },
+    {
+      "id": "REDSTONE_LAMP",
+      "key": "redstone_lamp"
+    },
+    {
+      "id": "REDSTONE_LAMP_LIT",
+      "key": "redstone_lamp_lit"
+    },
+    {
+      "id": "BREWING_STAND",
+      "key": "brewing_stand"
+    },
+    {
+      "id": "NETHER_BRICK",
+      "key": "nether_brick"
+    },
+    {
+      "id": "PISTON",
+      "key": "piston"
+    },
+    {
+      "id": "BED",
+      "key": "bed"
+    },
+    {
+      "id": "ENCHANTING_TABLE",
+      "key": "enchanting_table"
+    },
+    {
+      "id": "END_STONE",
+      "key": "end_stone"
+    },
+    {
+      "id": "END_PORTAL_FRAME",
+      "key": "end_portal_frame"
+    },
+    {
+      "id": "END_PORTAL_FRAME_FILLED",
+      "key": "end_portal_frame_filled"
+    },
+    {
+      "id": "END_PORTAL",
+      "key": "end_portal"
+    },
+    {
+      "id": "CHORUS_FLOWER",
+      "key": "chorus_flower"
+    },
+    {
+      "id": "CHORUS_PLANT",
+      "key": "chorus_plant"
+    },
+    {
+      "id": "DRAGON_EGG",
+      "key": "dragon_egg"
+    },
+    {
+      "id": "END_CRYSTAL",
+      "key": "end_crystal"
+    },
+    {
+      "id": "END_GATEWAY",
+      "key": "end_gateway"
+    },
+    {
+      "id": "END_ROD",
+      "key": "end_rod"
+    },
+    {
+      "id": "END_STONE_BRICKS",
+      "key": "end_stone_bricks"
+    },
+    {
+      "id": "ENDER_CHEST",
+      "key": "ender_chest"
+    },
+    {
+      "id": "PURPUR_BLOCK",
+      "key": "purpur_block"
+    },
+    {
+      "id": "PURPUR_PILLAR",
+      "key": "purpur_pillar"
+    },
+    {
+      "id": "PURPUR_SLAB",
+      "key": "purpur_slab"
+    },
+    {
+      "id": "PURPUR_STAIRS",
+      "key": "purpur_stairs"
+    },
+    {
+      "id": "SHULKER_BOX",
+      "key": "shulker_box"
+    },
+    {
+      "id": "TNT",
+      "key": "tnt"
+    },
+    {
+      "id": "CHEST",
+      "key": "chest"
+    },
+    {
+      "id": "DOOR",
+      "key": "door"
+    },
+    {
+      "id": "DOOR_OPEN",
+      "key": "door_open"
+    },
+    {
+      "id": "GLOWSTONE",
+      "key": "glowstone"
+    },
+    {
+      "id": "LADDER",
+      "key": "ladder"
+    },
+    {
+      "id": "COBWEB",
+      "key": "cobweb"
+    },
+    {
+      "id": "SAPLING",
+      "key": "sapling"
+    },
+    {
+      "id": "DANDELION",
+      "key": "dandelion"
+    },
+    {
+      "id": "POPPY",
+      "key": "poppy"
+    },
+    {
+      "id": "BROWN_MUSHROOM",
+      "key": "brown_mushroom"
+    },
+    {
+      "id": "RED_MUSHROOM",
+      "key": "red_mushroom"
+    },
+    {
+      "id": "TALL_GRASS",
+      "key": "tall_grass"
+    },
+    {
+      "id": "FERN",
+      "key": "fern"
+    },
+    {
+      "id": "SUGAR_CANE",
+      "key": "sugar_cane"
+    },
+    {
+      "id": "CACTUS",
+      "key": "cactus"
+    },
+    {
+      "id": "LILY_PAD",
+      "key": "lily_pad"
+    },
+    {
+      "id": "ICE",
+      "key": "ice"
+    },
+    {
+      "id": "PRESSURE_PLATE",
+      "key": "pressure_plate"
+    },
+    {
+      "id": "STONE_SLAB",
+      "key": "stone_slab"
+    },
+    {
+      "id": "OAK_STAIRS",
+      "key": "oak_stairs"
+    },
+    {
+      "id": "ANVIL",
+      "key": "anvil"
+    },
+    {
+      "id": "CAULDRON",
+      "key": "cauldron"
+    },
+    {
+      "id": "FIRE",
+      "key": "fire"
+    },
+    {
+      "id": "WATER_CAULDRON",
+      "key": "water_cauldron"
+    },
+    {
+      "id": "RAIL",
+      "key": "rail"
+    },
+    {
+      "id": "SOUL_SAND",
+      "key": "soul_sand"
+    },
+    {
+      "id": "NETHER_WART_CROP",
+      "key": "nether_wart_crop"
+    },
+    {
+      "id": "SANDSTONE",
+      "key": "sandstone"
+    },
+    {
+      "id": "PRISMARINE",
+      "key": "prismarine"
+    },
+    {
+      "id": "OBSERVER",
+      "key": "observer"
+    },
+    {
+      "id": "HOPPER",
+      "key": "hopper"
+    },
+    {
+      "id": "COMPARATOR",
+      "key": "comparator"
+    },
+    {
+      "id": "DISPENSER",
+      "key": "dispenser"
+    },
+    {
+      "id": "PISTON_HEAD",
+      "key": "piston_head"
+    },
+    {
+      "id": "POWERED_RAIL",
+      "key": "powered_rail"
+    },
+    {
+      "id": "KELP",
+      "key": "kelp"
+    },
+    {
+      "id": "SEAGRASS",
+      "key": "seagrass"
+    },
+    {
+      "id": "SMOOTH_BASALT",
+      "key": "smooth_basalt"
+    },
+    {
+      "id": "CALCITE",
+      "key": "calcite"
+    },
+    {
+      "id": "AMETHYST_BLOCK",
+      "key": "amethyst_block"
+    },
+    {
+      "id": "AMETHYST_CLUSTER",
+      "key": "amethyst_cluster"
+    }
+  ],
+  "items": [
+    {
+      "id": "STICKS",
+      "key": "stick"
+    },
+    {
+      "id": "COAL",
+      "key": "coal"
+    },
+    {
+      "id": "WOODEN_SWORD",
+      "key": "wooden_sword"
+    },
+    {
+      "id": "STONE_SWORD",
+      "key": "stone_sword"
+    },
+    {
+      "id": "IRON_SWORD",
+      "key": "iron_sword"
+    },
+    {
+      "id": "DIAMOND_SWORD",
+      "key": "diamond_sword"
+    },
+    {
+      "id": "GOLD_SWORD",
+      "key": "gold_sword"
+    },
+    {
+      "id": "WOODEN_PICKAXE",
+      "key": "wooden_pickaxe"
+    },
+    {
+      "id": "STONE_PICKAXE",
+      "key": "stone_pickaxe"
+    },
+    {
+      "id": "RAW_IRON",
+      "key": "raw_iron"
+    },
+    {
+      "id": "IRON_INGOT",
+      "key": "iron_ingot"
+    },
+    {
+      "id": "IRON_PICKAXE",
+      "key": "iron_pickaxe"
+    },
+    {
+      "id": "RAW_GOLD",
+      "key": "raw_gold"
+    },
+    {
+      "id": "GOLD_INGOT",
+      "key": "gold_ingot"
+    },
+    {
+      "id": "DIAMOND",
+      "key": "diamond"
+    },
+    {
+      "id": "REDSTONE_DUST",
+      "key": "redstone_dust"
+    },
+    {
+      "id": "GLOWSTONE_DUST",
+      "key": "glowstone_dust"
+    },
+    {
+      "id": "GLASS_BOTTLE",
+      "key": "glass_bottle"
+    },
+    {
+      "id": "POTION_SWIFTNESS",
+      "key": "potion_of_swiftness"
+    },
+    {
+      "id": "POTION_HEALING",
+      "key": "potion_of_healing"
+    },
+    {
+      "id": "LAPIS_LAZULI",
+      "key": "lapis_lazuli"
+    },
+    {
+      "id": "EMERALD",
+      "key": "emerald"
+    },
+    {
+      "id": "DIAMOND_PICKAXE",
+      "key": "diamond_pickaxe"
+    },
+    {
+      "id": "GOLD_PICKAXE",
+      "key": "gold_pickaxe"
+    },
+    {
+      "id": "ROTTEN_FLESH",
+      "key": "rotten_flesh"
+    },
+    {
+      "id": "APPLE",
+      "key": "apple"
+    },
+    {
+      "id": "BREAD",
+      "key": "bread"
+    },
+    {
+      "id": "CARROT",
+      "key": "carrot"
+    },
+    {
+      "id": "POTATO",
+      "key": "potato"
+    },
+    {
+      "id": "RAW_PORKCHOP",
+      "key": "porkchop"
+    },
+    {
+      "id": "COOKED_PORKCHOP",
+      "key": "cooked_porkchop"
+    },
+    {
+      "id": "RAW_MUTTON",
+      "key": "mutton"
+    },
+    {
+      "id": "COOKED_MUTTON",
+      "key": "cooked_mutton"
+    },
+    {
+      "id": "RAW_CHICKEN",
+      "key": "chicken"
+    },
+    {
+      "id": "COOKED_CHICKEN",
+      "key": "cooked_chicken"
+    },
+    {
+      "id": "COOKED_BEEF",
+      "key": "cooked_beef"
+    },
+    {
+      "id": "GOLDEN_APPLE",
+      "key": "golden_apple"
+    },
+    {
+      "id": "RAW_COD",
+      "key": "cod"
+    },
+    {
+      "id": "COOKED_COD",
+      "key": "cooked_cod"
+    },
+    {
+      "id": "RAW_SALMON",
+      "key": "salmon"
+    },
+    {
+      "id": "COOKED_SALMON",
+      "key": "cooked_salmon"
+    },
+    {
+      "id": "TROPICAL_FISH",
+      "key": "tropical_fish"
+    },
+    {
+      "id": "PUFFERFISH",
+      "key": "pufferfish"
+    },
+    {
+      "id": "WHEAT",
+      "key": "wheat"
+    },
+    {
+      "id": "WHEAT_SEEDS",
+      "key": "wheat_seeds"
+    },
+    {
+      "id": "BONE_MEAL",
+      "key": "bone_meal"
+    },
+    {
+      "id": "RAW_BEEF",
+      "key": "beef"
+    },
+    {
+      "id": "LEATHER",
+      "key": "leather"
+    },
+    {
+      "id": "WOOL",
+      "key": "wool"
+    },
+    {
+      "id": "GUNPOWDER",
+      "key": "gunpowder"
+    },
+    {
+      "id": "BONE",
+      "key": "bone"
+    },
+    {
+      "id": "ARROW",
+      "key": "arrow"
+    },
+    {
+      "id": "SNOWBALL",
+      "key": "snowball"
+    },
+    {
+      "id": "FEATHER",
+      "key": "feather"
+    },
+    {
+      "id": "INK_SAC",
+      "key": "ink_sac"
+    },
+    {
+      "id": "PRISMARINE_SHARD",
+      "key": "prismarine_shard"
+    },
+    {
+      "id": "AMETHYST_SHARD",
+      "key": "amethyst_shard"
+    },
+    {
+      "id": "STRING",
+      "key": "string"
+    },
+    {
+      "id": "SPIDER_EYE",
+      "key": "spider_eye"
+    },
+    {
+      "id": "ENDER_PEARL",
+      "key": "ender_pearl"
+    },
+    {
+      "id": "BOOK",
+      "key": "book"
+    },
+    {
+      "id": "PAPER",
+      "key": "paper"
+    },
+    {
+      "id": "CHORUS_FRUIT",
+      "key": "chorus_fruit"
+    },
+    {
+      "id": "DRAGON_BREATH",
+      "key": "dragon_breath"
+    },
+    {
+      "id": "DRAGON_EGG",
+      "key": "dragon_egg"
+    },
+    {
+      "id": "ELYTRA",
+      "key": "elytra"
+    },
+    {
+      "id": "END_CRYSTAL",
+      "key": "end_crystal"
+    },
+    {
+      "id": "ENDER_EYE",
+      "key": "eye_of_ender"
+    },
+    {
+      "id": "POPPED_CHORUS_FRUIT",
+      "key": "popped_chorus_fruit"
+    },
+    {
+      "id": "SHULKER_SHELL",
+      "key": "shulker_shell"
+    },
+    {
+      "id": "BOW",
+      "key": "bow"
+    },
+    {
+      "id": "FISHING_ROD",
+      "key": "fishing_rod"
+    },
+    {
+      "id": "SHIELD",
+      "key": "shield"
+    },
+    {
+      "id": "COMPASS",
+      "key": "compass"
+    },
+    {
+      "id": "CLOCK",
+      "key": "clock"
+    },
+    {
+      "id": "MAP",
+      "key": "map"
+    },
+    {
+      "id": "SPYGLASS",
+      "key": "spyglass"
+    },
+    {
+      "id": "WOODEN_HOE",
+      "key": "wooden_hoe"
+    },
+    {
+      "id": "STONE_HOE",
+      "key": "stone_hoe"
+    },
+    {
+      "id": "IRON_HOE",
+      "key": "iron_hoe"
+    },
+    {
+      "id": "DIAMOND_HOE",
+      "key": "diamond_hoe"
+    },
+    {
+      "id": "GOLD_HOE",
+      "key": "gold_hoe"
+    },
+    {
+      "id": "WOODEN_SHOVEL",
+      "key": "wooden_shovel"
+    },
+    {
+      "id": "STONE_SHOVEL",
+      "key": "stone_shovel"
+    },
+    {
+      "id": "IRON_SHOVEL",
+      "key": "iron_shovel"
+    },
+    {
+      "id": "DIAMOND_SHOVEL",
+      "key": "diamond_shovel"
+    },
+    {
+      "id": "GOLD_SHOVEL",
+      "key": "gold_shovel"
+    },
+    {
+      "id": "WOODEN_AXE",
+      "key": "wooden_axe"
+    },
+    {
+      "id": "STONE_AXE",
+      "key": "stone_axe"
+    },
+    {
+      "id": "IRON_AXE",
+      "key": "iron_axe"
+    },
+    {
+      "id": "DIAMOND_AXE",
+      "key": "diamond_axe"
+    },
+    {
+      "id": "GOLD_AXE",
+      "key": "gold_axe"
+    },
+    {
+      "id": "LEATHER_HELMET",
+      "key": "leather_helmet"
+    },
+    {
+      "id": "LEATHER_CHESTPLATE",
+      "key": "leather_chestplate"
+    },
+    {
+      "id": "LEATHER_LEGGINGS",
+      "key": "leather_leggings"
+    },
+    {
+      "id": "LEATHER_BOOTS",
+      "key": "leather_boots"
+    },
+    {
+      "id": "IRON_HELMET",
+      "key": "iron_helmet"
+    },
+    {
+      "id": "IRON_CHESTPLATE",
+      "key": "iron_chestplate"
+    },
+    {
+      "id": "IRON_LEGGINGS",
+      "key": "iron_leggings"
+    },
+    {
+      "id": "IRON_BOOTS",
+      "key": "iron_boots"
+    },
+    {
+      "id": "GOLD_HELMET",
+      "key": "gold_helmet"
+    },
+    {
+      "id": "GOLD_CHESTPLATE",
+      "key": "gold_chestplate"
+    },
+    {
+      "id": "GOLD_LEGGINGS",
+      "key": "gold_leggings"
+    },
+    {
+      "id": "GOLD_BOOTS",
+      "key": "gold_boots"
+    },
+    {
+      "id": "DIAMOND_HELMET",
+      "key": "diamond_helmet"
+    },
+    {
+      "id": "DIAMOND_CHESTPLATE",
+      "key": "diamond_chestplate"
+    },
+    {
+      "id": "DIAMOND_LEGGINGS",
+      "key": "diamond_leggings"
+    },
+    {
+      "id": "DIAMOND_BOOTS",
+      "key": "diamond_boots"
+    },
+    {
+      "id": "FLINT",
+      "key": "flint"
+    },
+    {
+      "id": "FLINT_AND_STEEL",
+      "key": "flint_and_steel"
+    },
+    {
+      "id": "SHEARS",
+      "key": "shears"
+    },
+    {
+      "id": "BUCKET",
+      "key": "bucket"
+    },
+    {
+      "id": "WATER_BUCKET",
+      "key": "water_bucket"
+    },
+    {
+      "id": "LAVA_BUCKET",
+      "key": "lava_bucket"
+    },
+    {
+      "id": "BOAT",
+      "key": "oak_boat"
+    },
+    {
+      "id": "MINECART",
+      "key": "minecart"
+    },
+    {
+      "id": "CHARCOAL",
+      "key": "charcoal"
+    },
+    {
+      "id": "BLAZE_ROD",
+      "key": "blaze_rod"
+    },
+    {
+      "id": "BLAZE_POWDER",
+      "key": "blaze_powder"
+    },
+    {
+      "id": "NETHER_WART",
+      "key": "nether_wart"
+    },
+    {
+      "id": "POTION_AWKWARD",
+      "key": "awkward_potion"
+    },
+    {
+      "id": "POTION_SWIFTNESS_II",
+      "key": "potion_of_swiftness_ii"
+    },
+    {
+      "id": "POTION_HEALING_II",
+      "key": "potion_of_healing_ii"
+    },
+    {
+      "id": "POTION_SWIFTNESS_LONG",
+      "key": "potion_of_swiftness_long"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "leather-to-leather-helmet",
+      "output": "LEATHER_HELMET",
+      "key": "minecraft:leather_helmet"
+    },
+    {
+      "id": "leather-to-leather-chestplate",
+      "output": "LEATHER_CHESTPLATE",
+      "key": "minecraft:leather_chestplate"
+    },
+    {
+      "id": "leather-to-leather-leggings",
+      "output": "LEATHER_LEGGINGS",
+      "key": "minecraft:leather_leggings"
+    },
+    {
+      "id": "leather-to-leather-boots",
+      "output": "LEATHER_BOOTS",
+      "key": "minecraft:leather_boots"
+    },
+    {
+      "id": "iron-ingot-to-iron-helmet",
+      "output": "IRON_HELMET",
+      "key": "minecraft:iron-helmet"
+    },
+    {
+      "id": "iron-ingot-to-iron-chestplate",
+      "output": "IRON_CHESTPLATE",
+      "key": "minecraft:iron-chestplate"
+    },
+    {
+      "id": "iron-ingot-to-iron-leggings",
+      "output": "IRON_LEGGINGS",
+      "key": "minecraft:iron-leggings"
+    },
+    {
+      "id": "iron-ingot-to-iron-boots",
+      "output": "IRON_BOOTS",
+      "key": "minecraft:iron-boots"
+    },
+    {
+      "id": "gold-ingot-to-gold-helmet",
+      "output": "GOLD_HELMET",
+      "key": "minecraft:gold_helmet"
+    },
+    {
+      "id": "gold-ingot-to-gold-chestplate",
+      "output": "GOLD_CHESTPLATE",
+      "key": "minecraft:gold_chestplate"
+    },
+    {
+      "id": "gold-ingot-to-gold-leggings",
+      "output": "GOLD_LEGGINGS",
+      "key": "minecraft:gold_leggings"
+    },
+    {
+      "id": "gold-ingot-to-gold-boots",
+      "output": "GOLD_BOOTS",
+      "key": "minecraft:gold_boots"
+    },
+    {
+      "id": "diamond-to-diamond-helmet",
+      "output": "DIAMOND_HELMET",
+      "key": "minecraft:diamond-helmet"
+    },
+    {
+      "id": "diamond-to-diamond-chestplate",
+      "output": "DIAMOND_CHESTPLATE",
+      "key": "minecraft:diamond-chestplate"
+    },
+    {
+      "id": "diamond-to-diamond-leggings",
+      "output": "DIAMOND_LEGGINGS",
+      "key": "minecraft:diamond-leggings"
+    },
+    {
+      "id": "diamond-to-diamond-boots",
+      "output": "DIAMOND_BOOTS",
+      "key": "minecraft:diamond-boots"
+    },
+    {
+      "id": "wood-to-planks",
+      "output": "PLANKS",
+      "key": "minecraft:oak-planks"
+    },
+    {
+      "id": "planks-to-sticks",
+      "output": "STICKS",
+      "key": "minecraft:stick"
+    },
+    {
+      "id": "planks-to-crafting-table",
+      "output": "CRAFTING_TABLE",
+      "key": "minecraft:crafting-table"
+    },
+    {
+      "id": "cobblestone-to-furnace",
+      "output": "FURNACE",
+      "key": "minecraft:furnace"
+    },
+    {
+      "id": "planks-to-chest",
+      "output": "CHEST",
+      "key": "minecraft:chest"
+    },
+    {
+      "id": "book-diamonds-obsidian-to-enchanting-table",
+      "output": "ENCHANTING_TABLE",
+      "key": "minecraft:enchanting-table"
+    },
+    {
+      "id": "iron-blocks-iron-ingots-to-anvil",
+      "output": "ANVIL",
+      "key": "minecraft:anvil"
+    },
+    {
+      "id": "iron-ingots-to-cauldron",
+      "output": "CAULDRON",
+      "key": "minecraft:cauldron"
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-rails",
+      "output": "RAIL",
+      "key": "minecraft:rail"
+    },
+    {
+      "id": "gold-redstone-to-powered-rails",
+      "output": "POWERED_RAIL",
+      "key": "minecraft:powered-rail"
+    },
+    {
+      "id": "planks-to-door",
+      "output": "DOOR",
+      "key": "minecraft:door"
+    },
+    {
+      "id": "sticks-to-ladder",
+      "output": "LADDER",
+      "key": "minecraft:ladder"
+    },
+    {
+      "id": "sugar-cane-to-paper",
+      "output": "PAPER",
+      "key": "minecraft:paper"
+    },
+    {
+      "id": "iron-ingots-redstone-dust-to-compass",
+      "output": "COMPASS",
+      "key": "minecraft:compass"
+    },
+    {
+      "id": "gold-ingots-redstone-dust-to-clock",
+      "output": "CLOCK",
+      "key": "minecraft:clock"
+    },
+    {
+      "id": "paper-compass-to-map",
+      "output": "MAP",
+      "key": "minecraft:map"
+    },
+    {
+      "id": "glowstone-dust-to-glowstone",
+      "output": "GLOWSTONE",
+      "key": "minecraft:glowstone"
+    },
+    {
+      "id": "blaze-rod-and-cobblestone-to-brewing-stand",
+      "output": "BREWING_STAND",
+      "key": "minecraft:brewing_stand"
+    },
+    {
+      "id": "blaze-rod-to-blaze-powder",
+      "output": "BLAZE_POWDER",
+      "key": "minecraft:blaze_powder"
+    },
+    {
+      "id": "ender-pearl-and-blaze-powder-to-ender-eye",
+      "output": "ENDER_EYE",
+      "key": "minecraft:eye-of-ender"
+    },
+    {
+      "id": "glass-to-bottles",
+      "output": "GLASS_BOTTLE",
+      "key": "minecraft:glass-bottle"
+    },
+    {
+      "id": "bottle-and-nether-wart-to-awkward",
+      "output": "POTION_AWKWARD",
+      "key": "minecraft:awkward_potion"
+    },
+    {
+      "id": "awkward-and-redstone-to-swiftness",
+      "output": "POTION_SWIFTNESS",
+      "key": "minecraft:swiftness"
+    },
+    {
+      "id": "swiftness-and-redstone-to-swiftness-long",
+      "output": "POTION_SWIFTNESS_LONG",
+      "key": "minecraft:long_swiftness"
+    },
+    {
+      "id": "swiftness-and-glowstone-to-swiftness-ii",
+      "output": "POTION_SWIFTNESS_II",
+      "key": "minecraft:strong_swiftness"
+    },
+    {
+      "id": "healing-and-glowstone-to-healing-ii",
+      "output": "POTION_HEALING_II",
+      "key": "minecraft:strong_healing"
+    },
+    {
+      "id": "awkward-and-glowstone-to-healing",
+      "output": "POTION_HEALING",
+      "key": "minecraft:healing"
+    },
+    {
+      "id": "glowstone-and-redstone-to-lamp",
+      "output": "REDSTONE_LAMP",
+      "key": "minecraft:redstone-lamp"
+    },
+    {
+      "id": "coal-and-stick-to-torches",
+      "output": "TORCH",
+      "key": "minecraft:torch"
+    },
+    {
+      "id": "charcoal-and-stick-to-torches",
+      "output": "TORCH",
+      "key": "minecraft:torch"
+    },
+    {
+      "id": "string-and-sticks-to-bow",
+      "output": "BOW",
+      "key": "minecraft:bow"
+    },
+    {
+      "id": "planks-and-iron-ingot-to-shield",
+      "output": "SHIELD",
+      "key": "minecraft:shield"
+    },
+    {
+      "id": "planks-to-boat",
+      "output": "BOAT",
+      "key": "minecraft:oak-boat"
+    },
+    {
+      "id": "iron-ingots-to-minecart",
+      "output": "MINECART",
+      "key": "minecraft:minecart"
+    },
+    {
+      "id": "gold-and-apple-to-golden-apple",
+      "output": "GOLDEN_APPLE",
+      "key": "minecraft:golden-apple"
+    },
+    {
+      "id": "wool-and-planks-to-bed",
+      "output": "BED",
+      "key": "minecraft:bed"
+    },
+    {
+      "id": "sticks-and-string-to-fishing-rod",
+      "output": "FISHING_ROD",
+      "key": "minecraft:fishing-rod"
+    },
+    {
+      "id": "iron-ingots-to-shears",
+      "output": "SHEARS",
+      "key": "minecraft:shears"
+    },
+    {
+      "id": "bone-to-bone-meal",
+      "output": "BONE_MEAL",
+      "key": "minecraft:bone-meal"
+    },
+    {
+      "id": "wheat-to-bread",
+      "output": "BREAD",
+      "key": "minecraft:bread"
+    },
+    {
+      "id": "flint-stick-feather-to-arrows",
+      "output": "ARROW",
+      "key": "minecraft:arrow"
+    },
+    {
+      "id": "iron-ingots-to-bucket",
+      "output": "BUCKET",
+      "key": "minecraft:bucket"
+    },
+    {
+      "id": "flint-and-iron-to-flint-and-steel",
+      "output": "FLINT_AND_STEEL",
+      "key": "minecraft:flint-and-steel"
+    },
+    {
+      "id": "wood-to-charcoal",
+      "output": "CHARCOAL",
+      "key": "minecraft:charcoal"
+    },
+    {
+      "id": "raw-iron-to-iron-ingot",
+      "output": "IRON_INGOT",
+      "key": "minecraft:iron_ingot_from_raw_iron"
+    },
+    {
+      "id": "raw-gold-to-gold-ingot",
+      "output": "GOLD_INGOT",
+      "key": "minecraft:gold_ingot_from_raw_gold"
+    },
+    {
+      "id": "cobblestone-to-stone",
+      "output": "STONE",
+      "key": "minecraft:stone"
+    },
+    {
+      "id": "stone-to-pressure-plate",
+      "output": "PRESSURE_PLATE",
+      "key": "minecraft:pressure-plate"
+    },
+    {
+      "id": "stone-to-stone-slab",
+      "output": "STONE_SLAB",
+      "key": "minecraft:stone-slab"
+    },
+    {
+      "id": "planks-to-oak-stairs",
+      "output": "OAK_STAIRS",
+      "key": "minecraft:oak-stairs"
+    },
+    {
+      "id": "coal-to-coal-block",
+      "output": "COAL_BLOCK",
+      "key": "minecraft:coal-block"
+    },
+    {
+      "id": "coal-block-to-coal",
+      "output": "COAL",
+      "key": "minecraft:coal-from-block"
+    },
+    {
+      "id": "iron-ingots-to-iron-block",
+      "output": "IRON_BLOCK",
+      "key": "minecraft:iron-block"
+    },
+    {
+      "id": "iron-block-to-iron-ingots",
+      "output": "IRON_INGOT",
+      "key": "minecraft:iron-from-block"
+    },
+    {
+      "id": "gold-ingots-to-gold-block",
+      "output": "GOLD_BLOCK",
+      "key": "minecraft:gold-block"
+    },
+    {
+      "id": "gold-block-to-gold-ingots",
+      "output": "GOLD_INGOT",
+      "key": "minecraft:gold-ingot"
+    },
+    {
+      "id": "diamonds-to-diamond-block",
+      "output": "DIAMOND_BLOCK",
+      "key": "minecraft:diamond-block"
+    },
+    {
+      "id": "diamond-block-to-diamonds",
+      "output": "DIAMOND",
+      "key": "minecraft:diamond-from-block"
+    },
+    {
+      "id": "redstone-dust-to-redstone-block",
+      "output": "REDSTONE_BLOCK",
+      "key": "minecraft:redstone-block"
+    },
+    {
+      "id": "redstone-block-to-redstone-dust",
+      "output": "REDSTONE_DUST",
+      "key": "minecraft:redstone-from-block"
+    },
+    {
+      "id": "lapis-lazuli-to-lapis-block",
+      "output": "LAPIS_BLOCK",
+      "key": "minecraft:lapis-block"
+    },
+    {
+      "id": "lapis-block-to-lapis-lazuli",
+      "output": "LAPIS_LAZULI",
+      "key": "minecraft:lapis-from-block"
+    },
+    {
+      "id": "emeralds-to-emerald-block",
+      "output": "EMERALD_BLOCK",
+      "key": "minecraft:emerald-block"
+    },
+    {
+      "id": "emerald-block-to-emeralds",
+      "output": "EMERALD",
+      "key": "minecraft:emerald-from-block"
+    },
+    {
+      "id": "sand-to-glass",
+      "output": "GLASS",
+      "key": "minecraft:glass"
+    },
+    {
+      "id": "raw-beef-to-cooked-beef",
+      "output": "COOKED_BEEF",
+      "key": "minecraft:cooked_beef"
+    },
+    {
+      "id": "raw-pork-to-cooked-porkchop",
+      "output": "COOKED_PORKCHOP",
+      "key": "minecraft:cooked_porkchop"
+    },
+    {
+      "id": "raw-mutton-to-cooked-mutton",
+      "output": "COOKED_MUTTON",
+      "key": "minecraft:cooked_mutton"
+    },
+    {
+      "id": "raw-chicken-to-cooked-chicken",
+      "output": "COOKED_CHICKEN",
+      "key": "minecraft:cooked_chicken"
+    },
+    {
+      "id": "raw-cod-to-cooked-cod",
+      "output": "COOKED_COD",
+      "key": "minecraft:cooked_cod"
+    },
+    {
+      "id": "raw-salmon-to-cooked-salmon",
+      "output": "COOKED_SALMON",
+      "key": "minecraft:cooked_salmon"
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-sword",
+      "output": "WOODEN_SWORD",
+      "key": "minecraft:wooden-sword"
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-sword",
+      "output": "STONE_SWORD",
+      "key": "minecraft:stone-sword"
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-sword",
+      "output": "IRON_SWORD",
+      "key": "minecraft:iron-sword"
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-sword",
+      "output": "DIAMOND_SWORD",
+      "key": "minecraft:diamond-sword"
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-sword",
+      "output": "GOLD_SWORD",
+      "key": "minecraft:gold-sword"
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-pickaxe",
+      "output": "WOODEN_PICKAXE",
+      "key": "minecraft:wooden-pickaxe"
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-pickaxe",
+      "output": "STONE_PICKAXE",
+      "key": "minecraft:stone-pickaxe"
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-pickaxe",
+      "output": "IRON_PICKAXE",
+      "key": "minecraft:iron-pickaxe"
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-pickaxe",
+      "output": "DIAMOND_PICKAXE",
+      "key": "minecraft:diamond-pickaxe"
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-pickaxe",
+      "output": "GOLD_PICKAXE",
+      "key": "minecraft:gold-pickaxe"
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-shovel",
+      "output": "WOODEN_SHOVEL",
+      "key": "minecraft:wooden-shovel"
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-shovel",
+      "output": "STONE_SHOVEL",
+      "key": "minecraft:stone-shovel"
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-shovel",
+      "output": "IRON_SHOVEL",
+      "key": "minecraft:iron-shovel"
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-shovel",
+      "output": "DIAMOND_SHOVEL",
+      "key": "minecraft:diamond-shovel"
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-shovel",
+      "output": "GOLD_SHOVEL",
+      "key": "minecraft:gold-shovel"
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-hoe",
+      "output": "WOODEN_HOE",
+      "key": "minecraft:wooden-hoe"
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-hoe",
+      "output": "STONE_HOE",
+      "key": "minecraft:stone-hoe"
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-hoe",
+      "output": "IRON_HOE",
+      "key": "minecraft:iron-hoe"
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-hoe",
+      "output": "DIAMOND_HOE",
+      "key": "minecraft:diamond-hoe"
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-hoe",
+      "output": "GOLD_HOE",
+      "key": "minecraft:gold-hoe"
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-axe",
+      "output": "WOODEN_AXE",
+      "key": "minecraft:wooden-axe"
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-axe",
+      "output": "STONE_AXE",
+      "key": "minecraft:stone-axe"
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-axe",
+      "output": "IRON_AXE",
+      "key": "minecraft:iron-axe"
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-axe",
+      "output": "DIAMOND_AXE",
+      "key": "minecraft:diamond-axe"
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-axe",
+      "output": "GOLD_AXE",
+      "key": "minecraft:gold-axe"
+    }
+  ],
+  "mobs": [
+    {
+      "id": "Zombie",
+      "key": "zombie"
+    },
+    {
+      "id": "Skeleton",
+      "key": "skeleton"
+    },
+    {
+      "id": "Creeper",
+      "key": "creeper"
+    },
+    {
+      "id": "Spider",
+      "key": "spider"
+    },
+    {
+      "id": "Enderman",
+      "key": "enderman"
+    },
+    {
+      "id": "Witch",
+      "key": "witch"
+    },
+    {
+      "id": "Drowned",
+      "key": "drowned"
+    },
+    {
+      "id": "ZombieVillager",
+      "key": "zombie_villager"
+    },
+    {
+      "id": "Blaze",
+      "key": "blaze"
+    },
+    {
+      "id": "Ghast",
+      "key": "ghast"
+    },
+    {
+      "id": "Shulker",
+      "key": "shulker"
+    },
+    {
+      "id": "EnderDragon",
+      "key": "ender_dragon"
+    },
+    {
+      "id": "Villager",
+      "key": "villager"
+    },
+    {
+      "id": "Cow",
+      "key": "cow"
+    },
+    {
+      "id": "Pig",
+      "key": "pig"
+    },
+    {
+      "id": "Sheep",
+      "key": "sheep"
+    },
+    {
+      "id": "Chicken",
+      "key": "chicken"
+    },
+    {
+      "id": "Bat",
+      "key": "bat"
+    },
+    {
+      "id": "Squid",
+      "key": "squid"
+    },
+    {
+      "id": "Bee",
+      "key": "bee"
+    }
+  ],
+  "biomes": [
+    {
+      "id": "PLAINS",
+      "key": "plains"
+    },
+    {
+      "id": "DESERT",
+      "key": "desert"
+    },
+    {
+      "id": "FOREST",
+      "key": "forest"
+    },
+    {
+      "id": "FLOWER_FOREST",
+      "key": "flower_forest"
+    },
+    {
+      "id": "OCEAN",
+      "key": "ocean"
+    },
+    {
+      "id": "MOUNTAINS",
+      "key": "windswept_hills"
+    },
+    {
+      "id": "SNOW",
+      "key": "snowy_plains"
+    },
+    {
+      "id": "SWAMP",
+      "key": "swamp"
+    },
+    {
+      "id": "JUNGLE",
+      "key": "jungle"
+    },
+    {
+      "id": "BEACH",
+      "key": "beach"
+    },
+    {
+      "id": "RIVER",
+      "key": "river"
+    },
+    {
+      "id": "TAIGA",
+      "key": "taiga"
+    },
+    {
+      "id": "SAVANNA",
+      "key": "savanna"
+    }
+  ]
+}

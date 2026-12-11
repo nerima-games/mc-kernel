@@ -55,6 +55,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       verify_outcome: ${{ steps.verify.outcome }}
+      content_checks: ${{ steps.content.outputs.checks }}
 
     steps:
       - name: Checkout
@@ -121,7 +122,20 @@ jobs:
       # clean state, so this is not load-bearing for that step, only for the
       # self-import test.
       - name: Build
+        id: build
         run: nix develop --command pnpm build
+
+      # The counts do not depend on Verify, so a failing test still publishes
+      # them. The status job installs nothing, so it reads the checks from this
+      # job's output. Only the five kinds the kernel registers are measured here;
+      # `content/enchantments` is published by mx-gameplay and
+      # `content/texture-tiles` by mc-render.
+      - name: Measure content counts
+        id: content
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          nix develop --command pnpm status:content --out content-checks.json
+          echo "checks=$(jq -c . content-checks.json)" >> "$GITHUB_OUTPUT"
 
       # verify covers typecheck, lint, and the unit suite (3 stages). Coverage
       # and the dependency-boundary typecheck are their own steps below so a
@@ -198,10 +212,13 @@ jobs:
       # A `partial` row is added once its implementation lands. The verdict is
       # the ci job's Verify step outcome, not the job's result: an Audit or
       # Coverage failure leaves the row passed, and a failure in typecheck, lint
-      # or the suite marks it failed.
+      # or the suite marks it failed. The `content/*` checks come from the ci
+      # job's Measure content counts step; when it did not run they are left out
+      # and the site shows them as not reported.
       - name: Write status checks
         env:
           VERIFY_OUTCOME: ${{ needs.ci.outputs.verify_outcome }}
+          CONTENT_CHECKS: ${{ needs.ci.outputs.content_checks }}
         run: |
           case "${VERIFY_OUTCOME}" in
             success) verdict=pass; reason="" ;;
@@ -218,6 +235,10 @@ jobs:
                 verdict: $verdict, evidence: [], testRef: {file}, measuredAt: $measuredAt
               } + (if $reason == "" then {} else {reason: $reason} end))
           ' > status-checks.json
+          if [ -n "${CONTENT_CHECKS}" ]; then
+            jq --argjson content "${CONTENT_CHECKS}" '. + $content' status-checks.json > status-checks.merged.json
+            mv status-checks.merged.json status-checks.json
+          fi
 
       # Pinned to a commit (SUPPLY_CHAIN.md "アクションの固定").
       - name: Publish status
