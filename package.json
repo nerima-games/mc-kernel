@@ -389,6 +389,8 @@
     "check:conformance": "vitest run test/vanilla-26-3.test.ts",
     "generate:vanilla": "node --experimental-strip-types scripts/generate-vanilla-tables.ts",
     "generate:block-hardness": "node --experimental-strip-types scripts/generate-block-hardness.ts",
+    "generate:reference-content-ids": "node --experimental-strip-types scripts/status/generate-reference-content-ids.ts",
+    "status:content": "node --experimental-strip-types scripts/status/content-counts.ts",
     "golden:fetch": "node --experimental-strip-types scripts/fetch-vanilla-golden.ts --out test/golden",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
