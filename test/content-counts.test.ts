@@ -238,7 +238,8 @@ describe('toStatusChecks', () => {
   it('states that recipe inputs were not compared', () => {
     const [check] = toStatusChecks([{ id: 'content/recipes', count: 112, threshold: 112, missing: [] }], reference, measuredAt)
     expect(check?.verdict).toBe('pass')
-    expect(check?.reason).toContain('入力')
+    expect(check?.title).toContain('出力のみの照合')
+    expect(check?.reason).toContain('入力は照合していない')
   })
 
   it('keeps the reason under the status/v1 text limit when many IDs are missing', () => {

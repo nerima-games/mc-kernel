@@ -70,7 +70,7 @@ type Kind = {
 const KINDS: Readonly<Record<ContentCheckId, Kind>> = {
   'content/blocks': { id: 'content/blocks', title: 'ブロックの登録数と参照 ID', unit: 'blocks', threshold: 120 },
   'content/items': { id: 'content/items', title: 'アイテムの登録数と参照 ID', unit: 'items', threshold: 124 },
-  'content/recipes': { id: 'content/recipes', title: 'レシピの登録数と参照 ID・出力', unit: 'recipes', threshold: 112 },
+  'content/recipes': { id: 'content/recipes', title: 'レシピの登録数と参照 ID（出力のみの照合）', unit: 'recipes', threshold: 112 },
   'content/mobs': { id: 'content/mobs', title: 'mob の登録数と参照 ID', unit: 'mobs', threshold: 20 },
   'content/biomes': { id: 'content/biomes', title: 'バイオームの登録数と参照 ID', unit: 'biomes', threshold: 13 },
 }
@@ -142,7 +142,8 @@ const listMissing = (missing: ReadonlyArray<string>): string => {
   return `${shown.join(', ')}${rest > 0 ? ` ほか ${String(rest)} 件` : ''}`
 }
 
-const RECIPE_INPUT_NOTE = 'レシピの入力は参照データに無いため照合していない（出力だけ照合した）。'
+const RECIPE_INPUT_NOTE =
+  '出力のみの照合: 参照データにレシピの入力が無いため、入力は照合していない。DoD-2 の pass 条件にはレシピの入力照合が残っている。'
 
 export type StatusCheck = {
   readonly id: ContentCheckId
