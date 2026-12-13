@@ -13,6 +13,8 @@ import {
   SUPPORTED_VANILLA_ENCHANTMENT_IDS,
   SUPPORTED_VANILLA_ENCHANTMENT_RULES,
   VANILLA_CRAFTING_RECIPES,
+  VANILLA_BREWING_RECIPES,
+  VANILLA_SMELTING_RECIPES,
   VANILLA_ITEM_TAG_MEMBERSHIPS,
 } from '../src/index.js'
 import { propertiesOfBiomeType } from '../src/domain/world/biome-validation.js'
@@ -42,6 +44,72 @@ const golden = {
 
 const keysOf = (value: Readonly<Record<string, unknown>>): ReadonlyArray<string> => Object.keys(value)
 
+const smeltingCrosswalk = [
+  ['charcoal', 'charcoal'],
+  ['popped_chorus_fruit', 'popped_chorus_fruit'],
+  ['baked_potato', 'baked_potato'],
+  ['cooked_beef', 'cooked_beef'],
+  ['cooked_porkchop', 'cooked_porkchop'],
+  ['cooked_mutton', 'cooked_mutton'],
+  ['cooked_chicken', 'cooked_chicken'],
+  ['cooked_rabbit', 'cooked_rabbit'],
+  ['cooked_cod', 'cooked_cod'],
+  ['cooked_salmon', 'cooked_salmon'],
+  ['iron_ingot_from_raw_iron', 'iron_ingot_from_smelting_raw_iron'],
+  ['iron_ingot_from_iron_ore', 'iron_ingot_from_smelting_iron_ore'],
+  ['copper_ingot_from_raw_copper', 'copper_ingot_from_smelting_raw_copper'],
+  ['copper_ingot_from_copper_ore', 'copper_ingot_from_smelting_copper_ore'],
+  ['copper_ingot_from_deepslate_copper_ore', 'copper_ingot_from_smelting_deepslate_copper_ore'],
+  ['gold_ingot_from_raw_gold', 'gold_ingot_from_smelting_raw_gold'],
+  ['gold_ingot_from_gold_ore', 'gold_ingot_from_smelting_gold_ore'],
+  ['gold_ingot_from_deepslate_gold_ore', 'gold_ingot_from_smelting_deepslate_gold_ore'],
+  ['stone', 'stone'],
+  ['glass', 'glass'],
+  ['nether_brick', 'nether_brick'],
+  ['coal_from_coal_ore', 'coal_from_smelting_coal_ore'],
+  ['diamond_from_diamond_ore', 'diamond_from_smelting_diamond_ore'],
+  ['emerald_from_emerald_ore', 'emerald_from_smelting_emerald_ore'],
+  ['lapis_lazuli_from_lapis_ore', 'lapis_lazuli_from_smelting_lapis_ore'],
+  ['redstone_from_redstone_ore', 'redstone_from_smelting_redstone_ore'],
+  ['iron_ingot_from_deepslate_iron_ore', 'iron_ingot_from_smelting_deepslate_iron_ore'],
+  ['coal_from_deepslate_coal_ore', 'coal_from_smelting_deepslate_coal_ore'],
+  ['diamond_from_deepslate_diamond_ore', 'diamond_from_smelting_deepslate_diamond_ore'],
+  ['emerald_from_deepslate_emerald_ore', 'emerald_from_smelting_deepslate_emerald_ore'],
+  ['lapis_lazuli_from_deepslate_lapis_ore', 'lapis_lazuli_from_smelting_deepslate_lapis_ore'],
+  ['redstone_from_deepslate_redstone_ore', 'redstone_from_smelting_deepslate_redstone_ore'],
+] as const
+
+const brewingCrosswalk = [
+  ['awkward_potion', 'water_nether_wart'],
+  ['swiftness', 'awkward_sugar'],
+  ['strong_swiftness', 'swiftness_glowstone_dust'],
+  ['long_swiftness', 'swiftness_redstone'],
+  ['poison', 'awkward_spider_eye'],
+  ['regeneration', 'awkward_ghast_tear'],
+  ['healing', 'awkward_glistering_melon_slice'],
+  ['strong_healing', 'healing_glowstone_dust'],
+] as const
+
+const smeltingGolden = Schema.Struct({
+  type: Schema.Literal('minecraft:smelting'), ingredient: Schema.String,
+  experience: Schema.Number, cookingtime: Schema.Number,
+  result: Schema.Struct({ id: Schema.String }),
+})
+const brewingGolden = Schema.Struct({
+  type: Schema.Literal('minecraft:brewing'),
+  input: Schema.Struct({ item: Schema.String, potion_contents: Schema.Struct({ potions: Schema.String }) }),
+  reagent: Schema.Struct({ item: Schema.String }),
+  output: Schema.Struct({ id: Schema.String, components: Schema.Struct({
+    'minecraft:potion_contents': Schema.Struct({ potion: Schema.String }),
+  }) }),
+})
+const potionIds: Readonly<Record<string, string>> = {
+  water_bottle: 'water', awkward_potion: 'awkward', potion_of_swiftness: 'swiftness',
+  potion_of_swiftness_ii: 'strong_swiftness', potion_of_swiftness_long: 'long_swiftness',
+  potion_of_poison: 'poison', potion_of_regeneration: 'regeneration',
+  potion_of_healing: 'healing', potion_of_healing_ii: 'strong_healing',
+}
+
 const conformanceDocument = readFileSync(join(process.cwd(), 'docs', 'conformance.md'), 'utf8')
 
 const conformanceCounts = (id: string, prefix: string): readonly [number, number] => {
@@ -53,6 +121,51 @@ const conformanceCounts = (id: string, prefix: string): readonly [number, number
 }
 
 describe('Minecraft Java Edition 26.3 V-1 golden', () => {
+  it('matches every represented smelting input and output against the golden', () => {
+    expect(smeltingCrosswalk).toHaveLength(32)
+    expect(VANILLA_SMELTING_RECIPES.map(({ id }) => id).sort()).toEqual(
+      smeltingCrosswalk.map(([id]) => `minecraft:${id}`).sort(),
+    )
+    const tagContains = (tag: string, item: string): boolean => {
+      const row = Schema.decodeUnknownSync(Schema.Struct({ values: Schema.Array(Schema.String) }))(golden.tag[tag])
+      return row.values.some((value) => value === `minecraft:${item}` ||
+        (value.startsWith('#minecraft:') && tagContains(value.slice(11), item)))
+    }
+    for (const [id, goldenId] of smeltingCrosswalk) {
+      const recipe = VANILLA_SMELTING_RECIPES.find((entry) => entry.id === `minecraft:${id}`)
+      expect(recipe, id).toBeDefined()
+      if (recipe === undefined) throw new Error(`Missing smelting recipe ${id}`)
+      const reference = Schema.decodeUnknownSync(smeltingGolden)(golden.recipe[goldenId])
+      if (reference.ingredient.startsWith('#minecraft:')) {
+        expect(tagContains(reference.ingredient.slice(11), recipe.input), id).toBe(true)
+      } else {
+        expect(`minecraft:${recipe.input}`, id).toBe(reference.ingredient)
+      }
+      expect(`minecraft:${recipe.output.item === 'redstone_dust' ? 'redstone' : recipe.output.item}`, id).toBe(reference.result.id)
+      expect(recipe.output.count, id).toBe(1)
+      expect(recipe.experience, id).toBe(reference.experience)
+      expect(recipe.cookTimeSecs * 20, id).toBe(reference.cookingtime)
+    }
+  })
+
+  it('matches every represented brewing input, reagent, and output against the golden', () => {
+    expect(brewingCrosswalk).toHaveLength(8)
+    expect(VANILLA_BREWING_RECIPES.map(({ id }) => id).sort()).toEqual(
+      brewingCrosswalk.map(([id]) => `minecraft:${id}`).sort(),
+    )
+    for (const [id, goldenId] of brewingCrosswalk) {
+      const recipe = VANILLA_BREWING_RECIPES.find((entry) => entry.id === `minecraft:${id}`)
+      expect(recipe, id).toBeDefined()
+      if (recipe === undefined) throw new Error(`Missing brewing recipe ${id}`)
+      const reference = Schema.decodeUnknownSync(brewingGolden)(golden.recipe[`brewing/potion_${goldenId}`])
+      expect(reference.input.item, id).toBe('minecraft:potion')
+      expect(reference.input.potion_contents.potions, id).toBe(`minecraft:${potionIds[recipe.input]}`)
+      expect(reference.reagent.item, id).toBe(`minecraft:${recipe.ingredient === 'redstone_dust' ? 'redstone' : recipe.ingredient}`)
+      expect(reference.output.id, id).toBe('minecraft:potion')
+      expect(reference.output.components['minecraft:potion_contents'].potion, id).toBe(`minecraft:${potionIds[recipe.output]}`)
+    }
+  })
+
   it('decodes all kernel-owned golden categories through Schema', () => {
     expect(keysOf(golden.biome)).toHaveLength(67)
     expect(keysOf(golden.block)).toHaveLength(1286)

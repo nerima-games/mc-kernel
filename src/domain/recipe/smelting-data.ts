@@ -135,7 +135,6 @@ export const VANILLA_SMELTING_RECIPES: SmeltingRecipeTable = [
   furnaceRecipe('minecraft:emerald_from_emerald_ore', 'emerald_ore', 'emerald', 1, ['furnace', 'blast_furnace']),
   furnaceRecipe('minecraft:lapis_lazuli_from_lapis_ore', 'lapis_ore', 'lapis_lazuli', 0.2, ['furnace', 'blast_furnace']),
   furnaceRecipe('minecraft:redstone_from_redstone_ore', 'redstone_ore', 'redstone_dust', 0.7, ['furnace', 'blast_furnace']),
-  furnaceRecipe('minecraft:amethyst_shard_from_amethyst_block', 'amethyst_block', 'amethyst_shard', 0.2),
   furnaceRecipe('minecraft:iron_ingot_from_deepslate_iron_ore', 'deepslate_iron_ore', 'iron_ingot', 0.7, ['furnace', 'blast_furnace']),
   furnaceRecipe('minecraft:coal_from_deepslate_coal_ore', 'deepslate_coal_ore', 'coal', 0.1, ['furnace', 'blast_furnace']),
   furnaceRecipe('minecraft:diamond_from_deepslate_diamond_ore', 'deepslate_diamond_ore', 'diamond', 1, ['furnace', 'blast_furnace']),

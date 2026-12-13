@@ -31,7 +31,7 @@ const expectSmeltingRecipe = (
 describe('smelting data', () => {
   it('keeps the cooking stations and built-in recipe and fuel tables', () => {
     expect(COOKING_STATIONS).toEqual(['furnace', 'blast_furnace', 'smoker'])
-    expect(VANILLA_SMELTING_RECIPES.length).toBeGreaterThan(10)
+    expect(VANILLA_SMELTING_RECIPES).toHaveLength(32)
     expect(VANILLA_FUEL_RULES.map(({ fuel, burnTimeSecs }) => [fuel, burnTimeSecs])).toStrictEqual([
       ['coal', 80],
       ['charcoal', 80],
