@@ -213,13 +213,12 @@ jobs:
           persist-credentials: false
 
       # Only I-41 ledger rows measured directly by package tests are published.
-      # Recipe crosswalk tests cover the previously missing reference checks.
-      # The verdict is
-      # the ci job's Verify step outcome, not the job's result: an Audit or
-      # Coverage failure leaves the row passed, and a failure in typecheck, lint
-      # or the suite marks it failed. The `content/*` checks come from the ci
-      # job's Measure content counts step; when it did not run they are left out
-      # and the site shows them as not reported.
+      # Tests compare the smelting and brewing tables with the 26.3 golden.
+      # The verdict is the ci job's Verify step outcome, not the job's result:
+      # an Audit or Coverage failure leaves the row passed, and a failure in
+      # typecheck, lint or the suite marks it failed. The `content/*` checks
+      # come from the ci job's Measure content counts step; when it did not run
+      # they are left out and the site shows them as not reported.
       - name: Write status checks
         env:
           VERIFY_OUTCOME: ${{ needs.ci.outputs.verify_outcome }}

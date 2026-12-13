@@ -92,6 +92,7 @@ const brewingCrosswalk = [
 
 const smeltingGolden = Schema.Struct({
   type: Schema.Literal('minecraft:smelting'), ingredient: Schema.String,
+  experience: Schema.Number, cookingtime: Schema.Number,
   result: Schema.Struct({ id: Schema.String }),
 })
 const brewingGolden = Schema.Struct({
@@ -142,6 +143,8 @@ describe('Minecraft Java Edition 26.3 V-1 golden', () => {
       }
       expect(`minecraft:${recipe.output.item === 'redstone_dust' ? 'redstone' : recipe.output.item}`, id).toBe(reference.result.id)
       expect(recipe.output.count, id).toBe(1)
+      expect(recipe.experience, id).toBe(reference.experience)
+      expect(recipe.cookTimeSecs * 20, id).toBe(reference.cookingtime)
     }
   })
 
