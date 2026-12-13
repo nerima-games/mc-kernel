@@ -212,9 +212,9 @@ jobs:
         with:
           persist-credentials: false
 
-      # Only ledger rows whose audit status in completion-criteria.md of
-      # mc-compose is `implemented` and that a package test measures directly.
-      # A `partial` row is added once its implementation lands. The verdict is
+      # Only I-41 ledger rows measured directly by package tests are published.
+      # Recipe crosswalk tests cover the previously missing reference checks.
+      # The verdict is
       # the ci job's Verify step outcome, not the job's result: an Audit or
       # Coverage failure leaves the row passed, and a failure in typecheck, lint
       # or the suite marks it failed. The `content/*` checks come from the ci
@@ -233,7 +233,8 @@ jobs:
           jq -n --arg verdict "${verdict}" --arg reason "${reason}" \
             --arg measuredAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
             [
-              {id: "ledger/content/block-types", title: "ブロック種別の登録テスト", file: "test/block-registry.test.ts"}
+              {id: "ledger/content/item-types", title: "アイテム種別の登録テスト", file: "test/reference-item-crosswalk.test.ts"},
+              {id: "ledger/content/recipes", title: "レシピの照合テスト", file: "test/vanilla-26-3.test.ts"}
             ]
             | map({
                 id, title, group: "ledger", owner: "mc-kernel",
