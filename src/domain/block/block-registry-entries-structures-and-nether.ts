@@ -163,6 +163,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
       capabilities: { suffocates: false, validSpawnSurface: false },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         lightEmission: 11,
         hardness: UNBREAKABLE_HARDNESS,
         friction: 0,
