@@ -590,6 +590,643 @@ export const VANILLA_26_3_ENCHANTMENT_MAX_LEVELS = {
   "vanishing_curse": 1,
   "wind_burst": 3
 } as const
+export const VANILLA_26_3_ENCHANTMENT_ITEM_TAGS = {
+  "aqua_affinity": {
+    "supported": "enchantable/head_armor",
+    "primary": "enchantable/head_armor"
+  },
+  "bane_of_arthropods": {
+    "supported": "enchantable/weapon",
+    "primary": "enchantable/melee_weapon"
+  },
+  "binding_curse": {
+    "supported": "enchantable/equippable",
+    "primary": "enchantable/equippable"
+  },
+  "blast_protection": {
+    "supported": "enchantable/armor",
+    "primary": "enchantable/armor"
+  },
+  "breach": {
+    "supported": "enchantable/mace",
+    "primary": "enchantable/mace"
+  },
+  "channeling": {
+    "supported": "enchantable/trident",
+    "primary": "enchantable/trident"
+  },
+  "density": {
+    "supported": "enchantable/mace",
+    "primary": "enchantable/mace"
+  },
+  "depth_strider": {
+    "supported": "enchantable/foot_armor",
+    "primary": "enchantable/foot_armor"
+  },
+  "efficiency": {
+    "supported": "enchantable/mining",
+    "primary": "enchantable/mining"
+  },
+  "feather_falling": {
+    "supported": "enchantable/foot_armor",
+    "primary": "enchantable/foot_armor"
+  },
+  "fire_aspect": {
+    "supported": "enchantable/fire_aspect",
+    "primary": "enchantable/melee_weapon"
+  },
+  "fire_protection": {
+    "supported": "enchantable/armor",
+    "primary": "enchantable/armor"
+  },
+  "flame": {
+    "supported": "enchantable/bow",
+    "primary": "enchantable/bow"
+  },
+  "fortune": {
+    "supported": "enchantable/mining_loot",
+    "primary": "enchantable/mining_loot"
+  },
+  "frost_walker": {
+    "supported": "enchantable/foot_armor",
+    "primary": "enchantable/foot_armor"
+  },
+  "impaling": {
+    "supported": "enchantable/trident",
+    "primary": "enchantable/trident"
+  },
+  "infinity": {
+    "supported": "enchantable/bow",
+    "primary": "enchantable/bow"
+  },
+  "knockback": {
+    "supported": "enchantable/melee_weapon",
+    "primary": "enchantable/melee_weapon"
+  },
+  "looting": {
+    "supported": "enchantable/melee_weapon",
+    "primary": "enchantable/melee_weapon"
+  },
+  "loyalty": {
+    "supported": "enchantable/trident",
+    "primary": "enchantable/trident"
+  },
+  "luck_of_the_sea": {
+    "supported": "enchantable/fishing",
+    "primary": "enchantable/fishing"
+  },
+  "lunge": {
+    "supported": "enchantable/lunge",
+    "primary": "enchantable/lunge"
+  },
+  "lure": {
+    "supported": "enchantable/fishing",
+    "primary": "enchantable/fishing"
+  },
+  "mending": {
+    "supported": "enchantable/durability",
+    "primary": "enchantable/durability"
+  },
+  "multishot": {
+    "supported": "enchantable/crossbow",
+    "primary": "enchantable/crossbow"
+  },
+  "piercing": {
+    "supported": "enchantable/crossbow",
+    "primary": "enchantable/crossbow"
+  },
+  "power": {
+    "supported": "enchantable/bow",
+    "primary": "enchantable/bow"
+  },
+  "projectile_protection": {
+    "supported": "enchantable/armor",
+    "primary": "enchantable/armor"
+  },
+  "protection": {
+    "supported": "enchantable/armor",
+    "primary": "enchantable/armor"
+  },
+  "punch": {
+    "supported": "enchantable/bow",
+    "primary": "enchantable/bow"
+  },
+  "quick_charge": {
+    "supported": "enchantable/crossbow",
+    "primary": "enchantable/crossbow"
+  },
+  "respiration": {
+    "supported": "enchantable/head_armor",
+    "primary": "enchantable/head_armor"
+  },
+  "riptide": {
+    "supported": "enchantable/trident",
+    "primary": "enchantable/trident"
+  },
+  "sharpness": {
+    "supported": "enchantable/sharp_weapon",
+    "primary": "enchantable/melee_weapon"
+  },
+  "silk_touch": {
+    "supported": "enchantable/mining_loot",
+    "primary": "enchantable/mining_loot"
+  },
+  "smite": {
+    "supported": "enchantable/weapon",
+    "primary": "enchantable/melee_weapon"
+  },
+  "soul_speed": {
+    "supported": "enchantable/foot_armor",
+    "primary": "enchantable/foot_armor"
+  },
+  "sweeping_edge": {
+    "supported": "enchantable/sweeping",
+    "primary": "enchantable/sweeping"
+  },
+  "swift_sneak": {
+    "supported": "enchantable/leg_armor",
+    "primary": "enchantable/leg_armor"
+  },
+  "thorns": {
+    "supported": "enchantable/armor",
+    "primary": "enchantable/chest_armor"
+  },
+  "unbreaking": {
+    "supported": "enchantable/durability",
+    "primary": "enchantable/durability"
+  },
+  "vanishing_curse": {
+    "supported": "enchantable/vanishing",
+    "primary": "enchantable/vanishing"
+  },
+  "wind_burst": {
+    "supported": "enchantable/mace",
+    "primary": "enchantable/mace"
+  }
+} as const
+export const VANILLA_26_3_ENCHANTABLE_TAG_ITEMS = {
+  "enchantable/armor": [
+    "leather_boots",
+    "copper_boots",
+    "chainmail_boots",
+    "golden_boots",
+    "iron_boots",
+    "diamond_boots",
+    "netherite_boots",
+    "leather_leggings",
+    "copper_leggings",
+    "chainmail_leggings",
+    "golden_leggings",
+    "iron_leggings",
+    "diamond_leggings",
+    "netherite_leggings",
+    "leather_chestplate",
+    "copper_chestplate",
+    "chainmail_chestplate",
+    "golden_chestplate",
+    "iron_chestplate",
+    "diamond_chestplate",
+    "netherite_chestplate",
+    "leather_helmet",
+    "copper_helmet",
+    "chainmail_helmet",
+    "golden_helmet",
+    "iron_helmet",
+    "diamond_helmet",
+    "netherite_helmet",
+    "turtle_helmet"
+  ],
+  "enchantable/bow": [
+    "bow"
+  ],
+  "enchantable/chest_armor": [
+    "leather_chestplate",
+    "copper_chestplate",
+    "chainmail_chestplate",
+    "golden_chestplate",
+    "iron_chestplate",
+    "diamond_chestplate",
+    "netherite_chestplate"
+  ],
+  "enchantable/crossbow": [
+    "crossbow"
+  ],
+  "enchantable/durability": [
+    "leather_boots",
+    "copper_boots",
+    "chainmail_boots",
+    "golden_boots",
+    "iron_boots",
+    "diamond_boots",
+    "netherite_boots",
+    "leather_leggings",
+    "copper_leggings",
+    "chainmail_leggings",
+    "golden_leggings",
+    "iron_leggings",
+    "diamond_leggings",
+    "netherite_leggings",
+    "leather_chestplate",
+    "copper_chestplate",
+    "chainmail_chestplate",
+    "golden_chestplate",
+    "iron_chestplate",
+    "diamond_chestplate",
+    "netherite_chestplate",
+    "leather_helmet",
+    "copper_helmet",
+    "chainmail_helmet",
+    "golden_helmet",
+    "iron_helmet",
+    "diamond_helmet",
+    "netherite_helmet",
+    "turtle_helmet",
+    "elytra",
+    "shield",
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword",
+    "diamond_axe",
+    "stone_axe",
+    "golden_axe",
+    "netherite_axe",
+    "wooden_axe",
+    "iron_axe",
+    "copper_axe",
+    "diamond_pickaxe",
+    "stone_pickaxe",
+    "golden_pickaxe",
+    "netherite_pickaxe",
+    "wooden_pickaxe",
+    "iron_pickaxe",
+    "copper_pickaxe",
+    "diamond_shovel",
+    "stone_shovel",
+    "golden_shovel",
+    "netherite_shovel",
+    "wooden_shovel",
+    "iron_shovel",
+    "copper_shovel",
+    "diamond_hoe",
+    "stone_hoe",
+    "golden_hoe",
+    "netherite_hoe",
+    "wooden_hoe",
+    "iron_hoe",
+    "copper_hoe",
+    "bow",
+    "crossbow",
+    "trident",
+    "flint_and_steel",
+    "shears",
+    "brush",
+    "fishing_rod",
+    "carrot_on_a_stick",
+    "warped_fungus_on_a_stick",
+    "mace",
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear"
+  ],
+  "enchantable/equippable": [
+    "leather_boots",
+    "copper_boots",
+    "chainmail_boots",
+    "golden_boots",
+    "iron_boots",
+    "diamond_boots",
+    "netherite_boots",
+    "leather_leggings",
+    "copper_leggings",
+    "chainmail_leggings",
+    "golden_leggings",
+    "iron_leggings",
+    "diamond_leggings",
+    "netherite_leggings",
+    "leather_chestplate",
+    "copper_chestplate",
+    "chainmail_chestplate",
+    "golden_chestplate",
+    "iron_chestplate",
+    "diamond_chestplate",
+    "netherite_chestplate",
+    "leather_helmet",
+    "copper_helmet",
+    "chainmail_helmet",
+    "golden_helmet",
+    "iron_helmet",
+    "diamond_helmet",
+    "netherite_helmet",
+    "turtle_helmet",
+    "elytra",
+    "player_head",
+    "creeper_head",
+    "zombie_head",
+    "skeleton_skull",
+    "wither_skeleton_skull",
+    "dragon_head",
+    "piglin_head",
+    "carved_pumpkin"
+  ],
+  "enchantable/fire_aspect": [
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword",
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear",
+    "mace"
+  ],
+  "enchantable/fishing": [
+    "fishing_rod"
+  ],
+  "enchantable/foot_armor": [
+    "leather_boots",
+    "copper_boots",
+    "chainmail_boots",
+    "golden_boots",
+    "iron_boots",
+    "diamond_boots",
+    "netherite_boots"
+  ],
+  "enchantable/head_armor": [
+    "leather_helmet",
+    "copper_helmet",
+    "chainmail_helmet",
+    "golden_helmet",
+    "iron_helmet",
+    "diamond_helmet",
+    "netherite_helmet",
+    "turtle_helmet"
+  ],
+  "enchantable/leg_armor": [
+    "leather_leggings",
+    "copper_leggings",
+    "chainmail_leggings",
+    "golden_leggings",
+    "iron_leggings",
+    "diamond_leggings",
+    "netherite_leggings"
+  ],
+  "enchantable/lunge": [
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear"
+  ],
+  "enchantable/mace": [
+    "mace"
+  ],
+  "enchantable/melee_weapon": [
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword",
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear"
+  ],
+  "enchantable/mining": [
+    "diamond_axe",
+    "stone_axe",
+    "golden_axe",
+    "netherite_axe",
+    "wooden_axe",
+    "iron_axe",
+    "copper_axe",
+    "diamond_pickaxe",
+    "stone_pickaxe",
+    "golden_pickaxe",
+    "netherite_pickaxe",
+    "wooden_pickaxe",
+    "iron_pickaxe",
+    "copper_pickaxe",
+    "diamond_shovel",
+    "stone_shovel",
+    "golden_shovel",
+    "netherite_shovel",
+    "wooden_shovel",
+    "iron_shovel",
+    "copper_shovel",
+    "diamond_hoe",
+    "stone_hoe",
+    "golden_hoe",
+    "netherite_hoe",
+    "wooden_hoe",
+    "iron_hoe",
+    "copper_hoe",
+    "shears"
+  ],
+  "enchantable/mining_loot": [
+    "diamond_axe",
+    "stone_axe",
+    "golden_axe",
+    "netherite_axe",
+    "wooden_axe",
+    "iron_axe",
+    "copper_axe",
+    "diamond_pickaxe",
+    "stone_pickaxe",
+    "golden_pickaxe",
+    "netherite_pickaxe",
+    "wooden_pickaxe",
+    "iron_pickaxe",
+    "copper_pickaxe",
+    "diamond_shovel",
+    "stone_shovel",
+    "golden_shovel",
+    "netherite_shovel",
+    "wooden_shovel",
+    "iron_shovel",
+    "copper_shovel",
+    "diamond_hoe",
+    "stone_hoe",
+    "golden_hoe",
+    "netherite_hoe",
+    "wooden_hoe",
+    "iron_hoe",
+    "copper_hoe"
+  ],
+  "enchantable/sharp_weapon": [
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword",
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear",
+    "diamond_axe",
+    "stone_axe",
+    "golden_axe",
+    "netherite_axe",
+    "wooden_axe",
+    "iron_axe",
+    "copper_axe"
+  ],
+  "enchantable/sweeping": [
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword"
+  ],
+  "enchantable/trident": [
+    "trident"
+  ],
+  "enchantable/vanishing": [
+    "leather_boots",
+    "copper_boots",
+    "chainmail_boots",
+    "golden_boots",
+    "iron_boots",
+    "diamond_boots",
+    "netherite_boots",
+    "leather_leggings",
+    "copper_leggings",
+    "chainmail_leggings",
+    "golden_leggings",
+    "iron_leggings",
+    "diamond_leggings",
+    "netherite_leggings",
+    "leather_chestplate",
+    "copper_chestplate",
+    "chainmail_chestplate",
+    "golden_chestplate",
+    "iron_chestplate",
+    "diamond_chestplate",
+    "netherite_chestplate",
+    "leather_helmet",
+    "copper_helmet",
+    "chainmail_helmet",
+    "golden_helmet",
+    "iron_helmet",
+    "diamond_helmet",
+    "netherite_helmet",
+    "turtle_helmet",
+    "elytra",
+    "shield",
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword",
+    "diamond_axe",
+    "stone_axe",
+    "golden_axe",
+    "netherite_axe",
+    "wooden_axe",
+    "iron_axe",
+    "copper_axe",
+    "diamond_pickaxe",
+    "stone_pickaxe",
+    "golden_pickaxe",
+    "netherite_pickaxe",
+    "wooden_pickaxe",
+    "iron_pickaxe",
+    "copper_pickaxe",
+    "diamond_shovel",
+    "stone_shovel",
+    "golden_shovel",
+    "netherite_shovel",
+    "wooden_shovel",
+    "iron_shovel",
+    "copper_shovel",
+    "diamond_hoe",
+    "stone_hoe",
+    "golden_hoe",
+    "netherite_hoe",
+    "wooden_hoe",
+    "iron_hoe",
+    "copper_hoe",
+    "bow",
+    "crossbow",
+    "trident",
+    "flint_and_steel",
+    "shears",
+    "brush",
+    "fishing_rod",
+    "carrot_on_a_stick",
+    "warped_fungus_on_a_stick",
+    "mace",
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear",
+    "compass",
+    "carved_pumpkin",
+    "player_head",
+    "creeper_head",
+    "zombie_head",
+    "skeleton_skull",
+    "wither_skeleton_skull",
+    "dragon_head",
+    "piglin_head"
+  ],
+  "enchantable/weapon": [
+    "diamond_sword",
+    "stone_sword",
+    "golden_sword",
+    "netherite_sword",
+    "wooden_sword",
+    "iron_sword",
+    "copper_sword",
+    "diamond_spear",
+    "stone_spear",
+    "golden_spear",
+    "netherite_spear",
+    "wooden_spear",
+    "iron_spear",
+    "copper_spear",
+    "diamond_axe",
+    "stone_axe",
+    "golden_axe",
+    "netherite_axe",
+    "wooden_axe",
+    "iron_axe",
+    "copper_axe",
+    "mace"
+  ]
+} as const
 export const VANILLA_26_3_TAG_IDS = [
   "acacia_logs",
   "anvil",

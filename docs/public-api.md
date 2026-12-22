@@ -1104,7 +1104,7 @@ kernelはエンチャントID、金床コスト、ルール配列、3種のanvil
 - `SUPPORTED_VANILLA_BOOK_ENCHANTMENT_RULES`、`SUPPORTED_VANILLA_ITEM_ENCHANTMENT_RULES`、`SUPPORTED_VANILLA_ENCHANTMENT_RULES`
 - `SUPPORTED_VANILLA_ANVIL_RULE_SET`、`SUPPORTED_VANILLA_BOOK_ANVIL_RULE_SET`、`SUPPORTED_VANILLA_ITEM_ANVIL_RULE_SET`
 
-各ルール配列のレコードはエンチャントID、最大レベル、適用可能なアイテム、競合するエンチャントID、コストを持つ。ルール配列のレコード型は名前付きの公開exportではない。金床state、計画・適用、snapshot codec、エンチャント照合処理はkernelの公開APIに含まれない。
+各ルール配列のレコードはエンチャントID、最大レベル、適用可能なアイテム（`applicableItems`）、主な適用先（`primaryItems`）、競合するエンチャントID、コストを持つ。2つの適用先は Java Edition 26.3 の `supported_items` と `primary_items` の item tag から生成し、kernelにある品目だけを含む。`primary_items` が無い付呪では2つは同じになる。例外として、`fortune` と `silk_touch` は本家に無い `shears` も含む。ルール配列のレコード型は名前付きの公開exportではない。金床state、計画・適用、snapshot codec、エンチャント照合処理はkernelの公開APIに含まれない。
 
 ### 3-quinquies-bis. 設定値と統計
 

@@ -236,6 +236,31 @@ describe('Minecraft Java Edition 26.3 V-1 golden', () => {
     }
   })
 
+  it('matches golden enchantment targets for every item in the table', () => {
+    const tagged = Schema.decodeUnknownSync(Schema.Record(Schema.String, Schema.Struct({ values: stringArray })))(golden.tag)
+    const expand = (reference: string): ReadonlyArray<string> => {
+      if (!reference.startsWith('#')) return [reference.replace('minecraft:', '')]
+      const name = reference.replace('#minecraft:', '')
+      const tag = tagged[name]
+      if (tag === undefined) throw new Error(`missing item tag golden: ${name}`)
+      return tag.values.flatMap(expand)
+    }
+    const vanillaName = (item: string): string =>
+      item.replace(/^gold_(sword|axe|pickaxe|shovel|hoe|helmet|chestplate|leggings|boots)$/, 'golden_$1')
+    const targets = Schema.Struct({ supported_items: Schema.String, primary_items: Schema.optionalKey(Schema.String) })
+    const beyondVanilla: Readonly<Record<string, ReadonlyArray<string>>> = { fortune: ['shears'], silk_touch: ['shears'] }
+
+    for (const rule of SUPPORTED_VANILLA_ENCHANTMENT_RULES) {
+      const row = Schema.decodeUnknownSync(targets)(golden.enchantment[rule.id])
+      const itemsOf = (reference: string): ReadonlyArray<string> => {
+        const vanilla = new Set(expand(reference))
+        return ITEM_TYPES.filter((item) => vanilla.has(vanillaName(item)) || beyondVanilla[rule.id]?.includes(item) === true)
+      }
+      expect(rule.applicableItems, rule.id).toStrictEqual(itemsOf(row.supported_items))
+      expect(rule.primaryItems, rule.id).toStrictEqual(itemsOf(row.primary_items ?? row.supported_items))
+    }
+  })
+
   it('matches golden biome climate attributes for every regenerated biome', () => {
     for (const biome of BIOME_TYPES) {
       const row = golden.biome[`data/minecraft/worldgen/biome/${biome}.json`]
