@@ -440,7 +440,7 @@ describe('the tool gate', () => {
       expect(dropOfBlockId(knownBlockIdOf('stone'), { heldTier: 'wooden', silkTouch: true })?.item).toBe('stone')
       expect(dropOfBlockId(knownBlockIdOf('grass_block'), { silkTouch: true })?.item).toBe('grass_block')
       expect(dropOfBlockId(knownBlockIdOf('iron_ore'), SILK_TOUCH)).toStrictEqual({
-        affectedByFortune: false,
+        affectedByFortune: true,
         count: 1,
         item: 'iron_ore',
       })

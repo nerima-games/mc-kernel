@@ -35,10 +35,11 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
   //     a block stays replayable. Kernel needs that property even more than the
   //     reference does — `StageRegistration.run` has no source of randomness.
   //
-  //   `affectedByFortune`  `FORTUNE_ORE_BLOCKS` (:270-276), which holds ten of
-  //     the fourteen. IRON AND GOLD ORE ARE ABSENT, and that is not the same set
-  //     as "the ores with zero XP" even though it happens to contain the same
-  //     four. Transcribed as two independent facts, because they are two lists.
+  //   `affectedByFortune`  true on all fourteen. Vanilla 26.3 gives every ore an
+  //     `apply_bonus` with `ore_drops` for fortune, iron and gold included
+  //     (`data/minecraft/loot_table/blocks/iron_ore.json` at misode/mcmeta
+  //     538b2b1). The reference's `FORTUNE_ORE_BLOCKS` (`block-service.config.ts:270-276`)
+  //     omits iron and gold; the loot table is the authority here.
   //
   // `redstone_ore` and `deepslate_redstone_ore` also emit light: 9, from
   // `EMISSIVE_LEVEL_OVERRIDES` (`light.ts:24-35`). Nine, not fifteen — an ore
@@ -66,7 +67,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
         friction: 0.8,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_STONE_PICKAXE,
-        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_iron', silkTouchItem: 'iron_ore' },
+        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_iron', silkTouchItem: 'iron_ore', affectedByFortune: true },
       },
     },
   },
@@ -79,7 +80,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
         friction: 0.8,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_IRON_PICKAXE,
-        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_gold', silkTouchItem: 'gold_ore' },
+        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_gold', silkTouchItem: 'gold_ore', affectedByFortune: true },
       },
     },
   },
@@ -175,7 +176,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
         friction: 0.8,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_STONE_PICKAXE,
-        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_iron', silkTouchItem: 'deepslate_iron_ore' },
+        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_iron', silkTouchItem: 'deepslate_iron_ore', affectedByFortune: true },
       },
     },
   },
@@ -188,7 +189,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
         friction: 0.8,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_IRON_PICKAXE,
-        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_gold', silkTouchItem: 'deepslate_gold_ore' },
+        drops: { ...DEFAULT_BLOCK_DROP, item: 'raw_gold', silkTouchItem: 'deepslate_gold_ore', affectedByFortune: true },
       },
     },
   },

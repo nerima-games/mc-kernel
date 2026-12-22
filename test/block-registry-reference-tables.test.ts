@@ -183,7 +183,8 @@ const EXPECTED_BLOCK_TYPES: ReadonlyArray<BlockType> = [
 
 const expectOreProperties = () => {
   const oreExpectations = [
-    ['iron_ore', 'stone', 'raw_iron', number('0'), false],
+    ['iron_ore', 'stone', 'raw_iron', number('0'), true],
+    ['gold_ore', 'iron', 'raw_gold', number('0'), true],
     ['coal_ore', 'wooden', 'coal', number('5'), true],
   ] as const
   for (const [type, minTier, item, xpOnBreak, affectedByFortune] of oreExpectations) {
@@ -578,22 +579,16 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       // Decided by four different reference tables. If any pair were derived
       // From another, one of these would be impossible to write.
       //
-      // Iron ore: gated at STONE tier, yields RAW_IRON, ZERO xp, NO fortune.
+      // Iron ore: gated at STONE tier, yields RAW_IRON, ZERO xp, fortune applies.
       // Coal ore: gated at WOODEN tier, yields COAL, 5 xp, fortune applies.
       // Same shape of block, four columns, and every column differs.
       const iron = blockIdOf('iron_ore')
       expectOreProperties()
 
-      // THE TRAP IN THIS GROUP: "gives no XP" and "no fortune" hold of the same
-      // Four blocks today (iron and gold, stone and deepslate), so it is easy to
-      // Treat them as one fact. They come from `ORE_XP_TABLE`
-      // (`blocks.config.ores.ts:29-37`) and `FORTUNE_ORE_BLOCKS`
-      // (`block-service.config.ts:270-276`) — two lists, written apart, that
-      // Happen to agree. Recorded as a coincidence so that a later edit deriving
-      // One from the other is a visible decision.
-      const noXp = BLOCK_IDS.filter((id) => propertyOfBlockId(id, 'xpOnBreak') === number('0'))
-      const noFortune = BLOCK_IDS.filter((id) => propertyOfBlockId(id, 'drops')?.affectedByFortune === false)
-      expect(noXp.length).not.toBe(noFortune.length)
+      // Zero XP does not imply no fortune: iron and gold have zero XP (paid at
+      // the furnace) and still take fortune, per vanilla 26.3's `ore_drops`.
+      expect(propertyOfBlockId(blockIdOf('gold_ore'), 'xpOnBreak')).toBe(number('0'))
+      expect(propertyOfBlockId(blockIdOf('gold_ore'), 'drops')?.affectedByFortune).toBe(true)
 
       // Deepslate is HARDER than its stone twin while being gated at the SAME
       // Tier — the clearest single case for hardness and minTier being two axes.
