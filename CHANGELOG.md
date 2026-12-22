@@ -1,5 +1,17 @@
 # @nerima-games/mc-kernel
 
+## 0.20.0
+
+### Minor Changes
+
+- Remove amethyst block smelting and awkward potion brewing with glowstone dust to match the 26.3 golden. The mc-compose reference includes the brewing recipe, but the golden does not.
+
+### Patch Changes
+
+- Update vulnerable Vite and semver dependencies.
+
+- Give `nether_portal` `collisionShape: 'none'` so a player can walk into a lit portal from outside, matching the block's pass-through role instead of the default full-cube collision.
+
 ## 0.19.0
 
 ### Minor Changes
