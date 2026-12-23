@@ -596,6 +596,9 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       ]))
       expect(propertyOfBlockId(blockIdOf('gold_ore'), 'xpOnBreak')).toBe(number('0'))
       expect(propertyOfBlockId(blockIdOf('gold_ore'), 'drops')?.affectedByFortune).toBe(true)
+      const noFortune = BLOCK_IDS.filter((id) => propertyOfBlockId(id, 'drops')?.affectedByFortune === false)
+      expect(noFortune).not.toContain(iron)
+      expect(noFortune).not.toContain(blockIdOf('gold_ore'))
 
       // Deepslate is HARDER than its stone twin while being gated at the SAME
       // Tier — the clearest single case for hardness and minTier being two axes.
