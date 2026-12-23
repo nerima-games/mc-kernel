@@ -1,5 +1,17 @@
 # @nerima-games/mc-kernel
 
+## 0.21.0
+
+### Minor Changes
+
+- Enchantment `applicableItems` now follow the Java Edition 26.3 `supported_items` item tags for every item the kernel defines, so gold, leather, diamond and netherite equipment, axes and shovels accept their enchantments. Rules gain `primaryItems` from vanilla `primary_items`: `thorns` is primary on chestplates only, and `sharpness`, `smite` and `bane_of_arthropods` on swords only. `shears` keeps `fortune` and `silk_touch`, which vanilla does not allow.
+  
+  The order of `applicableItems` now follows `ITEM_TYPES`.
+
+### Patch Changes
+
+- Iron and gold ore, including the deepslate variants, now set `affectedByFortune`, so Fortune multiplies their raw ore drops as it does in vanilla 26.3.
+
 ## 0.20.0
 
 ### Minor Changes
