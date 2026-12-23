@@ -587,6 +587,13 @@ describe('the completed roster and additive gameplay vocabulary', () => {
 
       // Zero XP does not imply no fortune: iron and gold have zero XP (paid at
       // the furnace) and still take fortune, per vanilla 26.3's `ore_drops`.
+      const noXp = BLOCK_IDS.filter((id) => propertyOfBlockId(id, 'xpOnBreak') === number('0'))
+      expect(noXp).toEqual(expect.arrayContaining([
+        iron,
+        blockIdOf('gold_ore'),
+        blockIdOf('deepslate_iron_ore'),
+        blockIdOf('deepslate_gold_ore'),
+      ]))
       expect(propertyOfBlockId(blockIdOf('gold_ore'), 'xpOnBreak')).toBe(number('0'))
       expect(propertyOfBlockId(blockIdOf('gold_ore'), 'drops')?.affectedByFortune).toBe(true)
 
