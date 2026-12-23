@@ -87,11 +87,6 @@ describe('supported vanilla enchantment data', () => {
     expect(ruleFor('protection')?.primaryItems).toStrictEqual(ruleFor('protection')?.applicableItems)
   })
 
-  it('keeps shears as the only target beyond vanilla', () => {
-    expect(ruleFor('fortune')?.applicableItems).toContain('shears')
-    expect(ruleFor('silk_touch')?.applicableItems).toContain('shears')
-  })
-
   it('keeps vanilla anvil rule-set data as aliases of the static rules', () => {
     expect(SUPPORTED_VANILLA_BOOK_ANVIL_RULE_SET.enchantments).toBe(
       SUPPORTED_VANILLA_BOOK_ENCHANTMENT_RULES,

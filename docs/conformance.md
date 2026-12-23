@@ -56,7 +56,7 @@ nix develop --command pnpm generate:vanilla
 ```
 
 `scripts/generate-vanilla-tables.ts` reads five golden files and writes seven
-identifier or value constants to `src/domain/vanilla-26-3-generated.ts`. To
+identifier or value constants to `src/domain/world/vanilla-26-3-generated.ts`. To
 write the generated module to a temporary path instead, run:
 
 ```sh
