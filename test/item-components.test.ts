@@ -500,6 +500,7 @@ describe('item components', () => {
       'potion_of_swiftness_ii',
       'potion_of_healing_ii',
       'potion_of_swiftness_long',
+      'shield',
     ] as const
     for (const item of vanillaSingleStackItems) {
       expect(itemComponentStackLimitOf(item)).toBe(1)
@@ -507,9 +508,10 @@ describe('item components', () => {
     }
   })
 
-  it('resolves vanilla damage defaults for elytra and new armor', () => {
+  it('resolves vanilla damage defaults for elytra, shield and new armor', () => {
     const damageableItems = [
       ['elytra', 432],
+      ['shield', 336],
       ['leather_helmet', 55],
       ['leather_chestplate', 80],
       ['leather_leggings', 75],

@@ -36,6 +36,7 @@ describe('equipment data', () => {
       ['gold_leggings', ['legs'], 105],
       ['gold_boots', ['feet'], 91],
       ['elytra', ['chest'], 432],
+      ['shield', ['mainhand', 'offhand'], 336],
     ] as const
     for (const [item, slots, maxDurability] of newEquipment) {
       expect(EQUIPMENT_CATALOG[item]).toStrictEqual({ slots })

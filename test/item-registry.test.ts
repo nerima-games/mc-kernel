@@ -992,6 +992,7 @@ describe('item registry', () => {
         'beetroot_soup',
         'mushroom_stew',
         'rabbit_stew',
+        'shield',
       ] as const) {
         expect(maxStackCountOfItem(type)).toBe(1)
       }
