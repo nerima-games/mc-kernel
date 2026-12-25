@@ -173,6 +173,7 @@ export const ITEMS_WITH_SINGLE_STACK_LIMIT: ReadonlyArray<ItemType> = [
   'potion_of_swiftness_ii',
   'potion_of_healing_ii',
   'potion_of_swiftness_long',
+  'shield',
 ]
 
 export const ITEMS_WITH_SIXTEEN_STACK_LIMIT: ReadonlyArray<ItemType> = [

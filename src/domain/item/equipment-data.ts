@@ -82,6 +82,7 @@ export type EquippableItemType =
   | 'elytra'
   | 'flint_and_steel'
   | 'shears'
+  | 'shield'
 
 export const EQUIPMENT_CATALOG: Readonly<
   Record<EquippableItemType, EquipmentDefinition>
@@ -141,6 +142,7 @@ export const EQUIPMENT_CATALOG: Readonly<
   elytra: { slots: CHEST_SLOTS },
   flint_and_steel: { slots: HAND_SLOTS },
   shears: { slots: HAND_SLOTS },
+  shield: { slots: HAND_SLOTS },
 } satisfies Partial<Record<ItemType, EquipmentDefinition>>
 
 export type DamageableItemType = EquippableItemType
@@ -203,6 +205,7 @@ export const ITEM_DURABILITY_CATALOG: Readonly<
   elytra: { maxDurability: MaxDamage(432) },
   flint_and_steel: { maxDurability: MaxDamage(64) },
   shears: { maxDurability: MaxDamage(238) },
+  shield: { maxDurability: MaxDamage(336) },
 } satisfies Partial<Record<ItemType, ItemDurabilityDefinition>>
 
 const hasItemDurability = (item: ItemType): item is DamageableItemType =>
