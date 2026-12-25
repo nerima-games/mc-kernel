@@ -3,7 +3,7 @@ import { BlockId } from './block-registry-types.js'
 import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
 import { StackCount } from '../time/quantities.js'
 import { DEFAULT_BLOCK_DROP } from './block-harvest-data.js'
-import { NEEDS_WOODEN_PICKAXE, NEEDS_STONE_PICKAXE, NEEDS_IRON_PICKAXE, FASTER_WITH_PICKAXE } from './block-registry-rules.js'
+import { NEEDS_WOODEN_PICKAXE, NEEDS_STONE_PICKAXE, NEEDS_IRON_PICKAXE } from './block-registry-rules.js'
 
 export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInput> = [
   // ---------------------------------------------------------------------------
@@ -277,11 +277,8 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
   // ids 64-70: the mineral blocks (`blocks.config.ores.ts`)
   // ---------------------------------------------------------------------------
   //
-  // Storage blocks, and — unlike the ores they are crafted from — NOT tool-gated
-  // anywhere in `harvestable-blocks.ts`. That reads oddly beside `stone`
-  // requiring a pickaxe, and it is transcribed rather than repaired: the sets in
-  // that file are the only statement the reference makes about tier gating, and
-  // inventing a gate for seven blocks would be inventing content.
+  // Storage blocks. Their pickaxe tiers are vanilla's, not the reference's:
+  // `harvestable-blocks.ts` lists none of the seven.
   //
   // `redstone_block` emits light 15 (`EMISSIVE_LEVEL_OVERRIDES`, `light.ts:27`),
   // which makes it the third distinct emission level in the roster after
@@ -291,34 +288,34 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'coal_block',
       capabilities: { flammable: true },
-      properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
     id: BlockId(65),
-    definition: { type: 'iron_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'iron_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_STONE_PICKAXE } },
   },
   {
     id: BlockId(66),
-    definition: { type: 'gold_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'gold_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
   },
   {
     id: BlockId(67),
-    definition: { type: 'diamond_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'diamond_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
   },
   {
     id: BlockId(68),
     definition: {
       type: 'redstone_block',
-      properties: { lightEmission: 15, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { lightEmission: 15, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
     id: BlockId(69),
-    definition: { type: 'lapis_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'lapis_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_STONE_PICKAXE } },
   },
   {
     id: BlockId(70),
-    definition: { type: 'emerald_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'emerald_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
   },
 ]
