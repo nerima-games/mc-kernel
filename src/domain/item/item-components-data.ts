@@ -151,6 +151,7 @@ export const ITEMS_WITH_SINGLE_STACK_LIMIT: ReadonlyArray<ItemType> = [
   'enchanted_book',
   'water_bucket',
   'lava_bucket',
+  'milk_bucket',
   'oak_boat',
   'minecart',
   'fishing_rod',

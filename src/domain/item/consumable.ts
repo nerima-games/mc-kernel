@@ -281,11 +281,26 @@ const itemUseComponentsFrom = (definition: FoodDefinition): ItemUseComponents =>
   useRemainder: useRemainderComponentFrom(definition),
 })
 
-const itemUseComponentEntries: ReadonlyArray<readonly [ItemType, ItemUseComponents]> = [
+const MILK_BUCKET_USE_COMPONENTS: ItemUseComponents = Object.freeze({
+  food: undefined,
+  consumable: Object.freeze({
+    ...DEFAULT_CONSUMABLE_COMPONENT,
+    animation: 'drink',
+    sound: ResourceLocation('entity.generic.drink'),
+    hasConsumeParticles: false,
+    onConsumeEffects: Object.freeze([Object.freeze(consumableClearAllEffects())]),
+  }),
+  useRemainder: Object.freeze({ item: 'bucket', count: 1 }),
+})
+
+const foodUseComponentEntries: ReadonlyArray<readonly [ItemType, ItemUseComponents]> = [
   ...FOOD_DEFINITION_BY_ITEM,
 ].map(([item, definition]) => [item, itemUseComponentsFrom(definition)])
 
-const ITEM_USE_COMPONENTS_BY_ITEM: ReadonlyMap<ItemType, ItemUseComponents> = new Map(itemUseComponentEntries)
+const ITEM_USE_COMPONENTS_BY_ITEM: ReadonlyMap<ItemType, ItemUseComponents> = new Map([
+  ...foodUseComponentEntries,
+  ['milk_bucket', MILK_BUCKET_USE_COMPONENTS],
+])
 
 export const foodComponentOf = (item: ItemType): FoodComponent | undefined =>
   ITEM_USE_COMPONENTS_BY_ITEM.get(item)?.food

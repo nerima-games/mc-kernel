@@ -484,4 +484,5 @@ export const ITEM_TYPES = [
   "map",
   "copper_block",
   "slime_ball",
+  "milk_bucket",
 ] as const;

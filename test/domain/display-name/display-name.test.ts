@@ -104,6 +104,7 @@ describe('display names', () => {
     expect(japaneseNameMethodForId('copper_block')).toBe('common')
     expect(kernel.ITEM_DISPLAY_NAMES.slime_ball).toMatchObject({ en: 'Slime Ball', ja: 'スライムボール' })
     expect(japaneseNameMethodForId('slime_ball')).toBe('katakana')
+    expect(kernel.ITEM_DISPLAY_NAMES.milk_bucket).toStrictEqual({ en: 'Milk Bucket', ja: '牛乳入りバケツ' })
   })
 
   it('carries a hiragana reading only for the entries that have one', () => {

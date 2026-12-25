@@ -17,7 +17,7 @@ import {
   isUseRemainderComponent,
   useRemainderComponentOf,
 } from '../src/domain/item/consumable'
-import { FOOD_DEFINITION_BY_ITEM } from '../src/domain/item/food-data'
+import { FOOD_DEFINITION_BY_ITEM, foodDefinitionOf } from '../src/domain/item/food-data'
 import { ResourceLocation } from '../src/domain/text/identifiers'
 import { ConsumeSeconds } from '../src/domain/time/quantities'
 import {
@@ -168,6 +168,8 @@ describe('consumable item components', () => {
     expect(
       isItemUseComponents({ food, consumable, useRemainder: undefined }),
     ).toBe(true)
+    expect(isItemUseComponents({ ...useComponents, food: undefined })).toBe(true)
+    expect(isItemUseComponents({ consumable, useRemainder: undefined })).toBe(false)
     expect(isItemUseComponents({ ...useComponents, extra: true })).toBe(false)
   })
 
@@ -375,6 +377,27 @@ describe('consumable item components', () => {
     ])
     expect(useRemainderComponentOf('honey_bottle')).toEqual({ item: 'glass_bottle', count: 1 })
     expect(useRemainderComponentOf('beetroot_soup')).toEqual({ item: 'bowl', count: 1 })
+  })
+
+  it('drinks a milk bucket without treating it as food', () => {
+    const components = itemUseComponentsOf('milk_bucket')
+
+    expect(components).toStrictEqual({
+      food: undefined,
+      consumable: {
+        consumeSeconds: 1.6,
+        animation: 'drink',
+        sound: 'entity.generic.drink',
+        hasConsumeParticles: false,
+        onConsumeEffects: [{ type: 'minecraft:clear_all_effects' }],
+      },
+      useRemainder: { item: 'bucket', count: 1 },
+    })
+    expect(isItemUseComponents(components)).toBe(true)
+    expect(foodDefinitionOf('milk_bucket')).toBeUndefined()
+    expect(foodComponentOf('milk_bucket')).toBeUndefined()
+    expect(consumableComponentOf('milk_bucket')).toBe(components?.consumable)
+    expect(useRemainderComponentOf('milk_bucket')).toBe(components?.useRemainder)
   })
 
   it('covers every static food definition and rejects non-food items', () => {
