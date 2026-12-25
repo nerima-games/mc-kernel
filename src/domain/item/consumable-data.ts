@@ -91,7 +91,7 @@ export type UseRemainderComponent = Readonly<{
 }>
 
 export type ItemUseComponents = Readonly<{
-  readonly food: FoodComponent
+  readonly food: FoodComponent | undefined
   readonly consumable: ConsumableComponent
   readonly useRemainder: UseRemainderComponent | undefined
 }>

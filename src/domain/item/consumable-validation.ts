@@ -164,6 +164,6 @@ export const isUseRemainderComponent = (value: unknown): value is UseRemainderCo
 export const isItemUseComponents = (value: unknown): value is ItemUseComponents =>
   isRecord(value) &&
   hasExactKeys(value, ['food', 'consumable', 'useRemainder']) &&
-  isFoodComponent(value['food']) &&
+  (value['food'] === undefined || isFoodComponent(value['food'])) &&
   isConsumableComponent(value['consumable']) &&
   (value['useRemainder'] === undefined || isUseRemainderComponent(value['useRemainder']))

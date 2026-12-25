@@ -289,7 +289,7 @@ const blockOfPlaceableItem(item: PlaceableItemType): BlockType       // 全域�
 （`stone` → `cobblestone`、`grass_block` → `dirt`、`glowstone` → `glowstone_dust`）は
 引き続きレジストリ行の `drops` が所有する。設置形と破壊ドロップを同じ規則として扱わない。
 
-**`ITEM_TYPES` は現行 309 個。** `ITEM_TYPES` が名前の roster、`ITEM_REGISTRY` がその append-only の数値 identity、`ITEM_IDS` が identity 列である。`itemIdOf` / `itemTypeOfId` は両者の変換を担い、途中挿入や並べ替えで既存 ID を変更してはならない。ブロック形・ドロップ形、つるはし・シャベル・斧・クワ・剣の木/石/鉄/ダイヤ/金/ネザライト tier、鍛造素材・テンプレート、装備境界が必要とする
+**`ITEM_TYPES` は現行 314 個。** `ITEM_TYPES` が名前の roster、`ITEM_REGISTRY` がその append-only の数値 identity、`ITEM_IDS` が identity 列である。`itemIdOf` / `itemTypeOfId` は両者の変換を担い、途中挿入や並べ替えで既存 ID を変更してはならない。ブロック形・ドロップ形、つるはし・シャベル・斧・クワ・剣の木/石/鉄/ダイヤ/金/ネザライト tier、鍛造素材・テンプレート、装備境界が必要とする
 鉄・ダイヤ・ネザライト防具を語彙として持つ。
 kernel は現在の `ItemType` roster に対応する純粋な装備スロット規則・装備スナップショット・耐久遷移を `equipment-data.ts` / `equipment.ts` で所有する。
 ただし、このカタログは現在 kernel に表現されているアイテムの範囲であり、全エディション・全バージョンの防具、道具、プレイヤーインベントリを網羅する完全な公式レジストリではない。
@@ -371,7 +371,7 @@ const ItemIdBytes(bytes: Uint8Array | ItemIdBytes): Result.Result<ItemIdBytes, I
 **id は `ITEM_TYPES` の配列添字であり、密かつ追加専用（append-only）。** 新しいアイテムは必ず
 `ITEM_TYPES` の末尾に足す。途中挿入や並べ替えは既存の全 id を付け替える破壊的変更になる。
 `BlockId` の許容範囲は `BLOCK_ID_MAX` が定める 0..65535 であり、chunk では各要素を 2 バイトで保存する。`ItemId` は
-`unsigned 16-bit`（0..65535）を確保してあり、309 種の現行語彙に対して十分な余裕を持つ。
+`unsigned 16-bit`（0..65535）を確保してあり、314 種の現行語彙に対して十分な余裕を持つ。
 
 `maxStackCountOfItem` は vanilla の上限に従い、通常は 64、雪玉・エンダーパール・バケツ等は 16、
 道具・防具・薬品・ボート等は 1 を返す。
@@ -860,7 +860,7 @@ const VANILLA_FOOD_DEFINITIONS: ReadonlyArray<FoodDefinition>;
 
 ### 3-quater-ter. アイテムコンポーネント（food / consumable / use_remainder / use_cooldown）
 
-Minecraft Java Edition 26.3 の item component 境界に合わせ、`food` は栄養値・saturation・`can_always_eat` を持つデータコンテナ、`consumable` は使用時間・アニメーション・音・粒子・使用後効果を持つ使用動作、`use_remainder` は使用後に残るスタック、`use_cooldown` は使用間隔として分離する。`FoodDefinition` は同梱の静的な食料表をこの 4 コンポーネントへ投影する。
+Minecraft Java Edition 26.3 の item component 境界に合わせ、`food` は栄養値・saturation・`can_always_eat` を持つデータコンテナ、`consumable` は使用時間・アニメーション・音・粒子・使用後効果を持つ使用動作、`use_remainder` は使用後に残るスタック、`use_cooldown` は使用間隔として分離する。`FoodDefinition` は同梱の静的な食料表をこの 4 コンポーネントへ投影する。`milk_bucket` は `food` を持たない consumable で、`ItemUseComponents.food` は `undefined` になる。
 
 ```typescript
 const DEFAULT_CONSUMABLE_COMPONENT: ConsumableComponent;

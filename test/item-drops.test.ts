@@ -778,6 +778,7 @@ describe('the rule that keeps a `self` drop honest', () => {
         'bucket',
         'water_bucket',
         'lava_bucket',
+        'milk_bucket',
         'oak_boat',
         'minecart',
         'fishing_rod',
