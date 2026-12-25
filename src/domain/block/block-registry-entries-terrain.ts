@@ -28,10 +28,10 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
   //     name rather than by a tool gate or a silk-touch gate.
   //   `farmland` yields `dirt`, not itself, so it gets NO item form — see the
   //     rule at the top of the `ITEM_TYPES` additions.
-  { id: BlockId(36), definition: { type: 'granite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
-  { id: BlockId(37), definition: { type: 'diorite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
-  { id: BlockId(38), definition: { type: 'andesite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
-  { id: BlockId(39), definition: { type: 'deepslate', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(36), definition: { type: 'granite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(37), definition: { type: 'diorite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(38), definition: { type: 'andesite', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(39), definition: { type: 'deepslate', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(40),
     definition: {
@@ -83,8 +83,8 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
       },
     },
   },
-  { id: BlockId(45), definition: { type: 'sandstone', properties: { hardness: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
-  { id: BlockId(46), definition: { type: 'prismarine', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(45), definition: { type: 'sandstone', properties: { hardness: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(46), definition: { type: 'prismarine', properties: { hardness: 1.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   { id: BlockId(47), definition: { type: 'soul_sand', properties: { friction: 0.5, footstepMaterial: 'stone', hardness: 0.5, harvestTool: FASTER_WITH_SHOVEL } } },
   {
     id: BlockId(48),

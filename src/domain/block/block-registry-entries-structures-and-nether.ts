@@ -48,7 +48,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
   },
   {
     id: BlockId(104),
-    definition: { type: 'furnace', properties: { hardness: 3.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'furnace', properties: { hardness: 3.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } },
   },
   {
     id: BlockId(105),
@@ -126,7 +126,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'enchanting_table',
       capabilities: { suffocates: false },
-      properties: { hardness: 5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { hardness: 5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -146,14 +146,14 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
   },
   {
     id: BlockId(116),
-    definition: { type: 'nether_brick', properties: { hardness: 2, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'nether_brick', properties: { hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } },
   },
   {
     id: BlockId(117),
     definition: {
       type: 'netherrack',
       capabilities: { fireSource: true },
-      properties: { hardness: 0.4, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { hardness: 0.4, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -212,5 +212,5 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
       },
     },
   },
-  { id: BlockId(122), definition: { type: 'dropper', properties: { hardness: 3.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(122), definition: { type: 'dropper', properties: { hardness: 3.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
 ]

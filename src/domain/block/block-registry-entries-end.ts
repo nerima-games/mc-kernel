@@ -1,7 +1,7 @@
 /** Registry entries 86-102; the numeric order is the wire-level BlockId order. */
 import { BlockId } from './block-registry-types.js'
 import type { BlockRegistryEntryInput } from './block-registry-entry-input.js'
-import { DROPS_NOTHING, FASTER_WITH_PICKAXE, FASTER_WITH_AXE } from './block-registry-rules.js'
+import { DROPS_NOTHING, FASTER_WITH_PICKAXE, FASTER_WITH_AXE, NEEDS_WOODEN_PICKAXE } from './block-registry-rules.js'
 import { UNBREAKABLE_HARDNESS } from './block-property-data.js'
 
 export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
@@ -23,7 +23,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
   // `dragon_egg`, `ender_chest`, `purpur_slab`, `purpur_stairs` and `shulker_box`
   // are non-suffocating and ARE valid spawn surfaces. Another five rows where
   // collapsing the two flags into one would change behaviour.
-  { id: BlockId(86), definition: { type: 'end_stone', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(86), definition: { type: 'end_stone', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(87),
     definition: {
@@ -47,6 +47,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
       capabilities: { suffocates: false, validSpawnSurface: false },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         lightEmission: 15,
         hardness: UNBREAKABLE_HARDNESS,
         friction: 0,
@@ -104,7 +105,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
       properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: 0, friction: 0 },
     },
   },
-  { id: BlockId(96), definition: { type: 'end_stone_bricks', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(96), definition: { type: 'end_stone_bricks', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(97),
     definition: {
@@ -113,14 +114,14 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
       properties: { lightEmission: 15, hardness: 22.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
-  { id: BlockId(98), definition: { type: 'purpur_block', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
-  { id: BlockId(99), definition: { type: 'purpur_pillar', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE } } },
+  { id: BlockId(98), definition: { type: 'purpur_block', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(99), definition: { type: 'purpur_pillar', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(100),
     definition: {
       type: 'purpur_slab',
       capabilities: { suffocates: false },
-      properties: { opacity: 'transparentSolid', collisionShape: 'slab', hardness: 2, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { opacity: 'transparentSolid', collisionShape: 'slab', hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -128,7 +129,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'purpur_stairs',
       capabilities: { suffocates: false },
-      properties: { opacity: 'transparentSolid', hardness: 1.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { opacity: 'transparentSolid', hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
