@@ -24,6 +24,9 @@ const canonicalStack = (item: ItemType, count: number) =>
 export const VANILLA_CRAFTING_RECIPES: RecipeTable = [
   shapelessRecipe('minecraft:bone-meal', ['bone'], canonicalStack('bone_meal', 3)),
   shapelessRecipe('minecraft:oak-planks', ['oak_log'], canonicalStack('oak_planks', 4)),
+  shapelessRecipe('minecraft:spruce-planks', ['spruce_log'], canonicalStack('oak_planks', 4)),
+  shapelessRecipe('minecraft:jungle-planks', ['jungle_log'], canonicalStack('oak_planks', 4)),
+  shapelessRecipe('minecraft:acacia-planks', ['acacia_log'], canonicalStack('oak_planks', 4)),
   shapedRecipe('minecraft:stick', ['P', 'P'], { P: 'oak_planks' }, canonicalStack('stick', 4)),
   shapedRecipe(
     'minecraft:crafting-table',

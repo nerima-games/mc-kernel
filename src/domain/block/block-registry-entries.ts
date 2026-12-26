@@ -21,6 +21,7 @@ import { BLOCK_REGISTRY_BOOKSHELF } from './block-registry-entries-bookshelf.js'
 import { BLOCK_REGISTRY_REDSTONE_VARIANTS } from './block-registry-entries-redstone-variants.js'
 import { BLOCK_REGISTRY_COPPER_BLOCK } from './block-registry-entries-copper-block.js'
 import { BLOCK_REGISTRY_COOKING } from './block-registry-entries-cooking.js'
+import { BLOCK_REGISTRY_TREES } from './block-registry-entries-trees.js'
 import { BLOCK_REGISTRY_CROPS_AND_REDSTONE } from './block-registry-entries-crops-and-redstone.js'
 import { BLOCK_REGISTRY_END } from './block-registry-entries-end.js'
 import { BLOCK_REGISTRY_FOUNDATION } from './block-registry-entries-foundation.js'
@@ -43,6 +44,7 @@ const BLOCK_REGISTRY_INPUT: ReadonlyArray<BlockRegistryEntryInput> = [
   ...BLOCK_REGISTRY_REDSTONE_VARIANTS,
   ...BLOCK_REGISTRY_COPPER_BLOCK,
   ...BLOCK_REGISTRY_COOKING,
+  ...BLOCK_REGISTRY_TREES,
 ]
 
 export const normalizeBlockRegistryEntry = (

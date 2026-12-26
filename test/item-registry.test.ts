@@ -479,6 +479,7 @@ const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
   'smoker',
   'blast_furnace',
   'smooth_stone',
+  'spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves',
 ]
 
 /**

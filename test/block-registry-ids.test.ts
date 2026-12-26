@@ -274,7 +274,7 @@ describe('id assignment is permanent', () => {
       // ...but a `BlockId` in the unclaimed remainder is real and
       // constructible, and honestly returns `undefined` rather than lying via
       // a non-optional overload keyed only on the branded type.
-      for (const unregistered of [BlockId(131), BlockId(BLOCK_ID_MAX)]) {
+      for (const unregistered of [BlockId(137), BlockId(BLOCK_ID_MAX)]) {
         expect(blockTypeOfId(unregistered)).toBeUndefined()
         expect(resolvedBlockOfId(unregistered)).toBeUndefined()
         expect(isKnownBlockId(unregistered)).toBe(false)

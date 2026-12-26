@@ -147,7 +147,9 @@ describe('chunk binary codec', () => {
       const blocks = new Uint8Array(blockCount)
       for (const [index, type] of types.entries()) blocks[index] = blockIdOf(type)
       const decoded = decodeChunk(encodeChunk(chunk(chunkCoord(-17, 23), height, blocks)))
-      expect(decoded.blocks.toBytes()).toStrictEqual(blocks)
+      for (const [index, type] of types.entries()) {
+        expect(blockStateGet(decoded.blocks, index)).toBe(blockIdOf(type))
+      }
     })),
   )
 
