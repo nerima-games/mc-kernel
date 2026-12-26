@@ -85,6 +85,13 @@ const expectShapedVanillaRecipe = (
   expect(recipe.output).toEqual(itemStack(output, outputCount));
 };
 
+describe("cooking station recipes", () => {
+  it("requires the correct ingredients for each station", () => {
+    expectShapedVanillaRecipe("minecraft:smoker", 3, 3, [undefined, "oak_log", undefined, "oak_log", "furnace", "oak_log", undefined, "oak_log", undefined], "smoker", 1);
+    expectShapedVanillaRecipe("minecraft:blast_furnace", 3, 3, ["iron_ingot", "iron_ingot", "iron_ingot", "iron_ingot", "furnace", "iron_ingot", "smooth_stone", "smooth_stone", "smooth_stone"], "blast_furnace", 1);
+  });
+});
+
 const expectShapelessVanillaRecipe = (
   id: string,
   inputs: ReadonlyArray<ItemType>,

@@ -156,6 +156,9 @@ const VANILLA_PARITY_ITEM_IDS = {
   copper_block: 311,
   slime_ball: 312,
   milk_bucket: 313,
+  smoker: 314,
+  blast_furnace: 315,
+  smooth_stone: 316,
 } as const satisfies Readonly<Partial<Record<ItemType, number>>>
 
 const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
@@ -473,6 +476,9 @@ const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
   'copper_block',
   'slime_ball',
   'milk_bucket',
+  'smoker',
+  'blast_furnace',
+  'smooth_stone',
 ]
 
 /**

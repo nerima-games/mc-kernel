@@ -334,6 +334,7 @@ const JAPANESE_NAME_TRANSLATIONS: Readonly<Record<DisplayNameId, JapaneseNameTra
   shulker_shell: { name: "シュルカーの殻", method: 'compound' },
   slime_ball: { name: "スライムボール", method: 'katakana' },
   smooth_basalt: { name: "滑らかな玄武岩", method: 'common' },
+  smooth_stone: { name: "滑らかな石", method: 'common' },
   snow: { name: "雪", method: 'common' },
   snowball: { name: "雪玉", method: 'common' },
   soul_sand: { name: "ソウルの砂", method: 'compound' },

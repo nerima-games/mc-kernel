@@ -321,6 +321,7 @@ export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
   copper_block: displayNamesForId('copper_block'),
   slime_ball: displayNamesForId('slime_ball'),
   milk_bucket: displayNamesForId('milk_bucket'),
+  smooth_stone: displayNamesForId('smooth_stone'),
 }
 
 export const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>> = {

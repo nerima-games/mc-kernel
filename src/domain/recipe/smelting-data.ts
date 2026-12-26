@@ -128,6 +128,7 @@ export const VANILLA_SMELTING_RECIPES: SmeltingRecipeTable = [
   furnaceRecipe('minecraft:gold_ingot_from_gold_ore', 'gold_ore', 'gold_ingot', 1, ['furnace', 'blast_furnace']),
   furnaceRecipe('minecraft:gold_ingot_from_deepslate_gold_ore', 'deepslate_gold_ore', 'gold_ingot', 1, ['furnace', 'blast_furnace']),
   furnaceRecipe('minecraft:stone', 'cobblestone', 'stone', 0.1),
+  furnaceRecipe('minecraft:smooth_stone', 'stone', 'smooth_stone', 0.1),
   furnaceRecipe('minecraft:glass', 'sand', 'glass', 0.1),
   furnaceRecipe('minecraft:nether_brick', 'netherrack', 'nether_brick', 0.1),
   furnaceRecipe('minecraft:coal_from_coal_ore', 'coal_ore', 'coal', 0.1, ['furnace', 'blast_furnace']),

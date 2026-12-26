@@ -10,7 +10,7 @@ import {
 } from '../../../src/domain/display-name/display-name-naming.js'
 
 const ALLOWED_SHARED_NAME_IDS = [
-  'amethyst_block', 'andesite', 'anvil', 'bed', 'bookshelf', 'brewing_stand',
+  'amethyst_block', 'andesite', 'anvil', 'bed', 'blast_furnace', 'bookshelf', 'brewing_stand',
   'brown_mushroom', 'cactus', 'calcite', 'cauldron', 'chest',
   'chorus_flower', 'chorus_plant', 'coal_block', 'coal_ore', 'cobblestone',
   'comparator', 'copper_block', 'copper_ore', 'crafting_table', 'dandelion', 'deepslate', 'deepslate_coal_ore',
@@ -28,7 +28,7 @@ const ALLOWED_SHARED_NAME_IDS = [
   'purpur_block', 'purpur_pillar', 'purpur_slab', 'purpur_stairs', 'rail',
   'red_mushroom', 'redstone_block', 'redstone_lamp', 'redstone_ore', 'redstone_torch',
   'repeater', 'sand', 'sandstone', 'sapling', 'seagrass',
-  'shulker_box', 'smooth_basalt', 'soul_sand', 'soul_soil', 'stone',
+  'shulker_box', 'smoker', 'smooth_basalt', 'soul_sand', 'soul_soil', 'stone',
   'sticky_piston', 'stone_button', 'stone_slab', 'sugar_cane', 'tall_grass', 'tnt',
   'torch', 'wither_skeleton_skull',
 ] as const

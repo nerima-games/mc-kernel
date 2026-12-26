@@ -179,6 +179,8 @@ const EXPECTED_BLOCK_TYPES: ReadonlyArray<BlockType> = [
   'sticky_piston',
   'redstone_wall_torch',
   'copper_block',
+  'smoker',
+  'blast_furnace',
 ]
 
 const expectOreProperties = () => {
@@ -538,7 +540,7 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       // Counting LINES of the reference schema gives 128; eight are comments.
       // That is the trap, and 120 is the answer.
       expect(BLOCK_TYPES).toStrictEqual(EXPECTED_BLOCK_TYPES)
-      expect(BLOCK_TYPES.length).toBe(number('129'))
+      expect(BLOCK_TYPES.length).toBe(number('131'))
       expect(new Set(BLOCK_TYPES).size).toBe(EXPECTED_BLOCK_TYPES.length)
       expect(BLOCK_REGISTRY.length).toBe(EXPECTED_BLOCK_TYPES.length)
 

@@ -31,7 +31,7 @@ const expectSmeltingRecipe = (
 describe('smelting data', () => {
   it('keeps the cooking stations and built-in recipe and fuel tables', () => {
     expect(COOKING_STATIONS).toEqual(['furnace', 'blast_furnace', 'smoker'])
-    expect(VANILLA_SMELTING_RECIPES).toHaveLength(32)
+    expect(VANILLA_SMELTING_RECIPES).toHaveLength(33)
     expect(VANILLA_FUEL_RULES.map(({ fuel, burnTimeSecs }) => [fuel, burnTimeSecs])).toStrictEqual([
       ['coal', 80],
       ['charcoal', 80],
@@ -60,6 +60,7 @@ describe('smelting data', () => {
 
   it('maps each represented raw food and smeltable item to its vanilla output', () => {
     expectSmeltingRecipe('oak_log', 'charcoal', 0.15, ['furnace'])
+    expectSmeltingRecipe('stone', 'smooth_stone', 0.1, ['furnace'])
     expectSmeltingRecipe('chorus_fruit', 'popped_chorus_fruit', 0.1, ['furnace'])
     expectSmeltingRecipe('raw_copper', 'copper_ingot', 0.7, ['furnace', 'blast_furnace'])
     expectSmeltingRecipe('copper_ore', 'copper_ingot', 0.7, ['furnace', 'blast_furnace'])

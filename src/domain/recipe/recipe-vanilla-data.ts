@@ -38,6 +38,20 @@ export const VANILLA_CRAFTING_RECIPES: RecipeTable = [
     CRAFTING_TABLE_OPTIONS,
   ),
   shapedRecipe(
+    'minecraft:smoker',
+    [' L ', 'LFL', ' L '],
+    { L: 'oak_log', F: 'furnace' },
+    canonicalStack('smoker', 1),
+    CRAFTING_TABLE_OPTIONS,
+  ),
+  shapedRecipe(
+    'minecraft:blast_furnace',
+    ['III', 'IFI', 'SSS'],
+    { I: 'iron_ingot', F: 'furnace', S: 'smooth_stone' },
+    canonicalStack('blast_furnace', 1),
+    CRAFTING_TABLE_OPTIONS,
+  ),
+  shapedRecipe(
     'minecraft:chest',
     ['PPP', 'P P', 'PPP'],
     { P: 'oak_planks' },

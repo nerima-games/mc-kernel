@@ -51,7 +51,7 @@ const satisfiesSupportRule = (...args: Parameters<typeof satisfiesSupportRuleRes
   resultValue(satisfiesSupportRuleResult(...args))
 
 const UNNAMED_BLOCK_TYPE = BLOCK_TYPES.at(BLOCK_TYPES.length)
-const NON_SENSITIVE_BLOCK_COUNT = 108
+const NON_SENSITIVE_BLOCK_COUNT = 110
 const NO_NAMED_SUPPORTS = 0
 const UNKNOWN_BLOCK_ID = BlockId(200)
 const UNKNOWN_BLOCK_IDS = [UNKNOWN_BLOCK_ID, BlockId(255)]
