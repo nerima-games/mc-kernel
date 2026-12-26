@@ -5,6 +5,12 @@ import type { ItemType } from '../item/item-type.js'
 export type { DisplayName, DisplayNames, DisplayReading } from './display-name-naming.js'
 
 export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
+  spruce_log: displayNamesForId('spruce_log'),
+  spruce_leaves: displayNamesForId('spruce_leaves'),
+  jungle_log: displayNamesForId('jungle_log'),
+  jungle_leaves: displayNamesForId('jungle_leaves'),
+  acacia_log: displayNamesForId('acacia_log'),
+  acacia_leaves: displayNamesForId('acacia_leaves'),
   stone: displayNamesForId('stone'),
   cobblestone: displayNamesForId('cobblestone'),
   dirt: displayNamesForId('dirt'),
@@ -325,6 +331,12 @@ export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
 }
 
 export const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>> = {
+  spruce_log: displayNamesForId('spruce_log'),
+  spruce_leaves: displayNamesForId('spruce_leaves'),
+  jungle_log: displayNamesForId('jungle_log'),
+  jungle_leaves: displayNamesForId('jungle_leaves'),
+  acacia_log: displayNamesForId('acacia_log'),
+  acacia_leaves: displayNamesForId('acacia_leaves'),
   air: displayNamesForId('air'),
   stone: displayNamesForId('stone'),
   cobblestone: displayNamesForId('cobblestone'),

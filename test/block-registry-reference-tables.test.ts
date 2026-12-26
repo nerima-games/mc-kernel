@@ -181,6 +181,7 @@ const EXPECTED_BLOCK_TYPES: ReadonlyArray<BlockType> = [
   'copper_block',
   'smoker',
   'blast_furnace',
+  'spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves',
 ]
 
 const expectOreProperties = () => {
@@ -540,7 +541,7 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       // Counting LINES of the reference schema gives 128; eight are comments.
       // That is the trap, and 120 is the answer.
       expect(BLOCK_TYPES).toStrictEqual(EXPECTED_BLOCK_TYPES)
-      expect(BLOCK_TYPES.length).toBe(number('131'))
+      expect(BLOCK_TYPES.length).toBe(number('137'))
       expect(new Set(BLOCK_TYPES).size).toBe(EXPECTED_BLOCK_TYPES.length)
       expect(BLOCK_REGISTRY.length).toBe(EXPECTED_BLOCK_TYPES.length)
 
@@ -563,7 +564,7 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       for (const id of BLOCK_IDS) {
         expect(id).toBeLessThanOrEqual(BLOCK_ID_MAX)
       }
-      expect(Math.max(...BLOCK_IDS)).toBe(number('130'))
+      expect(Math.max(...BLOCK_IDS)).toBe(number('136'))
     })),
   )
 
@@ -669,6 +670,7 @@ describe('the completed roster and additive gameplay vocabulary', () => {
         'oak_stairs',
         'tnt',
         'bookshelf',
+        'spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves',
       ])
 
       // `isFireSourceIndex` (`fire-lifecycle.ts:80-81`) is exactly two, and they

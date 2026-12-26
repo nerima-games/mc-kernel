@@ -46,6 +46,9 @@ const keysOf = (value: Readonly<Record<string, unknown>>): ReadonlyArray<string>
 
 const smeltingCrosswalk = [
   ['charcoal', 'charcoal'],
+  ['charcoal_from_spruce_log', 'charcoal'],
+  ['charcoal_from_jungle_log', 'charcoal'],
+  ['charcoal_from_acacia_log', 'charcoal'],
   ['popped_chorus_fruit', 'popped_chorus_fruit'],
   ['baked_potato', 'baked_potato'],
   ['cooked_beef', 'cooked_beef'],
@@ -123,7 +126,7 @@ const conformanceCounts = (id: string, prefix: string): readonly [number, number
 
 describe('Minecraft Java Edition 26.3 V-1 golden', () => {
   it('matches every represented smelting input and output against the golden', () => {
-    expect(smeltingCrosswalk).toHaveLength(33)
+    expect(smeltingCrosswalk).toHaveLength(36)
     expect(VANILLA_SMELTING_RECIPES.map(({ id }) => id).sort()).toEqual(
       smeltingCrosswalk.map(([id]) => `minecraft:${id}`).sort(),
     )
@@ -216,9 +219,9 @@ describe('Minecraft Java Edition 26.3 V-1 golden', () => {
       const id = recipe.id.replace('minecraft:', '').replaceAll('-', '_')
       return recipeExtensions.has(id) || golden.recipe[id] !== undefined
     })).toBe(true)
-    expect(BLOCK_TYPES).toHaveLength(131)
-    expect(ITEM_TYPES).toHaveLength(317)
-    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(126)
+    expect(BLOCK_TYPES).toHaveLength(137)
+    expect(ITEM_TYPES).toHaveLength(323)
+    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(129)
   })
 
   it('keeps conformance catalog counts aligned with the exposed tables', () => {

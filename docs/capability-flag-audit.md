@@ -213,7 +213,7 @@ kernel の型は同名の vanilla ブロックの値を取る。例外は、kern
 ツルハシのブロックのうち 27 種は、参照実装にティアの指定が無いので、`minTier` も vanilla から取る。
 出典は上の表と同じコミットで、minecraft-data の `harvestTools` とタグ `needs_stone_tool` / `needs_iron_tool` / `needs_diamond_tool` である。
 一覧は `test/block-vanilla-harvest-tier.test.ts` にある。
-`none` 以外のカテゴリは上書きしない。既知の衝突は `oak_leaves` で、kernel は `shears`、タグは `hoe` を指す。
+`none` 以外のカテゴリは上書きしない。既知の衝突は `oak_leaves`、`spruce_leaves`、`jungle_leaves`、`acacia_leaves` で、kernel は `shears`、タグは `hoe` を指す。
 この衝突は直さずに記録した。
 
 ##### 値を読む側の注意

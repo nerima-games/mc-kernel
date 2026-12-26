@@ -40,7 +40,7 @@ re-exports that barrel.
 `block-registry-entries-foundation.ts`, `block-registry-entries-ores-and-blocks.ts`,
 `block-registry-entries-passable.ts`, `block-registry-entries-redstone-variants.ts`,
 `block-registry-entries-structures-and-nether.ts`,
-`block-registry-entries-terrain.ts`, `block-registry-entries.ts`,
+`block-registry-entries-terrain.ts`, `block-registry-entries-trees.ts`, `block-registry-entries.ts`,
 `block-registry-entry-input.ts`, `block-registry-indexes.ts`, `block-registry-rules.ts`, `block-registry-types.ts`,
 `block-registry.ts`, `block-state-codec.ts`, `block-state-definition-data.ts`,
 `block-state-values.ts`, `block-state.ts`, `block-support-data.ts`, `block-support.ts`,

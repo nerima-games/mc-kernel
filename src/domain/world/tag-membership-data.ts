@@ -28,7 +28,7 @@ export const VANILLA_ITEM_TAG_MEMBERSHIP_ENTRIES: ReadonlyArray<VanillaItemTagMe
   [
     {
       tag: NamespacedResourceLocation("minecraft:logs"),
-      members: ["oak_log"],
+      members: ["oak_log", "spruce_log", "jungle_log", "acacia_log"],
     },
     {
       tag: NamespacedResourceLocation("minecraft:trimmable_armor"),

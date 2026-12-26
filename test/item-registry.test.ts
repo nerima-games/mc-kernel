@@ -479,6 +479,7 @@ const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
   'smoker',
   'blast_furnace',
   'smooth_stone',
+  'spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves',
 ]
 
 /**
@@ -802,7 +803,7 @@ describe('item registry', () => {
         })
       }
       for (const [input, id] of [
-        [new Uint8Array([1, 61]), 317],
+        [new Uint8Array([1, 67]), 323],
         [new Uint8Array([0xff, 0xff]), 0xffff],
       ] as const) {
         const expected = {
@@ -926,7 +927,9 @@ describe('item registry', () => {
       expect(isKnownItemId(314)).toBe(true)
       expect(isKnownItemId(315)).toBe(true)
       expect(isKnownItemId(316)).toBe(true)
-      expect(isKnownItemId(317)).toBe(false)
+      expect(isKnownItemId(317)).toBe(true)
+      expect(isKnownItemId(322)).toBe(true)
+      expect(isKnownItemId(323)).toBe(false)
       expect(isKnownItemId(-1)).toBe(false)
       expect(isKnownItemId(1.5)).toBe(false)
     })),

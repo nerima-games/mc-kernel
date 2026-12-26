@@ -124,6 +124,8 @@ export const BLOCK_STATE_DEFINITION_DATA: readonly BlockStateDefinitionData[] = 
     booleanProperty('persistent', false),
     booleanProperty('waterlogged', false),
   ] },
+  ...(['spruce_log', 'jungle_log', 'acacia_log'] as const).map((blockType) => ({ blockType, slots: [axis(["y", "x", "z"])] })),
+  ...(['spruce_leaves', 'jungle_leaves', 'acacia_leaves'] as const).map((blockType) => ({ blockType, slots: [integerProperty('distance', 1, 7, 7), booleanProperty('persistent', false), booleanProperty('waterlogged', false)] })),
   { blockType: 'piston', slots: [
     facing(["north", "east", "south", "west", "up", "down"]),
     booleanProperty('extended', false),

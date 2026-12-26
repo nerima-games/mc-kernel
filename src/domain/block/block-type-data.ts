@@ -250,4 +250,5 @@ export const BLOCK_TYPES = [
   'copper_block',
   'smoker',
   'blast_furnace',
+  'spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves',
 ] as const
