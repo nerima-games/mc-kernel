@@ -451,6 +451,22 @@ describe('block-state codec', () => {
     expectCodecFailure(kernel.encodeBlockState(blockId('redstone_lamp_lit'), { lit: true }), 'unsupported-property')
   })
 
+  it('round-trips the new log axes and leaf states', () => {
+    for (const type of ['spruce_log', 'jungle_log', 'acacia_log'] as const) {
+      const id = blockId(type)
+      for (const axis of ['x', 'y', 'z'] as const) {
+        const encoded = resultValue(kernel.encodeBlockState(id, { axis }))
+        expect(resultValue(kernel.effectiveBlockStateOf(id, encoded))).toMatchObject({ axis })
+      }
+    }
+    for (const type of ['spruce_leaves', 'jungle_leaves', 'acacia_leaves'] as const) {
+      const id = blockId(type)
+      const state = { distance: 1, persistent: true, waterlogged: true }
+      const encoded = resultValue(kernel.encodeBlockState(id, state))
+      expect(resultValue(kernel.effectiveBlockStateOf(id, encoded))).toMatchObject(state)
+    }
+  })
+
   it('rejects unknown ids, reserved field codes, unused high bits, and malformed integers', () => {
     const unknownBlockId = resultValue(BlockId.result(131))
     expectCodecFailure(kernel.encodeBlockState(unknownBlockId, {}), 'unknown-block-id')

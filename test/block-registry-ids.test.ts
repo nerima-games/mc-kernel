@@ -179,6 +179,12 @@ describe('id assignment is permanent', () => {
     ['copper_block', number('128')],
     ['smoker', number('129')],
     ['blast_furnace', number('130')],
+    ['spruce_log', number('131')],
+    ['spruce_leaves', number('132')],
+    ['jungle_log', number('133')],
+    ['jungle_leaves', number('134')],
+    ['acacia_log', number('135')],
+    ['acacia_leaves', number('136')],
   ]
 
   it('assigns exactly the pinned ids', () =>
