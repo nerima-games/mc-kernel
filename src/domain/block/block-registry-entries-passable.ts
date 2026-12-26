@@ -77,6 +77,7 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
       type: 'cobweb',
       capabilities: {
         passable: true, // block-collision-predicates.ts:30
+        brokenByWaterFlow: true,
         suffocates: false, // environment-hazard.config.ts:64
         validSpawnSurface: false, // spawn-selection-search.ts:47
       },
@@ -222,7 +223,6 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
       type: 'sugar_cane',
       capabilities: {
         passable: true,
-        brokenByWaterFlow: true, // block-support.ts:43 (named individually, not via the plant set)
         canSupportAttachments: false, // block-support.ts:47-60 (via WATERSIDE_PLANT_BLOCK_TYPES)
         suffocates: false, // INFERRED — audit §4.7
         validSpawnSurface: false, // spawn-selection-search.ts:55
@@ -236,17 +236,12 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
     },
   },
   {
-    // `brokenByWaterFlow` is deliberately ABSENT, and this is the row where that
-    // absence is a statement. `WATER_BREAKABLE_BLOCK_TYPES` (`block-support.ts:
-    // 34-44`) names `SUGAR_CANE` and `CACTUS` individually right next to the
-    // plant set, and does NOT name `LILY_PAD` — which is correct, since a lily
-    // pad's support rule IS water (:83). A blanket "plants break in water" would
-    // have deleted every lily pad on contact with the thing it floats on.
     id: BlockId(28),
     definition: {
       type: 'lily_pad',
       capabilities: {
         passable: true, // block-collision-predicates.ts:37
+        brokenByWaterFlow: true,
         canSupportAttachments: false, // block-support.ts:47-60
         suffocates: false, // INFERRED — audit §4.7
         validSpawnSurface: false, // spawn-selection-search.ts:57

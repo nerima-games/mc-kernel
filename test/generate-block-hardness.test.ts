@@ -24,11 +24,11 @@ import {
 const sha256 = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex')
 
 const hardnessText = JSON.stringify([
-  { id: 0, name: 'stone', hardness: 1.5 },
-  { id: 1, name: 'oak_log', hardness: 2 },
-  { id: 2, name: 'oak_door', hardness: 3 },
-  { id: 3, name: 'bedrock', hardness: -1 },
-  { id: 4, name: 'dirt', hardness: 0.5 },
+  { id: 0, name: 'stone', hardness: 1.5, resistance: 6 },
+  { id: 1, name: 'oak_log', hardness: 2, resistance: 2 },
+  { id: 2, name: 'oak_door', hardness: 3, resistance: 3 },
+  { id: 3, name: 'bedrock', hardness: -1, resistance: 3600000 },
+  { id: 4, name: 'dirt', hardness: 0.5, resistance: 0.5 },
 ])
 
 const tagText = JSON.stringify({
@@ -87,18 +87,19 @@ describe('pins', () => {
 })
 
 describe('parseHardness', () => {
-  it('maps every vanilla block name to its destroy time, keeping -1 and fractions', () => {
+  it('maps every vanilla block name to its destroy time and resistance, keeping -1 and fractions', () => {
     const hardness = parseHardness(hardnessText)
     expect(hardness.size).toBe(5)
-    expect(hardness.get('stone')).toBe(1.5)
-    expect(hardness.get('bedrock')).toBe(-1)
+    expect(hardness.get('stone')).toEqual({ hardness: 1.5, resistance: 6 })
+    expect(hardness.get('bedrock')).toEqual({ hardness: -1, resistance: 3600000 })
   })
 
   it('rejects a duplicate block, a malformed row, and non-JSON', () => {
-    expect(() => parseHardness(JSON.stringify([{ name: 'a', hardness: 1 }, { name: 'a', hardness: 2 }]))).toThrow(
+    expect(() => parseHardness(JSON.stringify([{ name: 'a', hardness: 1, resistance: 1 }, { name: 'a', hardness: 2, resistance: 2 }]))).toThrow(
       'blocks.json: duplicate block a',
     )
     expect(() => parseHardness(JSON.stringify([{ name: 'a' }]))).toThrow('blocks.json failed schema validation')
+    expect(() => parseHardness(JSON.stringify([{ name: 'a', hardness: 1 }]))).toThrow('blocks.json failed schema validation')
     expect(() => parseHardness('not json')).toThrow('blocks.json: response is not JSON')
   })
 })
@@ -174,9 +175,9 @@ describe('buildFixture', () => {
   it('builds one row per kernel type with hardness, source, and tool category', () => {
     const fixture = buildFixture(input)
     expect(Object.keys(fixture)).toHaveLength(kernelTypes.length)
-    expect(fixture['stone']).toEqual({ source: 'stone', hardness: 1.5, toolCategory: 'pickaxe' })
-    expect(fixture['door_open']).toEqual({ source: 'oak_door', hardness: 3, toolCategory: 'axe' })
-    expect(fixture['bedrock']).toEqual({ source: 'bedrock', hardness: -1, toolCategory: 'none' })
+    expect(fixture['stone']).toEqual({ source: 'stone', hardness: 1.5, resistance: 6, toolCategory: 'pickaxe' })
+    expect(fixture['door_open']).toEqual({ source: 'oak_door', hardness: 3, resistance: 3, toolCategory: 'axe' })
+    expect(fixture['bedrock']).toEqual({ source: 'bedrock', hardness: -1, resistance: 3600000, toolCategory: 'none' })
     expect(fixture[NO_VANILLA_BLOCK]).toEqual({ source: null })
   })
 
@@ -200,13 +201,13 @@ describe('renderFixture', () => {
     }))
     expect(text.split('\n')).toEqual([
       '{',
-      '  "bedrock": {"hardness":-1,"source":"bedrock","toolCategory":"none"},',
-      '  "dirt": {"hardness":0.5,"source":"dirt","toolCategory":"shovel"},',
-      '  "door": {"hardness":3,"source":"oak_door","toolCategory":"axe"},',
-      '  "door_open": {"hardness":3,"source":"oak_door","toolCategory":"axe"},',
+      '  "bedrock": {"hardness":-1,"resistance":3600000,"source":"bedrock","toolCategory":"none"},',
+      '  "dirt": {"hardness":0.5,"resistance":0.5,"source":"dirt","toolCategory":"shovel"},',
+      '  "door": {"hardness":3,"resistance":3,"source":"oak_door","toolCategory":"axe"},',
+      '  "door_open": {"hardness":3,"resistance":3,"source":"oak_door","toolCategory":"axe"},',
       '  "end_crystal": {"source":null},',
-      '  "oak_log": {"hardness":2,"source":"oak_log","toolCategory":"axe"},',
-      '  "stone": {"hardness":1.5,"source":"stone","toolCategory":"pickaxe"}',
+      '  "oak_log": {"hardness":2,"resistance":2,"source":"oak_log","toolCategory":"axe"},',
+      '  "stone": {"hardness":1.5,"resistance":6,"source":"stone","toolCategory":"pickaxe"}',
       '}',
       '',
     ])

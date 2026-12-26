@@ -221,13 +221,18 @@ kernel の型は同名の vanilla ブロックの値を取る。例外は、kern
 - 水と溶岩は出典が 100 としているので、そのまま 100 を持つ。特別扱いはしない。
 - `bedrock`、`end_portal_frame`(`end_portal_frame_filled` を含む)、`end_portal`、`nether_portal`、`end_gateway` は `-1` である。
   以前は 100、9000、0 だった。不破壊の判定には `hardness < 0` を使う。
-- 爆発耐性を表す列は `blastResistance` であり、`hardness` ではない。
+- 爆発耐性を表す列は `blastResistance` であり、`hardness` ではない。値は同じ fixture の `resistance` から取る。
+  ただし行に値を持つのは、元のゲームのどの爆発でも壊れない耐性 100 以上のブロックだけである。9 以下のブロックは既定の `0` のままにした。
+  mc-sim の `planExplosion` は耐性を元のゲームと違う式で比べるので、9 以下の値を入れると石がクリーパーで壊れなくなる。
 
 ### 4.6 `supportRule` / `canSupportAttachments` / `brokenByWaterFlow`
 
 `packages/world/domain/block-support.ts` に集中。:22-32 `SUPPORT_SENSITIVE_BLOCK_TYPES`(TORCH/REDSTONE_*/PRESSURE_PLATE/RAIL/作物/草花)、:75-91 `SUPPORT_RULES`(作物→FARMLAND、SUGAR_CANE→DIRT/GRASS/SAND/自身、CACTUS→SAND/自身、LILY_PAD→WATER、草花→DIRT/GRASS/FARMLAND)、:47-61 `NON_SUPPORTING_BLOCK_TYPES`、:34-45 `WATER_BREAKABLE_BLOCK_TYPES` → :103 `isWaterBreakableBlockIndex`(`fluid-service-helpers.ts:30` から利用)。
 
 - 既定値: `supportRule='none'` / `canSupportAttachments=true` / `brokenByWaterFlow=false`。
+- `brokenByWaterFlow` の真偽は参照実装ではなく元のゲーム(26.3 の `FlowingFluid.canHoldAnyFluid`)に合わせた。
+  移動を妨げないブロックは壊れる。`sugar_cane` は名指しで除かれ、`pressure_plate` と `cactus` は移動を妨げる側なので、どれも水を止める。
+  `snow` は元のゲームの層なら流れるが、ここでは全高の立方体なので流さない。
 
 #### 4.6.1 追記: `supportRule` を実装した（3 テーブルを 1 列に畳んだ）
 

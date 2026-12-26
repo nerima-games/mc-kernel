@@ -1242,7 +1242,7 @@ const capabilityOf(overrides, flag): Result.Result<boolean, BlockCapabilityFailu
 | `flammable`             | `false`    | 監査 §4.3 `fire-lifecycle.ts:18-30`                                           |
 | `fireSource`            | `false`    | 監査 §4.3 `fire-lifecycle.ts:77-78`                                           |
 | `pistonImmovable`       | `false`    | `src/domain/block/block-capability-data.ts`                                   |
-| `brokenByWaterFlow`     | `false`    | 監査 §4.6 `block-support.ts:34-45`                                            |
+| `brokenByWaterFlow`     | `false`    | 監査 §4.6。真になるのは、元のゲームで液体が流れ込んで壊すブロック             |
 | `climbable`             | `false`    | 監査 §4.1 `block-collision-predicates.ts:177-182`                             |
 | `tillable`              | `false`    | 監査 §4.8 / §5-20 `block-service.config.ts:264-267`。クワで耕地に変換できるか |
 | `suffocates`            | **`true`** | 監査 §4.7 `environment-hazard.config.ts:39-85`                                |
@@ -1283,7 +1283,7 @@ const propertyOf<K>(overrides, name: K): Result.Result<BlockProperties[K], Block
 | `footstepMaterial` | `'default'\|'grass'\|'wood'\|'stone'`                   | `'default'`                           | 監査 §4.8。純粋な表面分類で、効果音 ID や再生は mc-audio が所有する |
 | `hardness`         | `BlockHardness`                                         | `1.5`                                 | 監査 §4.5.4。vanilla Java Edition の destroy time(float)。`-1` は不破壊、`0` は即時破壊、それ以外の負値は不正 |
 | `friction`         | `BlockFriction` (`[0, 1]`)                              | `0.6`                                 | 監査 §4.5 `DEFAULT_BLOCK_FRICTION`                                  |
-| `blastResistance`  | `BlockBlastResistance`                                  | `0`                                   | 爆発耐性。正の Infinity は破壊不能を表す                            |
+| `blastResistance`  | `BlockBlastResistance`                                  | `0`                                   | 爆発耐性。元のゲームで 100 以上のブロックだけが元の値を持つ。`bedrock` と `obsidian` は Infinity で、どの威力でも壊れない |
 | `contactDamage`    | `BlockContactDamage`                                    | `0`                                   | 監査 §4.7（LAVA=4 / CACTUS=1）                                      |
 | `movementDrag`     | `BlockMovementDrag`                                     | `0`                                   | 監査 §4.1 `:203-208`                                                |
 | `xpOnBreak`        | `BlockExperiencePoints`                                 | `0`                                   | 監査 §4.5 `blocks.config.ores.ts:8-45`                              |

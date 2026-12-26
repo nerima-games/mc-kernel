@@ -129,7 +129,7 @@ describe('DAMAGE_TYPE_DEFINITIONS', () => {
   })
 
   describe('armorReduces (exhaustive, #minecraft:bypasses_armor at the 26.3 tag)', () => {
-    // The tag itself lists the 18 members that DO bypass armour (armorReduces:
+    // The tag itself lists the 19 members that DO bypass armour (armorReduces:
     // false); every other name in the closed vocabulary reduces armour. Pinning
     // the bypassing set (rather than the reducing set) mirrors the tag file this
     // was read from, so a diff against a future data-tag re-pull stays direct.
@@ -137,6 +137,7 @@ describe('DAMAGE_TYPE_DEFINITIONS', () => {
       'cramming',
       'dragon_breath',
       'drown',
+      'ender_pearl',
       'fall',
       'fly_into_wall',
       'freeze',
@@ -154,9 +155,9 @@ describe('DAMAGE_TYPE_DEFINITIONS', () => {
       'wither',
     ]
 
-    it('lists exactly 18 unique bypassing members', () => {
-      expect(bypassesArmor.length).toBe(18)
-      expect(new Set(bypassesArmor).size).toBe(18)
+    it('lists exactly 19 unique bypassing members', () => {
+      expect(bypassesArmor.length).toBe(19)
+      expect(new Set(bypassesArmor).size).toBe(19)
     })
 
     it('marks every name in DAMAGE_TYPE_NAMES as armour-reducing unless it is a bypasser, and nothing else', () => {

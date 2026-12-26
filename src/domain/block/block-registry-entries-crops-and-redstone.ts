@@ -161,7 +161,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     id: BlockId(76),
     definition: {
       type: 'lever',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
       properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone' },
     },
   },
@@ -169,7 +169,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     id: BlockId(77),
     definition: {
       type: 'stone_button',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
       properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
@@ -177,7 +177,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     id: BlockId(78),
     definition: {
       type: 'repeater',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
       properties: { opacity: 'transparentSolid', hardness: 0, footstepMaterial: 'stone' },
     },
   },
@@ -195,7 +195,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     },
   },
   { id: BlockId(81), definition: { type: 'observer', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
-  { id: BlockId(82), definition: { type: 'comparator', properties: { hardness: 0, footstepMaterial: 'stone' } } },
+  { id: BlockId(82), definition: { type: 'comparator', capabilities: { brokenByWaterFlow: true }, properties: { hardness: 0, footstepMaterial: 'stone' } } },
   { id: BlockId(83), definition: { type: 'dispenser', properties: { hardness: 3.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   { id: BlockId(84), definition: { type: 'hopper', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {

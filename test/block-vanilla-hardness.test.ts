@@ -15,6 +15,7 @@ const fixtureRow = Schema.Union([
   Schema.Struct({
     source: Schema.String,
     hardness: Schema.Number,
+    resistance: Schema.Number,
     toolCategory: Schema.Literals(['pickaxe', 'axe', 'shovel', 'hoe', 'none']),
   }),
   Schema.Struct({ source: Schema.Null }),
@@ -27,6 +28,8 @@ const fixture = resultValue(Result.mapError(decoded, String))
 
 const registryHardness = (type: BlockType): number =>
   resultValue(propertyOfBlockId(optionValue(blockIdOf(type)), 'hardness'))
+const registryBlastResistance = (type: BlockType): number =>
+  resultValue(propertyOfBlockId(optionValue(blockIdOf(type)), 'blastResistance'))
 const registryCategory = (type: BlockType): string =>
   resultValue(propertyOfBlockId(optionValue(blockIdOf(type)), 'harvestTool')).category
 
@@ -45,6 +48,28 @@ describe('block hardness and tool category against the vanilla fixture', () => {
       compared++
     }
     expect(compared).toBe(BLOCK_TYPES.length - 1)
+  })
+
+  it('gives the vanilla resistance to exactly the blocks no vanilla explosion breaks', () => {
+    // Vanilla resistances jump from 9 to 100. The strongest explosion, power 7,
+    // breaks 9 beside it and never 100. Blocks of 9 or less keep the default 0.
+    const withstanding: Array<string> = []
+    for (const type of BLOCK_TYPES) {
+      const row = fixture[type]
+      if (row === undefined || row.source === null || row.resistance < 100) {
+        expect(registryBlastResistance(type), type).toBe(0)
+        if (row !== undefined && row.source !== null) expect(row.resistance, type).toBeLessThanOrEqual(9)
+        continue
+      }
+      withstanding.push(type)
+      // These two were Infinity before the column was sourced and stay unbreakable at any power.
+      const unbreakable = type === 'bedrock' || type === 'obsidian'
+      expect(registryBlastResistance(type), type).toBe(unbreakable ? Number.POSITIVE_INFINITY : row.resistance)
+    }
+    expect(withstanding.sort()).toEqual([
+      'anvil', 'bedrock', 'enchanting_table', 'end_gateway', 'end_portal', 'end_portal_frame',
+      'end_portal_frame_filled', 'ender_chest', 'lava', 'obsidian', 'water',
+    ])
   })
 
   it('has the registry tool category equal to the vanilla mineable tag wherever the tag names one', () => {

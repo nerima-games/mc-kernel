@@ -36,9 +36,6 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
     id: BlockId(40),
     definition: {
       type: 'obsidian',
-      // `blastResistance: Infinity` reproduces mx-gameplay's mirror
-      // (`block-vocabulary.ts:649`), which marks obsidian
-      // `resistsNormalExplosion: true` — kernel had no such column before.
       properties: {
         hardness: 50,
         friction: 0.8,

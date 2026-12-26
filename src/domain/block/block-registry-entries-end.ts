@@ -29,7 +29,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'end_portal_frame',
       capabilities: { suffocates: false },
-      properties: { lightEmission: 1, hardness: UNBREAKABLE_HARDNESS, footstepMaterial: 'stone' },
+      properties: { lightEmission: 1, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3_600_000, footstepMaterial: 'stone' },
     },
   },
   {
@@ -37,7 +37,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'end_portal_frame_filled',
       capabilities: { suffocates: false },
-      properties: { lightEmission: 3, hardness: UNBREAKABLE_HARDNESS, footstepMaterial: 'stone' },
+      properties: { lightEmission: 3, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3_600_000, footstepMaterial: 'stone' },
     },
   },
   {
@@ -50,6 +50,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
         collisionShape: 'none',
         lightEmission: 15,
         hardness: UNBREAKABLE_HARDNESS,
+        blastResistance: 3_600_000,
         friction: 0,
         // See `nether_portal`: world state, never carried, and the "nothing" is
         // written down rather than arrived at by having no item form.
@@ -61,7 +62,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     id: BlockId(90),
     definition: {
       type: 'chorus_flower',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
       properties: { opacity: 'transparentSolid', hardness: 0.4, friction: 0, footstepMaterial: 'grass', harvestTool: FASTER_WITH_AXE },
     },
   },
@@ -69,7 +70,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     id: BlockId(91),
     definition: {
       type: 'chorus_plant',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
       properties: { opacity: 'transparentSolid', hardness: 0.4, friction: 0, footstepMaterial: 'grass', harvestTool: FASTER_WITH_AXE },
     },
   },
@@ -94,14 +95,14 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'end_gateway',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: UNBREAKABLE_HARDNESS, friction: 0, drops: DROPS_NOTHING },
+      properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3_600_000, friction: 0, drops: DROPS_NOTHING },
     },
   },
   {
     id: BlockId(95),
     definition: {
       type: 'end_rod',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
       properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: 0, friction: 0 },
     },
   },
@@ -111,7 +112,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'ender_chest',
       capabilities: { suffocates: false },
-      properties: { lightEmission: 15, hardness: 22.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { lightEmission: 15, hardness: 22.5, blastResistance: 600, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   { id: BlockId(98), definition: { type: 'purpur_block', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },

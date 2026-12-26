@@ -51,9 +51,6 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'bedrock',
       capabilities: { pistonImmovable: true },
-      // `blastResistance: Infinity` reproduces mx-gameplay's mirror
-      // (`block-vocabulary.ts:610`), which marks bedrock
-      // `resistsNormalExplosion: true` — kernel had no such column before.
       properties: {
         hardness: UNBREAKABLE_HARDNESS,
         friction: 0.8,
@@ -130,6 +127,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         collisionShape: 'none',
         renderKind: 'fluid',
         hardness: 100,
+        blastResistance: 100,
         friction: 0,
         drops: DROPS_NOTHING,
       },
@@ -248,6 +246,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         lightEmission: 15,
         contactDamage: 4,
         hardness: 100,
+        blastResistance: 100,
         friction: 0,
         drops: DROPS_NOTHING,
       },
