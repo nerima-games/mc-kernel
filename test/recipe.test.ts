@@ -1151,6 +1151,9 @@ describe("vanilla recipe data", () => {
     const inventoryGridRecipeIds = new Set([
       "minecraft:bone-meal",
       "minecraft:oak-planks",
+      "minecraft:spruce-planks",
+      "minecraft:jungle-planks",
+      "minecraft:acacia-planks",
       "minecraft:stick",
       "minecraft:crafting-table",
       "minecraft:torch",

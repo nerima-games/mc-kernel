@@ -401,6 +401,9 @@ describe('the named light readings', () => {
         'fire',
         'wither_skeleton_skull',
         'redstone_wall_torch',
+        'spruce_leaves',
+        'jungle_leaves',
+        'acacia_leaves',
       ])
 
       // The three crops are in this list, and that is the fact most likely to be

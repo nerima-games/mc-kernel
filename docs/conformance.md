@@ -95,6 +95,6 @@ catalog:
 
 | id | owner | reason |
 | --- | --- | --- |
-| `mc-kernel:block-registry-26-3` | `mc-kernel` | Block table contains 131/1286 entries; remaining entries are outside the shared block and rendering contract. |
-| `mc-kernel:item-registry-26-3` | `mc-kernel` | Item table contains 317/1658 entries; remaining entries are outside the shared item and model contract. |
-| `mc-kernel:recipe-types-26-3` | `mc-kernel` | Crafting table contains 126/2042 rows from the vanilla recipe catalog: 126 of 1,202 shaped/shapeless rows are represented, while 1,076 shaped/shapeless and 840 other-type rows are outside this table. Separate smelting and brewing tables represent additional subsets. |
+| `mc-kernel:block-registry-26-3` | `mc-kernel` | Block table contains 137/1286 entries; remaining entries are outside the shared block and rendering contract. |
+| `mc-kernel:item-registry-26-3` | `mc-kernel` | Item table contains 323/1658 entries; remaining entries are outside the shared item and model contract. |
+| `mc-kernel:recipe-types-26-3` | `mc-kernel` | Crafting table contains 129/2042 rows: 126 vanilla recipes and three additional log conversions. Of 1,202 vanilla shaped/shapeless recipes, 1,076 remain outside this table. Separate smelting and brewing tables represent additional subsets. |
