@@ -91,7 +91,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     id: BlockId(109),
     definition: {
       type: 'anvil',
-      properties: { hardness: 5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { hardness: 5, blastResistance: 1200, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -126,7 +126,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'enchanting_table',
       capabilities: { suffocates: false },
-      properties: { hardness: 5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { hardness: 5, blastResistance: 1200, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -180,6 +180,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     id: BlockId(119),
     definition: {
       type: 'fire',
+      capabilities: { brokenByWaterFlow: true },
       properties: {
         opacity: 'transparentSolid',
         lightEmission: 15,
@@ -200,6 +201,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'wither_skeleton_skull',
       capabilities: {
+        brokenByWaterFlow: true,
         suffocates: false,
         validSpawnSurface: false,
         canSupportAttachments: false,

@@ -164,7 +164,7 @@ export const DAMAGE_TYPE_DEFINITIONS: Readonly<Record<DamageTypeName, DamageType
   wind_charge: Object.freeze({ name: 'wind_charge', armorReduces: true, bypassesInvulnerability: false, kind: 'projectile', scalesWithDifficulty: true }),
   wither: Object.freeze({ name: 'wither', armorReduces: false, bypassesInvulnerability: false, kind: 'generic', scalesWithDifficulty: true }),
   wither_skull: Object.freeze({ name: 'wither_skull', armorReduces: true, bypassesInvulnerability: false, kind: 'projectile', scalesWithDifficulty: true }),
-  ender_pearl: Object.freeze({ name: 'ender_pearl', armorReduces: true, bypassesInvulnerability: false, kind: 'fall', scalesWithDifficulty: true }),
+  ender_pearl: Object.freeze({ name: 'ender_pearl', armorReduces: false, bypassesInvulnerability: false, kind: 'fall', scalesWithDifficulty: true }),
   mace_smash: Object.freeze({ name: 'mace_smash', armorReduces: true, bypassesInvulnerability: false, kind: 'generic', scalesWithDifficulty: true }),
   spear: Object.freeze({ name: 'spear', armorReduces: true, bypassesInvulnerability: false, kind: 'projectile', scalesWithDifficulty: true }),
   sulfur_cube_hot: Object.freeze({ name: 'sulfur_cube_hot', armorReduces: true, bypassesInvulnerability: false, kind: 'fire', scalesWithDifficulty: true }),

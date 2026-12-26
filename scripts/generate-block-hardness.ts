@@ -7,7 +7,7 @@ import * as Schema from 'effect/Schema'
 import type { Fetcher } from './fetch-vanilla-golden.js'
 
 // The `hardness` column of the block registry is the vanilla Java-edition
-// destroy time, drawn from a pinned upstream file instead of typed by hand.
+// destroy time, and `blastResistance` its explosion resistance, both drawn from a pinned upstream file instead of typed by hand.
 // This script fetches the two pinned inputs, verifies their SHA-256, and writes
 // the compact fixture that test/block-vanilla-hardness.test.ts compares the
 // registry against. Run it with `pnpm generate:block-hardness`.
@@ -75,12 +75,12 @@ export const EXTENSION_SOURCES: Readonly<Record<string, string>> = {
 export const NO_VANILLA_BLOCK = 'end_crystal'
 
 export type FixtureRow =
-  | { readonly source: string, readonly hardness: number, readonly toolCategory: FixtureToolCategory }
+  | { readonly source: string, readonly hardness: number, readonly resistance: number, readonly toolCategory: FixtureToolCategory }
   | { readonly source: null }
 
 export type Fixture = Readonly<Record<string, FixtureRow>>
 
-const hardnessRows = Schema.Array(Schema.Struct({ name: Schema.String, hardness: Schema.Number }))
+const hardnessRows = Schema.Array(Schema.Struct({ name: Schema.String, hardness: Schema.Number, resistance: Schema.Number }))
 const tagTable = Schema.Record(Schema.String, Schema.Struct({ values: Schema.Array(Schema.String) }))
 const typeNames = Schema.Array(Schema.String)
 
@@ -100,13 +100,15 @@ const parseJson = (text: string, label: string): unknown => {
 
 const sha256 = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex')
 
-/** Vanilla block name to its destroy time. A duplicate name is an error. */
-export const parseHardness = (text: string): ReadonlyMap<string, number> => {
+export type VanillaStrength = { readonly hardness: number, readonly resistance: number }
+
+/** Vanilla block name to its destroy time and explosion resistance. A duplicate name is an error. */
+export const parseHardness = (text: string): ReadonlyMap<string, VanillaStrength> => {
   const rows = decode(hardnessRows, parseJson(text, 'blocks.json'), 'blocks.json')
-  const byName = new Map<string, number>()
+  const byName = new Map<string, VanillaStrength>()
   for (const row of rows) {
     if (byName.has(row.name)) throw new Error(`blocks.json: duplicate block ${row.name}`)
-    byName.set(row.name, row.hardness)
+    byName.set(row.name, { hardness: row.hardness, resistance: row.resistance })
   }
   return byName
 }
@@ -160,7 +162,7 @@ export const sourceOf = (type: string): string | null => {
 
 export type BuildInput = {
   readonly kernelTypes: ReadonlyArray<string>
-  readonly hardness: ReadonlyMap<string, number>
+  readonly hardness: ReadonlyMap<string, VanillaStrength>
   readonly toolCategories: ReadonlyMap<string, ToolCategory>
 }
 
@@ -175,12 +177,12 @@ export const buildFixture = (input: BuildInput): Fixture => {
       rows.push([type, { source: null }])
       continue
     }
-    const hardness = input.hardness.get(source)
-    if (hardness === undefined) {
+    const strength = input.hardness.get(source)
+    if (strength === undefined) {
       missing.push(`${type} -> ${source}`)
       continue
     }
-    rows.push([type, { source, hardness, toolCategory: input.toolCategories.get(source) ?? 'none' }])
+    rows.push([type, { source, ...strength, toolCategory: input.toolCategories.get(source) ?? 'none' }])
   }
   if (missing.length > 0) throw new Error(`no hardness row upstream for: ${missing.join(', ')}`)
   return Object.fromEntries(rows)
@@ -192,7 +194,7 @@ export const renderFixture = (fixture: Fixture): string => {
     const row = fixture[type]
     const body = row === undefined || row.source === null
       ? { source: null }
-      : { hardness: row.hardness, source: row.source, toolCategory: row.toolCategory }
+      : { hardness: row.hardness, resistance: row.resistance, source: row.source, toolCategory: row.toolCategory }
     return `  ${JSON.stringify(type)}: ${JSON.stringify(body)}`
   })
   return `{\n${lines.join(',\n')}\n}\n`

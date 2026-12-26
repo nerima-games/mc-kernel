@@ -29,7 +29,6 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
         suffocates: false,
         canSupportAttachments: false,
         validSpawnSurface: false,
-        brokenByWaterFlow: true, // block-support.ts:44 — named individually
       },
       properties: {
         // `cactusBlockProperties` (`blocks.config.flora.ts:9-15`): solid AND
@@ -53,7 +52,6 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
     definition: {
       type: 'pressure_plate',
       capabilities: {
-        brokenByWaterFlow: true, // block-support.ts:37
         canSupportAttachments: false, // block-support.ts:52
         suffocates: false, // environment-hazard.config.ts:55
         validSpawnSurface: false, // spawn-selection-search.ts:66

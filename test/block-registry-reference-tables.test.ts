@@ -306,15 +306,19 @@ describe('the reference tables this roster transcribes', () => {
     })),
   )
 
-  it('does NOT break lily_pad in water, though it breaks the other waterside plants', () =>
+  it('lets a flow break exactly the blocks a vanilla fluid replaces', () =>
     Effect.runPromise(Effect.sync(() => {
-      // `WATER_BREAKABLE_BLOCK_TYPES` (`block-support.ts:34-44`) names
-      // SUGAR_CANE and CACTUS individually and pointedly omits LILY_PAD, whose
-      // Support rule IS water (:83). A "plants break in water" generalisation
-      // Deletes every lily pad on contact with the thing it floats on.
-      expect(capabilityOfBlockId(blockIdOf('lily_pad'), 'brokenByWaterFlow')).toBe(false)
-      expect(capabilityOfBlockId(blockIdOf('sugar_cane'), 'brokenByWaterFlow')).toBe(true)
-      expect(capabilityOfBlockId(blockIdOf('cactus'), 'brokenByWaterFlow')).toBe(true)
+      // Vanilla 26.3 `FlowingFluid.canHoldAnyFluid`: a flow replaces a block that
+      // does not block motion. Sugar cane is excluded by name, a pressure plate is
+      // forced solid, and a cactus is solid by its shape. `snow` is missing from the
+      // list on purpose: vanilla washes the layer, but here the block is a full cube.
+      const broken = BLOCK_IDS.filter((id) => capabilityOfBlockId(id, 'brokenByWaterFlow')).map((id) => blockTypeOfId(id))
+      expect(broken.sort()).toEqual([
+        'brown_mushroom', 'chorus_flower', 'chorus_plant', 'cobweb', 'comparator', 'dandelion', 'end_rod', 'fern',
+        'fire', 'lever', 'lily_pad', 'nether_wart_crop', 'poppy', 'potato_crop', 'powered_rail', 'rail',
+        'red_mushroom', 'redstone_torch', 'redstone_wall_torch', 'redstone_wire', 'repeater', 'sapling',
+        'stone_button', 'tall_grass', 'torch', 'wheat_crop', 'wither_skeleton_skull',
+      ])
     })),
   )
 
@@ -482,24 +486,12 @@ describe('the reference tables this roster transcribes', () => {
     })),
   )
 
-  it('blastResistance reproduces the mx-gameplay block-vocabulary.ts mirror of resistsNormalExplosion(id)', () =>
+  it('blastResistance defaults to 0 and is unbounded for bedrock and obsidian', () =>
     Effect.runPromise(Effect.sync(() => {
-      // mx-gameplay's mirror (`block-vocabulary.ts:589-590`) records
-      // `resistsNormalExplosion?: true` as a per-block override defaulting to
-      // absent/false, and flags exactly two rows: `bedrock`
-      // (`:610`) and `obsidian` (`:649`). The predicate itself is at
-      // `block-vocabulary.ts:751-752`.
+      // `test/block-vanilla-hardness.test.ts` checks every row against vanilla.
       expect(BLOCK_PROPERTY_DEFAULTS.blastResistance).toBe(number('0'))
       expect(propertyOfBlockId(blockIdOf('bedrock'), 'blastResistance')).toBe(Number.POSITIVE_INFINITY)
       expect(propertyOfBlockId(blockIdOf('obsidian'), 'blastResistance')).toBe(Number.POSITIVE_INFINITY)
-
-      // Every other registered block is on the mirror's `false` side.
-      for (const id of BLOCK_IDS) {
-        const type = blockTypeOfId(id)
-        if (type !== 'bedrock' && type !== 'obsidian') {
-          expect(propertyOfBlockId(id, 'blastResistance')).toBe(number('0'))
-        }
-      }
     })),
   )
 
