@@ -10,6 +10,7 @@ import {
 } from '../../../src/domain/display-name/display-name-naming.js'
 
 const ALLOWED_SHARED_NAME_IDS = [
+  'spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves',
   'amethyst_block', 'andesite', 'anvil', 'bed', 'blast_furnace', 'bookshelf', 'brewing_stand',
   'brown_mushroom', 'cactus', 'calcite', 'cauldron', 'chest',
   'chorus_flower', 'chorus_plant', 'coal_block', 'coal_ore', 'cobblestone',

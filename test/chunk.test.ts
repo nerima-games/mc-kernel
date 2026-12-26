@@ -141,6 +141,18 @@ describe('chunk binary codec', () => {
     })),
   )
 
+  it('round-trips each new tree block through the chunk format', () =>
+    Effect.runPromise(Effect.sync(() => {
+      const types = ['spruce_log', 'spruce_leaves', 'jungle_log', 'jungle_leaves', 'acacia_log', 'acacia_leaves'] as const
+      const blocks = new Uint8Array(blockCount)
+      for (const [index, type] of types.entries()) blocks[index] = blockIdOf(type)
+      const decoded = decodeChunk(encodeChunk(chunk(chunkCoord(-17, 23), height, blocks)))
+      for (const [index, type] of types.entries()) {
+        expect(blockStateGet(decoded.blocks, index)).toBe(blockIdOf(type))
+      }
+    })),
+  )
+
   it('decodes a chunk from a non-zero-offset byte view', () =>
     Effect.runPromise(Effect.sync(() => {
       const source = chunk(chunkCoord(-17, 23), height, sampleBlocks())

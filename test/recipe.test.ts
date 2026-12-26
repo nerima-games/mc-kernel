@@ -96,6 +96,9 @@ describe("cooking station recipes", () => {
     const logs = smoker.pattern.cells[1];
     if (logs === undefined) throw new Error("Expected a log ingredient");
     expect(expectRecipeSuccess(ingredientMatches(logs, "oak_log"))).toBe(true);
+    for (const log of ["spruce_log", "jungle_log", "acacia_log"] as const) {
+      expect(expectRecipeSuccess(ingredientMatches(logs, log))).toBe(true);
+    }
     expect(expectRecipeSuccess(ingredientMatches(logs, "oak_planks"))).toBe(false);
     expectShapedVanillaRecipe("minecraft:blast_furnace", 3, 3, ["iron_ingot", "iron_ingot", "iron_ingot", "iron_ingot", "furnace", "iron_ingot", "smooth_stone", "smooth_stone", "smooth_stone"], "blast_furnace", 1);
   });
@@ -119,6 +122,14 @@ const expectShapelessVanillaRecipe = (
 };
 
 const recipeId = (value: string) => expectRecipeSuccess(RecipeId.result(value));
+
+describe("new tree logs", () => {
+  it("crafts four planks from each log", () => {
+    for (const species of ["spruce", "jungle", "acacia"] as const) {
+      expectShapelessVanillaRecipe(`minecraft:${species}-planks`, [`${species}_log`], "oak_planks", 4);
+    }
+  });
+});
 const recipeIngredientCount = (value: number) =>
   expectRecipeSuccess(RecipeIngredientCount.result(value));
 const recipePatternRow = (value: string) =>

@@ -304,6 +304,12 @@ describe('every block resolves to a drop or explicitly to nothing', () => {
     ['copper_block', 'nothing', 'copper_block'],
     ['smoker', 'nothing', 'smoker'],
     ['blast_furnace', 'nothing', 'blast_furnace'],
+    ['spruce_log', 'spruce_log', 'spruce_log'],
+    ['spruce_leaves', 'nothing', 'nothing'],
+    ['jungle_log', 'jungle_log', 'jungle_log'],
+    ['jungle_leaves', 'nothing', 'nothing'],
+    ['acacia_log', 'acacia_log', 'acacia_log'],
+    ['acacia_leaves', 'nothing', 'nothing'],
   ]
 
   it('covers the registry exactly, so a new block without a decision fails here', () =>
@@ -700,6 +706,9 @@ describe('the rule that keeps a `self` drop honest', () => {
         'end_gateway',
         'nether_portal',
         'fire',
+        'spruce_leaves',
+        'jungle_leaves',
+        'acacia_leaves',
       ])
 
       // `ice` is the one the reference refuses BY NAME rather than by gate:

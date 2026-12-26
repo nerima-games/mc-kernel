@@ -161,10 +161,10 @@ const expectCodecFailure = <Value>(
 }
 
 describe('block-state codec', () => {
-  it('defines state for all 63 stateful block types and defaults every id to zero', () => {
-    expect(BLOCK_IDS).toHaveLength(131)
-    expect(kernel.BLOCK_STATE_TYPES).toHaveLength(63)
-    expect(new Set(kernel.BLOCK_STATE_TYPES).size).toBe(63)
+  it('defines state for all 69 stateful block types and defaults every id to zero', () => {
+    expect(BLOCK_IDS).toHaveLength(137)
+    expect(kernel.BLOCK_STATE_TYPES).toHaveLength(69)
+    expect(new Set(kernel.BLOCK_STATE_TYPES).size).toBe(69)
     expect(kernel.BLOCK_STATE_MAX_USED_BITS).toBe(12)
 
     for (const entry of BLOCK_REGISTRY) {
@@ -188,8 +188,8 @@ describe('block-state codec', () => {
     }
   })
 
-  it('matches all 131 kernel block types against vanilla properties, values, and defaults', () => {
-    expect(BLOCK_REGISTRY).toHaveLength(131)
+  it('matches all 137 kernel block types against vanilla properties, values, and defaults', () => {
+    expect(BLOCK_REGISTRY).toHaveLength(137)
 
     for (const entry of BLOCK_REGISTRY) {
       const blockType = entry.definition.type
@@ -451,8 +451,24 @@ describe('block-state codec', () => {
     expectCodecFailure(kernel.encodeBlockState(blockId('redstone_lamp_lit'), { lit: true }), 'unsupported-property')
   })
 
+  it('round-trips the new log axes and leaf states', () => {
+    for (const type of ['spruce_log', 'jungle_log', 'acacia_log'] as const) {
+      const id = blockId(type)
+      for (const axis of ['x', 'y', 'z'] as const) {
+        const encoded = resultValue(kernel.encodeBlockState(id, { axis }))
+        expect(resultValue(kernel.effectiveBlockStateOf(id, encoded))).toMatchObject({ axis })
+      }
+    }
+    for (const type of ['spruce_leaves', 'jungle_leaves', 'acacia_leaves'] as const) {
+      const id = blockId(type)
+      const state = { distance: 1, persistent: true, waterlogged: true }
+      const encoded = resultValue(kernel.encodeBlockState(id, state))
+      expect(resultValue(kernel.effectiveBlockStateOf(id, encoded))).toMatchObject(state)
+    }
+  })
+
   it('rejects unknown ids, reserved field codes, unused high bits, and malformed integers', () => {
-    const unknownBlockId = resultValue(BlockId.result(131))
+    const unknownBlockId = resultValue(BlockId.result(137))
     expectCodecFailure(kernel.encodeBlockState(unknownBlockId, {}), 'unknown-block-id')
 
     for (const invalidBlockId of [null, -1, 0.5, 0xffff + 1, Number.NaN, Number.POSITIVE_INFINITY]) {

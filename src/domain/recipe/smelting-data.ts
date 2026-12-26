@@ -110,6 +110,9 @@ export const smeltingCookTimeForStation = (
 
 export const VANILLA_SMELTING_RECIPES: SmeltingRecipeTable = [
   furnaceRecipe('minecraft:charcoal', 'oak_log', 'charcoal', 0.15),
+  furnaceRecipe('minecraft:charcoal_from_spruce_log', 'spruce_log', 'charcoal', 0.15),
+  furnaceRecipe('minecraft:charcoal_from_jungle_log', 'jungle_log', 'charcoal', 0.15),
+  furnaceRecipe('minecraft:charcoal_from_acacia_log', 'acacia_log', 'charcoal', 0.15),
   furnaceRecipe('minecraft:popped_chorus_fruit', 'chorus_fruit', 'popped_chorus_fruit', 0.1),
   furnaceRecipe('minecraft:baked_potato', 'potato', 'baked_potato', 0.35, ['furnace', 'smoker']),
   furnaceRecipe('minecraft:cooked_beef', 'beef', 'cooked_beef', 0.35, ['furnace', 'smoker']),
@@ -150,6 +153,9 @@ export const VANILLA_FUEL_RULES: FuelRuleTable = [
   { burnTimeSecs: FixedDurationSecs(800), fuel: 'coal_block' },
   { burnTimeSecs: FixedDurationSecs(120), fuel: 'blaze_rod' },
   { burnTimeSecs: FixedDurationSecs(15), fuel: 'oak_log' },
+  { burnTimeSecs: FixedDurationSecs(15), fuel: 'spruce_log' },
+  { burnTimeSecs: FixedDurationSecs(15), fuel: 'jungle_log' },
+  { burnTimeSecs: FixedDurationSecs(15), fuel: 'acacia_log' },
   { burnTimeSecs: FixedDurationSecs(15), fuel: 'oak_planks' },
   { burnTimeSecs: FixedDurationSecs(5), fuel: 'stick' },
   { burnTimeSecs: FixedDurationSecs(15), fuel: 'oak_stairs' },
