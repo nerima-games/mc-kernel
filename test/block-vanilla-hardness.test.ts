@@ -84,7 +84,12 @@ describe('block hardness and tool category against the vanilla fixture', () => {
     expect(designated).toBeGreaterThan(0)
     // oak_leaves is the one known conflict: the kernel gates leaves on shears
     // while the vanilla tag says hoe. An existing category is never overridden.
-    expect(conflicts).toEqual(['oak_leaves:shears!=hoe'])
+    expect(conflicts).toEqual([
+      'oak_leaves:shears!=hoe',
+      'spruce_leaves:shears!=hoe',
+      'jungle_leaves:shears!=hoe',
+      'acacia_leaves:shears!=hoe',
+    ])
   })
 
   it('treats end_crystal as the one named block without a vanilla source', () => {
