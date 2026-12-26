@@ -1,5 +1,11 @@
 # @nerima-games/mc-kernel
 
+## 0.25.0
+
+### Minor Changes
+
+- Add spruce, jungle, and acacia log and leaf identities and log recipes. These logs produce oak planks; species-specific planks are not available.
+
 ## 0.24.0
 
 ### Minor Changes
