@@ -802,7 +802,7 @@ describe('item registry', () => {
         })
       }
       for (const [input, id] of [
-        [new Uint8Array([1, 58]), 314],
+        [new Uint8Array([1, 61]), 317],
         [new Uint8Array([0xff, 0xff]), 0xffff],
       ] as const) {
         const expected = {
@@ -923,7 +923,10 @@ describe('item registry', () => {
       expect(isKnownItemId(307)).toBe(true)
       expect(isKnownItemId(312)).toBe(true)
       expect(isKnownItemId(313)).toBe(true)
-      expect(isKnownItemId(314)).toBe(false)
+      expect(isKnownItemId(314)).toBe(true)
+      expect(isKnownItemId(315)).toBe(true)
+      expect(isKnownItemId(316)).toBe(true)
+      expect(isKnownItemId(317)).toBe(false)
       expect(isKnownItemId(-1)).toBe(false)
       expect(isKnownItemId(1.5)).toBe(false)
     })),

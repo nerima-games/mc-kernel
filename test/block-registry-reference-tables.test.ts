@@ -563,7 +563,7 @@ describe('the completed roster and additive gameplay vocabulary', () => {
       for (const id of BLOCK_IDS) {
         expect(id).toBeLessThanOrEqual(BLOCK_ID_MAX)
       }
-      expect(Math.max(...BLOCK_IDS)).toBe(number('128'))
+      expect(Math.max(...BLOCK_IDS)).toBe(number('130'))
     })),
   )
 
