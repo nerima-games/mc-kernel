@@ -119,6 +119,14 @@ const expectShapelessVanillaRecipe = (
 };
 
 const recipeId = (value: string) => expectRecipeSuccess(RecipeId.result(value));
+
+describe("new tree logs", () => {
+  it("crafts four planks from each log", () => {
+    for (const species of ["spruce", "jungle", "acacia"] as const) {
+      expectShapelessVanillaRecipe(`minecraft:${species}-planks`, [`${species}_log`], "oak_planks", 4);
+    }
+  });
+});
 const recipeIngredientCount = (value: number) =>
   expectRecipeSuccess(RecipeIngredientCount.result(value));
 const recipePatternRow = (value: string) =>
