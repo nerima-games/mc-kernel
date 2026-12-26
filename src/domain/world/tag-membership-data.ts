@@ -6,10 +6,7 @@
  * data-pack tag file is addressed by; tag-membership.ts is what turns it
  * into the "#"-prefixed RecipeItemTag ingredient matching uses.
  *
- * Coverage restricted to the tags the kernel's shipped recipes actually
- * reference: the smithing trim recipe in smithing-data.ts is the only vanilla
- * recipe in the closed item vocabulary that uses tag ingredients, and it
- * references exactly these three tags.
+ * Coverage is restricted to tags the kernel's shipped recipes reference.
  */
 import type { ItemType } from "../item/item-type.js";
 import { NamespacedResourceLocation } from "../text/identifiers.js";
@@ -24,10 +21,15 @@ const REPRESENTED_TAGS: ReadonlySet<NamespacedResourceLocation> = new Set([
   NamespacedResourceLocation('minecraft:trim_templates'),
   NamespacedResourceLocation('minecraft:trimmable_armor'),
   NamespacedResourceLocation('minecraft:trim_materials'),
+  NamespacedResourceLocation('minecraft:logs'),
 ])
 
 export const VANILLA_ITEM_TAG_MEMBERSHIP_ENTRIES: ReadonlyArray<VanillaItemTagMembershipEntry> =
   [
+    {
+      tag: NamespacedResourceLocation("minecraft:logs"),
+      members: ["oak_log"],
+    },
     {
       tag: NamespacedResourceLocation("minecraft:trimmable_armor"),
       members: [

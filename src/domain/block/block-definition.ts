@@ -221,12 +221,12 @@ export const AUDITED_CAPABILITY_NAMES: ReadonlyArray<string> = [
  * Audited capabilities whose authoritative data or consumer belongs downstream.
  *
  * The kernel vocabulary and registry are internally complete for the supported
- * data profile: both contain the same 129 rows. This is a curated shared
+ * data profile: both contain the same 131 rows. This is a curated shared
  * vocabulary, not a claim that it covers every block in the reference edition
  * or release. The
  * reference implementation defines 120 block kinds; the kernel adds three
- * explicit domain rows and six vanilla blocks: bookshelf, two copper ores,
- * sticky piston, redstone wall torch, and the copper block.
+ * explicit domain rows and eight vanilla blocks: bookshelf, two copper ores,
+ * sticky piston, redstone wall torch, copper block, smoker, and blast furnace.
  *
  * Implemented columns:
  *

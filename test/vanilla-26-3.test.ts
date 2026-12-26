@@ -64,6 +64,7 @@ const smeltingCrosswalk = [
   ['gold_ingot_from_gold_ore', 'gold_ingot_from_smelting_gold_ore'],
   ['gold_ingot_from_deepslate_gold_ore', 'gold_ingot_from_smelting_deepslate_gold_ore'],
   ['stone', 'stone'],
+  ['smooth_stone', 'smooth_stone'],
   ['glass', 'glass'],
   ['nether_brick', 'nether_brick'],
   ['coal_from_coal_ore', 'coal_from_smelting_coal_ore'],
@@ -122,7 +123,7 @@ const conformanceCounts = (id: string, prefix: string): readonly [number, number
 
 describe('Minecraft Java Edition 26.3 V-1 golden', () => {
   it('matches every represented smelting input and output against the golden', () => {
-    expect(smeltingCrosswalk).toHaveLength(32)
+    expect(smeltingCrosswalk).toHaveLength(33)
     expect(VANILLA_SMELTING_RECIPES.map(({ id }) => id).sort()).toEqual(
       smeltingCrosswalk.map(([id]) => `minecraft:${id}`).sort(),
     )
@@ -215,9 +216,9 @@ describe('Minecraft Java Edition 26.3 V-1 golden', () => {
       const id = recipe.id.replace('minecraft:', '').replaceAll('-', '_')
       return recipeExtensions.has(id) || golden.recipe[id] !== undefined
     })).toBe(true)
-    expect(BLOCK_TYPES).toHaveLength(129)
-    expect(ITEM_TYPES).toHaveLength(314)
-    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(124)
+    expect(BLOCK_TYPES).toHaveLength(131)
+    expect(ITEM_TYPES).toHaveLength(317)
+    expect(VANILLA_CRAFTING_RECIPES).toHaveLength(126)
   })
 
   it('keeps conformance catalog counts aligned with the exposed tables', () => {

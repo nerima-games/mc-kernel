@@ -177,6 +177,8 @@ describe('id assignment is permanent', () => {
     ['sticky_piston', number('126')],
     ['redstone_wall_torch', number('127')],
     ['copper_block', number('128')],
+    ['smoker', number('129')],
+    ['blast_furnace', number('130')],
   ]
 
   it('assigns exactly the pinned ids', () =>
@@ -266,7 +268,7 @@ describe('id assignment is permanent', () => {
       // ...but a `BlockId` in the unclaimed remainder is real and
       // constructible, and honestly returns `undefined` rather than lying via
       // a non-optional overload keyed only on the branded type.
-      for (const unregistered of [BlockId(129), BlockId(BLOCK_ID_MAX)]) {
+      for (const unregistered of [BlockId(131), BlockId(BLOCK_ID_MAX)]) {
         expect(blockTypeOfId(unregistered)).toBeUndefined()
         expect(resolvedBlockOfId(unregistered)).toBeUndefined()
         expect(isKnownBlockId(unregistered)).toBe(false)

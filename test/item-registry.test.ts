@@ -156,6 +156,9 @@ const VANILLA_PARITY_ITEM_IDS = {
   copper_block: 311,
   slime_ball: 312,
   milk_bucket: 313,
+  smoker: 314,
+  blast_furnace: 315,
+  smooth_stone: 316,
 } as const satisfies Readonly<Partial<Record<ItemType, number>>>
 
 const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
@@ -473,6 +476,9 @@ const EXPECTED_ITEM_TYPES: ReadonlyArray<ItemType> = [
   'copper_block',
   'slime_ball',
   'milk_bucket',
+  'smoker',
+  'blast_furnace',
+  'smooth_stone',
 ]
 
 /**
@@ -796,7 +802,7 @@ describe('item registry', () => {
         })
       }
       for (const [input, id] of [
-        [new Uint8Array([1, 58]), 314],
+        [new Uint8Array([1, 61]), 317],
         [new Uint8Array([0xff, 0xff]), 0xffff],
       ] as const) {
         const expected = {
@@ -917,7 +923,10 @@ describe('item registry', () => {
       expect(isKnownItemId(307)).toBe(true)
       expect(isKnownItemId(312)).toBe(true)
       expect(isKnownItemId(313)).toBe(true)
-      expect(isKnownItemId(314)).toBe(false)
+      expect(isKnownItemId(314)).toBe(true)
+      expect(isKnownItemId(315)).toBe(true)
+      expect(isKnownItemId(316)).toBe(true)
+      expect(isKnownItemId(317)).toBe(false)
       expect(isKnownItemId(-1)).toBe(false)
       expect(isKnownItemId(1.5)).toBe(false)
     })),

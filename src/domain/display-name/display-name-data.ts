@@ -91,6 +91,8 @@ export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
   shulker_box: displayNamesForId('shulker_box'),
   crafting_table: displayNamesForId('crafting_table'),
   furnace: displayNamesForId('furnace'),
+  smoker: displayNamesForId('smoker'),
+  blast_furnace: displayNamesForId('blast_furnace'),
   chest: displayNamesForId('chest'),
   door: displayNamesForId('door'),
   oak_stairs: displayNamesForId('oak_stairs'),
@@ -319,6 +321,7 @@ export const ITEM_DISPLAY_NAMES: Readonly<Record<ItemType, DisplayNames>> = {
   copper_block: displayNamesForId('copper_block'),
   slime_ball: displayNamesForId('slime_ball'),
   milk_bucket: displayNamesForId('milk_bucket'),
+  smooth_stone: displayNamesForId('smooth_stone'),
 }
 
 export const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>> = {
@@ -428,6 +431,8 @@ export const BLOCK_DISPLAY_NAMES: Readonly<Record<BlockType, DisplayNames>> = {
   shulker_box: displayNamesForId('shulker_box'),
   crafting_table: displayNamesForId('crafting_table'),
   furnace: displayNamesForId('furnace'),
+  smoker: displayNamesForId('smoker'),
+  blast_furnace: displayNamesForId('blast_furnace'),
   chest: displayNamesForId('chest'),
   door: displayNamesForId('door'),
   door_open: displayNamesForId('door_open'),

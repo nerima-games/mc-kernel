@@ -398,6 +398,7 @@ describe('ItemType and BlockType are distinct types that do not interconvert', (
         'map',
         'slime_ball',
         'milk_bucket',
+        'smooth_stone',
       ])
 
       // The block half of the same ledger: 23 entries over 36 blocks before, 35
