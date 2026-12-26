@@ -6,6 +6,7 @@
  */
 import { itemStackForCanonicalItem } from '../item/item-stack-canonical.js'
 import type { ItemType } from '../item/item-type.js'
+import { TagLocation } from '../text/identifiers.js'
 import { StackCount } from '../time/quantities.js'
 import {
   RecipeId,
@@ -40,7 +41,7 @@ export const VANILLA_CRAFTING_RECIPES: RecipeTable = [
   shapedRecipe(
     'minecraft:smoker',
     [' L ', 'LFL', ' L '],
-    { L: 'oak_log', F: 'furnace' },
+    { L: TagLocation('#minecraft:logs'), F: 'furnace' },
     canonicalStack('smoker', 1),
     CRAFTING_TABLE_OPTIONS,
   ),

@@ -87,7 +87,16 @@ const expectShapedVanillaRecipe = (
 
 describe("cooking station recipes", () => {
   it("requires the correct ingredients for each station", () => {
-    expectShapedVanillaRecipe("minecraft:smoker", 3, 3, [undefined, "oak_log", undefined, "oak_log", "furnace", "oak_log", undefined, "oak_log", undefined], "smoker", 1);
+    const smoker = vanillaRecipeById("minecraft:smoker");
+    if (smoker._tag !== "Shaped") throw new Error("Expected a shaped smoker recipe");
+    expect(smoker.pattern.cells.map((cell) => cell?._tag === "ItemTag" ? cell.tag : cell?._tag === "Exact" ? cell.item : undefined)).toEqual([
+      undefined, "#minecraft:logs", undefined, "#minecraft:logs", "furnace", "#minecraft:logs", undefined, "#minecraft:logs", undefined,
+    ]);
+    expect(smoker.output).toEqual(itemStack("smoker", 1));
+    const logs = smoker.pattern.cells[1];
+    if (logs === undefined) throw new Error("Expected a log ingredient");
+    expect(expectRecipeSuccess(ingredientMatches(logs, "oak_log"))).toBe(true);
+    expect(expectRecipeSuccess(ingredientMatches(logs, "oak_planks"))).toBe(false);
     expectShapedVanillaRecipe("minecraft:blast_furnace", 3, 3, ["iron_ingot", "iron_ingot", "iron_ingot", "iron_ingot", "furnace", "iron_ingot", "smooth_stone", "smooth_stone", "smooth_stone"], "blast_furnace", 1);
   });
 });
