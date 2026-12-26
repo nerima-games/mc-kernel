@@ -287,6 +287,14 @@ export const BLOCK_STATE_DEFINITION_DATA: readonly BlockStateDefinitionData[] = 
     facing(["north", "south", "west", "east"]),
     booleanProperty('lit', false),
   ] },
+  { blockType: 'smoker', slots: [
+    facing(["north", "south", "west", "east"]),
+    booleanProperty('lit', false),
+  ] },
+  { blockType: 'blast_furnace', slots: [
+    facing(["north", "south", "west", "east"]),
+    booleanProperty('lit', false),
+  ] },
   { blockType: 'chest', slots: [
     facing(["north", "south", "west", "east"]),
     type(["single", "left", "right"]),

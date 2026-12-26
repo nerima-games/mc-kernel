@@ -164,6 +164,8 @@ export const ITEM_TYPES = [
   "shulker_box",
   "crafting_table",
   "furnace",
+  "smoker",
+  "blast_furnace",
   "chest",
   "door",
   "oak_stairs",

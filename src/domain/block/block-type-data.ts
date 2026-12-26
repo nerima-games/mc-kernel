@@ -248,4 +248,6 @@ export const BLOCK_TYPES = [
   'sticky_piston',
   'redstone_wall_torch',
   'copper_block',
+  'smoker',
+  'blast_furnace',
 ] as const

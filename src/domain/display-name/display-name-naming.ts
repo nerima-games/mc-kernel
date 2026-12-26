@@ -169,6 +169,8 @@ const JAPANESE_NAME_TRANSLATIONS: Readonly<Record<DisplayNameId, JapaneseNameTra
   flint: { name: "火打石", method: 'common' },
   flint_and_steel: { name: "火打石と鋼", method: 'common' },
   furnace: { name: "かまど", method: 'common' },
+  smoker: { name: "燻製器", method: 'common' },
+  blast_furnace: { name: "溶鉱炉", method: 'common' },
   ghast_tear: { name: "ガストの涙", method: 'compound' },
   glass: { name: "ガラス", method: 'common' },
   glass_bottle: { name: "ガラス瓶", method: 'common' },
