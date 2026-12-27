@@ -36,6 +36,7 @@ export const BLOCK_REGISTRY_TERRAIN: ReadonlyArray<BlockRegistryEntryInput> = [
     id: BlockId(40),
     definition: {
       type: 'obsidian',
+      capabilities: { pistonImmovable: true },
       properties: {
         hardness: 50,
         friction: 0.8,

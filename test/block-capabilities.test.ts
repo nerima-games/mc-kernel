@@ -176,6 +176,22 @@ describe('properties that are not boolean capability flags', () => {
       }
     })),
   )
+
+  it('marks nether portal and obsidian as piston-immovable', () =>
+    Effect.runPromise(Effect.sync(() => {
+      expect({
+        bedrock: capabilitiesOfBlockId(blockIdOf('bedrock')).pistonImmovable,
+        nether_portal: capabilitiesOfBlockId(blockIdOf('nether_portal')).pistonImmovable,
+        obsidian: capabilitiesOfBlockId(blockIdOf('obsidian')).pistonImmovable,
+        stone: capabilitiesOfBlockId(blockIdOf('stone')).pistonImmovable,
+      }).toStrictEqual({
+        bedrock: true,
+        nether_portal: true,
+        obsidian: true,
+        stone: false,
+      })
+    })),
+  )
 })
 
 describe('audit §4.9 — "non-solid" is five independent capabilities, not one `solid` flag', () => {

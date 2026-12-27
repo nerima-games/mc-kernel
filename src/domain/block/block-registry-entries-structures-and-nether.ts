@@ -160,7 +160,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     id: BlockId(118),
     definition: {
       type: 'nether_portal',
-      capabilities: { suffocates: false, validSpawnSurface: false },
+      capabilities: { pistonImmovable: true, suffocates: false, validSpawnSurface: false },
       properties: {
         opacity: 'transparentSolid',
         collisionShape: 'none',
