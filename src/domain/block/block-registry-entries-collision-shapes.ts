@@ -31,6 +31,7 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
         validSpawnSurface: false,
       },
       properties: {
+        blastResistance: 0.4,
         // `cactusBlockProperties` (`blocks.config.flora.ts:9-15`): solid AND
         // transparent, friction 0.6 — the only block in the flora
         // config that is not `plantBlockProperties`.
@@ -57,6 +58,7 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
         validSpawnSurface: false, // spawn-selection-search.ts:66
       },
       properties: {
+        blastResistance: 0.5,
         opacity: 'transparentSolid',
         collisionShape: 'pressurePlate', // block-collision-predicates.ts:137
         // harvestable-blocks.ts:16-17 lists PRESSURE_PLATE in
@@ -91,6 +93,7 @@ export const BLOCK_REGISTRY_COLLISION_SHAPES: ReadonlyArray<BlockRegistryEntryIn
         suffocates: false,
       },
       properties: {
+        blastResistance: 6,
         opacity: 'transparentSolid', // transparency: true in blocks.config.crafted.ts
         collisionShape: 'slab', // block-collision-predicates.ts:56-59, applied at :138
         harvestTool: NEEDS_WOODEN_PICKAXE, // harvestable-blocks.ts:18

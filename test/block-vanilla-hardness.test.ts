@@ -34,6 +34,18 @@ const registryCategory = (type: BlockType): string =>
   resultValue(propertyOfBlockId(optionValue(blockIdOf(type)), 'harvestTool')).category
 
 describe('block hardness and tool category against the vanilla fixture', () => {
+  it('matches vanilla blast resistance for every block', () => {
+    let compared = 0
+    for (const type of BLOCK_TYPES) {
+      const row = fixture[type]
+      expect(row, type).toBeDefined()
+      if (row === undefined) continue
+      expect(registryBlastResistance(type), type).toBe(row.source === null ? 0 : row.resistance)
+      compared++
+    }
+    expect(compared).toBe(BLOCK_TYPES.length)
+  })
+
   it('covers exactly the kernel block roster, so a new block cannot ship without a source row', () => {
     expect(BLOCK_TYPES.length).toBeGreaterThan(0)
     expect(Object.keys(fixture).sort()).toEqual([...BLOCK_TYPES].sort())
@@ -50,22 +62,8 @@ describe('block hardness and tool category against the vanilla fixture', () => {
     expect(compared).toBe(BLOCK_TYPES.length - 1)
   })
 
-  it('gives the vanilla resistance to exactly the blocks no vanilla explosion breaks', () => {
-    // Vanilla resistances jump from 9 to 100. The strongest explosion, power 7,
-    // breaks 9 beside it and never 100. Blocks of 9 or less keep the default 0.
-    const withstanding: Array<string> = []
-    for (const type of BLOCK_TYPES) {
-      const row = fixture[type]
-      if (row === undefined || row.source === null || row.resistance < 100) {
-        expect(registryBlastResistance(type), type).toBe(0)
-        if (row !== undefined && row.source !== null) expect(row.resistance, type).toBeLessThanOrEqual(9)
-        continue
-      }
-      withstanding.push(type)
-      // These two were Infinity before the column was sourced and stay unbreakable at any power.
-      const unbreakable = type === 'bedrock' || type === 'obsidian'
-      expect(registryBlastResistance(type), type).toBe(unbreakable ? Number.POSITIVE_INFINITY : row.resistance)
-    }
+  it('retains the complete set of high-resistance blocks', () => {
+    const withstanding = BLOCK_TYPES.filter((type) => registryBlastResistance(type) >= 100)
     expect(withstanding.sort()).toEqual([
       'anvil', 'bedrock', 'enchanting_table', 'end_gateway', 'end_portal', 'end_portal_frame',
       'end_portal_frame_filled', 'ender_chest', 'lava', 'obsidian', 'water',

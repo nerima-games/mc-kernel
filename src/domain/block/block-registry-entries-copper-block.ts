@@ -9,6 +9,7 @@ export const BLOCK_REGISTRY_COPPER_BLOCK: ReadonlyArray<BlockRegistryEntryInput>
     definition: {
       type: 'copper_block',
       properties: {
+        blastResistance: 6,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',

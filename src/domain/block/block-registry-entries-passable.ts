@@ -54,7 +54,7 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         validSpawnSurface: false, // spawn-selection-search.ts:46
       },
       // friction 0.6: blocks.config.crafted.ts (`block:ladder`).
-      properties: { opacity: 'transparentSolid', collisionShape: 'none', hardness: 0.4, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 0.4, opacity: 'transparentSolid', collisionShape: 'none', hardness: 0.4, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -82,6 +82,7 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         validSpawnSurface: false, // spawn-selection-search.ts:47
       },
       properties: {
+        blastResistance: 4,
         opacity: 'transparentSolid',
         collisionShape: 'none',
         movementDrag: 0.75,
@@ -304,6 +305,7 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         suffocates: false, // INFERRED — audit §4.7
       },
       properties: {
+        blastResistance: 0.7,
         opacity: 'transparentSolid',
         collisionShape: 'none',
         renderKind: 'rail', // plant-mesh.ts:32
@@ -331,6 +333,7 @@ export const BLOCK_REGISTRY_PASSABLE: ReadonlyArray<BlockRegistryEntryInput> = [
         suffocates: false, // INFERRED — audit §4.7
       },
       properties: {
+        blastResistance: 0.7,
         opacity: 'transparentSolid',
         collisionShape: 'none',
         renderKind: 'rail', // plant-mesh.ts:33

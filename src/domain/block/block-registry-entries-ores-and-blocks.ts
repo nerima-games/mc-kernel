@@ -49,6 +49,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'coal_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -63,6 +64,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'iron_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -76,6 +78,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'gold_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -89,6 +92,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'diamond_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -103,6 +107,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'redstone_ore',
       properties: {
+        blastResistance: 3,
         lightEmission: 9,
         hardness: 3,
         friction: 0.8,
@@ -124,6 +129,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'lapis_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -144,6 +150,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'emerald_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -158,6 +165,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_coal_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -172,6 +180,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_iron_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -185,6 +194,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_gold_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -198,6 +208,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_diamond_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -217,6 +228,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_redstone_ore',
       properties: {
+        blastResistance: 3,
         lightEmission: 9,
         hardness: 4.5,
         friction: 0.8,
@@ -238,6 +250,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_lapis_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -258,6 +271,7 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'deepslate_emerald_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -288,34 +302,34 @@ export const BLOCK_REGISTRY_ORES_AND_BLOCKS: ReadonlyArray<BlockRegistryEntryInp
     definition: {
       type: 'coal_block',
       capabilities: { flammable: true },
-      properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { blastResistance: 6, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
     id: BlockId(65),
-    definition: { type: 'iron_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_STONE_PICKAXE } },
+    definition: { type: 'iron_block', properties: { blastResistance: 6, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_STONE_PICKAXE } },
   },
   {
     id: BlockId(66),
-    definition: { type: 'gold_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
+    definition: { type: 'gold_block', properties: { blastResistance: 6, hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
   },
   {
     id: BlockId(67),
-    definition: { type: 'diamond_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
+    definition: { type: 'diamond_block', properties: { blastResistance: 6, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
   },
   {
     id: BlockId(68),
     definition: {
       type: 'redstone_block',
-      properties: { lightEmission: 15, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { blastResistance: 6, lightEmission: 15, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
     id: BlockId(69),
-    definition: { type: 'lapis_block', properties: { hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_STONE_PICKAXE } },
+    definition: { type: 'lapis_block', properties: { blastResistance: 3, hardness: 3, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_STONE_PICKAXE } },
   },
   {
     id: BlockId(70),
-    definition: { type: 'emerald_block', properties: { hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
+    definition: { type: 'emerald_block', properties: { blastResistance: 6, hardness: 5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_IRON_PICKAXE } },
   },
 ]

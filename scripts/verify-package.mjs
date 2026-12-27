@@ -354,28 +354,12 @@ try {
     if (harvestedDrop?.item !== 'stone' || harvestedDrop.count !== 1) {
       throw new Error('The root export returned an invalid block-harvest result');
     }
-    if (
-      typeof rootModule.resistsExplosion !== 'function' ||
-      rootModule.DEFAULT_EXPLOSION_LIMITS?.maxRaySteps !== 128
-    ) {
-      throw new Error('The root export returned an invalid explosion-resistance result');
-    }
     const stoneId = rootModule.blockIdOf('stone');
-    const zeroPower = rootModule.BlockBlastResistance.result(0);
-    const extremePower = rootModule.BlockBlastResistance.result(Number.MAX_SAFE_INTEGER);
-    const resistsZeroPower = stoneId?._tag === 'Some' && zeroPower._tag === 'Success'
-      ? rootModule.resistsExplosion(stoneId.value, zeroPower.success)
+    const stoneResistance = stoneId?._tag === 'Some'
+      ? rootModule.propertyOfBlockId(stoneId.value, 'blastResistance')
       : undefined;
-    const resistsExtremePower = stoneId?._tag === 'Some' && extremePower._tag === 'Success'
-      ? rootModule.resistsExplosion(stoneId.value, extremePower.success)
-      : undefined;
-    if (
-      resistsZeroPower?._tag !== 'Success' ||
-      resistsZeroPower.success !== true ||
-      resistsExtremePower?._tag !== 'Success' ||
-      resistsExtremePower.success !== false
-    ) {
-      throw new Error('The root export returned an invalid explosion-resistance result');
+    if (rootModule.DEFAULT_EXPLOSION_LIMITS?.maxRaySteps !== 128 || stoneResistance?._tag !== 'Success' || stoneResistance.success !== 6) {
+      throw new Error('The root export returned invalid explosion data');
     }
     const stackResult = rootModule.itemStack('stone', 2);
     const stack = stackResult?._tag === 'Success' ? stackResult.success : undefined;
@@ -455,7 +439,7 @@ import {
   RecipePatternRow,
   RecipePatternSymbol,
   RecipeStationTag,
-  resistsExplosion,
+  propertyOfBlockId,
   resolveDrop,
   snapshotAgeSecs,
   MonotonicTimeSecs,
@@ -538,13 +522,11 @@ const settings: Settings = normaliseSettings({
 const drop = resolveDrop(DEFAULT_HARVEST_TOOL, DEFAULT_BLOCK_DROP, block)
 const maxExplosionRaySteps = DEFAULT_EXPLOSION_LIMITS.maxRaySteps
 const blockId = blockIdOf(block)
-const zeroPower = BlockBlastResistance.result(0)
-const extremePower = BlockBlastResistance.result(Number.MAX_SAFE_INTEGER)
-if (blockId._tag !== 'Some' || zeroPower._tag !== 'Success' || extremePower._tag !== 'Success') {
+if (blockId._tag !== 'Some') {
   throw new Error('The block registry declaration consumer could not resolve stone')
 }
-const resistsZeroPower = resistsExplosion(blockId.value, zeroPower.success)
-const resistsExtremePower = resistsExplosion(blockId.value, extremePower.success)
+const resistance = propertyOfBlockId(blockId.value, 'blastResistance')
+const brandedResistance = BlockBlastResistance(6)
 if (stack.count !== 2 || maxStackCountForItem(stack.item) !== 64 || recipe._tag !== 'Shaped') {
   throw new Error('Recipe declaration consumer returned an invalid result')
 }
@@ -566,12 +548,7 @@ if (drop?.item !== 'stone' || drop.count !== 1) {
 if (maxExplosionRaySteps !== 128) {
   throw new Error('Explosion data declaration consumer returned an invalid result')
 }
-if (
-  resistsZeroPower._tag !== 'Success' ||
-  !resistsZeroPower.success ||
-  resistsExtremePower._tag !== 'Success' ||
-  resistsExtremePower.success
-) {
+if (resistance._tag !== 'Success' || resistance.success !== brandedResistance) {
   throw new Error('Explosion-resistance declaration consumer returned an invalid result')
 }
 `;
