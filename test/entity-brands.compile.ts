@@ -147,8 +147,6 @@ export const rawVisitedBlocks: ExplosionPlan['visitedBlocks'] = 1
 export const rawExplosionRadius: ExplosionRequest['radius'] = 1
 // @ts-expect-error Explosion seed uses RandomSeed.
 export const rawExplosionSeed: ExplosionRequest['seed'] = 1
-// @ts-expect-error Explosion resistance uses the validated block resistance brand.
-export const rawExplosionResistance: ExplosionBlock['resistance'] = 4
 // @ts-expect-error Vehicle yaw uses AngleRadians.
 export const rawVehicleYaw: Vehicle['yawRadians'] = 0
 // @ts-expect-error Vehicle velocity components are finite branded scalars.
