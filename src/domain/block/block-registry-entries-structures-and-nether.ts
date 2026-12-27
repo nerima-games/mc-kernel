@@ -43,18 +43,18 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     id: BlockId(103),
     definition: {
       type: 'crafting_table',
-      properties: { hardness: 2.5, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 2.5, hardness: 2.5, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
     id: BlockId(104),
-    definition: { type: 'furnace', properties: { hardness: 3.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } },
+    definition: { type: 'furnace', properties: { blastResistance: 3.5, hardness: 3.5, friction: 0.8, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } },
   },
   {
     id: BlockId(105),
     definition: {
       type: 'chest',
-      properties: { hardness: 2.5, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 2.5, hardness: 2.5, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -62,7 +62,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'door',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 3, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 3, opacity: 'transparentSolid', hardness: 3, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -71,6 +71,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
       type: 'door_open',
       capabilities: { suffocates: false, validSpawnSurface: false },
       properties: {
+        blastResistance: 3,
         opacity: 'transparentSolid',
         hardness: 3,
         footstepMaterial: 'wood',
@@ -84,7 +85,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'oak_stairs',
       capabilities: { flammable: true, suffocates: false },
-      properties: { opacity: 'transparentSolid', hardness: 2, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 3, opacity: 'transparentSolid', hardness: 2, footstepMaterial: 'wood', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -98,7 +99,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     id: BlockId(110),
     definition: {
       type: 'cauldron',
-      properties: { hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { blastResistance: 2, hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -106,6 +107,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'water_cauldron',
       properties: {
+        blastResistance: 2,
         hardness: 2,
         footstepMaterial: 'stone',
         harvestTool: NEEDS_WOODEN_PICKAXE,
@@ -118,7 +120,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     definition: {
       type: 'bed',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 0.2, footstepMaterial: 'wood' },
+      properties: { blastResistance: 0.2, opacity: 'transparentSolid', hardness: 0.2, footstepMaterial: 'wood' },
     },
   },
   {
@@ -133,7 +135,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
     id: BlockId(114),
     definition: {
       type: 'brewing_stand',
-      properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { blastResistance: 0.5, opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
@@ -146,14 +148,14 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
   },
   {
     id: BlockId(116),
-    definition: { type: 'nether_brick', properties: { hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } },
+    definition: { type: 'nether_brick', properties: { blastResistance: 6, hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } },
   },
   {
     id: BlockId(117),
     definition: {
       type: 'netherrack',
       capabilities: { fireSource: true },
-      properties: { hardness: 0.4, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { blastResistance: 0.4, hardness: 0.4, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -195,7 +197,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
       },
     },
   },
-  { id: BlockId(120), definition: { type: 'soul_soil', properties: { hardness: 0.5, footstepMaterial: 'grass', harvestTool: FASTER_WITH_SHOVEL } } },
+  { id: BlockId(120), definition: { type: 'soul_soil', properties: { blastResistance: 0.5, hardness: 0.5, footstepMaterial: 'grass', harvestTool: FASTER_WITH_SHOVEL } } },
   {
     id: BlockId(121),
     definition: {
@@ -207,6 +209,7 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
         canSupportAttachments: false,
       },
       properties: {
+        blastResistance: 1,
         opacity: 'transparentSolid',
         collisionShape: 'none',
         supportRule: NEEDS_ANY_SUPPORT,
@@ -214,5 +217,5 @@ export const BLOCK_REGISTRY_STRUCTURES_AND_NETHER: ReadonlyArray<BlockRegistryEn
       },
     },
   },
-  { id: BlockId(122), definition: { type: 'dropper', properties: { hardness: 3.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(122), definition: { type: 'dropper', properties: { blastResistance: 3.5, hardness: 3.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
 ]

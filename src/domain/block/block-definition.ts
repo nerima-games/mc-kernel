@@ -181,8 +181,7 @@ export const resolveBlock = (
  * — the historical audit never examined explosions. It exists because
  * mx-gameplay's `block-vocabulary.ts` mirror recorded a fact kernel itself
  * lacked (`resistsNormalExplosion` for `bedrock`/`obsidian`), added here as a
- * `blastResistance: number` column plus `explosion.ts`'s
- * `resistsExplosion(id, power)`. `test/block-definition.test.ts` checks this
+ * `blastResistance: number` column. `test/block-definition.test.ts` checks this
  * ledger against 29 rows, 28 implemented and 1 downstream-owned.
  */
 export const AUDITED_CAPABILITY_NAMES: ReadonlyArray<string> = [

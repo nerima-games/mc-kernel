@@ -23,13 +23,13 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
   // `dragon_egg`, `ender_chest`, `purpur_slab`, `purpur_stairs` and `shulker_box`
   // are non-suffocating and ARE valid spawn surfaces. Another five rows where
   // collapsing the two flags into one would change behaviour.
-  { id: BlockId(86), definition: { type: 'end_stone', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(86), definition: { type: 'end_stone', properties: { blastResistance: 9, hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(87),
     definition: {
       type: 'end_portal_frame',
       capabilities: { suffocates: false },
-      properties: { lightEmission: 1, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3_600_000, footstepMaterial: 'stone' },
+      properties: { lightEmission: 1, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3600000, footstepMaterial: 'stone' },
     },
   },
   {
@@ -37,7 +37,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'end_portal_frame_filled',
       capabilities: { suffocates: false },
-      properties: { lightEmission: 3, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3_600_000, footstepMaterial: 'stone' },
+      properties: { lightEmission: 3, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3600000, footstepMaterial: 'stone' },
     },
   },
   {
@@ -50,7 +50,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
         collisionShape: 'none',
         lightEmission: 15,
         hardness: UNBREAKABLE_HARDNESS,
-        blastResistance: 3_600_000,
+        blastResistance: 3600000,
         friction: 0,
         // See `nether_portal`: world state, never carried, and the "nothing" is
         // written down rather than arrived at by having no item form.
@@ -63,7 +63,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'chorus_flower',
       capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 0.4, friction: 0, footstepMaterial: 'grass', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 0.4, opacity: 'transparentSolid', hardness: 0.4, friction: 0, footstepMaterial: 'grass', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -71,7 +71,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'chorus_plant',
       capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 0.4, friction: 0, footstepMaterial: 'grass', harvestTool: FASTER_WITH_AXE },
+      properties: { blastResistance: 0.4, opacity: 'transparentSolid', hardness: 0.4, friction: 0, footstepMaterial: 'grass', harvestTool: FASTER_WITH_AXE },
     },
   },
   {
@@ -79,7 +79,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'dragon_egg',
       capabilities: { suffocates: false },
-      properties: { opacity: 'transparentSolid', hardness: 3, footstepMaterial: 'stone' },
+      properties: { blastResistance: 9, opacity: 'transparentSolid', hardness: 3, footstepMaterial: 'stone' },
     },
   },
   {
@@ -95,7 +95,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'end_gateway',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3_600_000, friction: 0, drops: DROPS_NOTHING },
+      properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3600000, friction: 0, drops: DROPS_NOTHING },
     },
   },
   {
@@ -106,7 +106,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
       properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: 0, friction: 0 },
     },
   },
-  { id: BlockId(96), definition: { type: 'end_stone_bricks', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(96), definition: { type: 'end_stone_bricks', properties: { blastResistance: 9, hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(97),
     definition: {
@@ -115,14 +115,14 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
       properties: { lightEmission: 15, hardness: 22.5, blastResistance: 600, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
-  { id: BlockId(98), definition: { type: 'purpur_block', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
-  { id: BlockId(99), definition: { type: 'purpur_pillar', properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(98), definition: { type: 'purpur_block', properties: { blastResistance: 6, hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(99), definition: { type: 'purpur_pillar', properties: { blastResistance: 6, hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(100),
     definition: {
       type: 'purpur_slab',
       capabilities: { suffocates: false },
-      properties: { opacity: 'transparentSolid', collisionShape: 'slab', hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { blastResistance: 6, opacity: 'transparentSolid', collisionShape: 'slab', hardness: 2, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -130,7 +130,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'purpur_stairs',
       capabilities: { suffocates: false },
-      properties: { opacity: 'transparentSolid', hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
+      properties: { blastResistance: 6, opacity: 'transparentSolid', hardness: 1.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE },
     },
   },
   {
@@ -138,7 +138,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'shulker_box',
       capabilities: { suffocates: false },
-      properties: { hardness: 2, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { blastResistance: 2, hardness: 2, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
 ]

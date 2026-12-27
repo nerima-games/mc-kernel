@@ -222,8 +222,7 @@ kernel の型は同名の vanilla ブロックの値を取る。例外は、kern
 - `bedrock`、`end_portal_frame`(`end_portal_frame_filled` を含む)、`end_portal`、`nether_portal`、`end_gateway` は `-1` である。
   以前は 100、9000、0 だった。不破壊の判定には `hardness < 0` を使う。
 - 爆発耐性を表す列は `blastResistance` であり、`hardness` ではない。値は同じ fixture の `resistance` から取る。
-  ただし行に値を持つのは、元のゲームのどの爆発でも壊れない耐性 100 以上のブロックだけである。9 以下のブロックは既定の `0` のままにした。
-  mc-sim の `planExplosion` は耐性を元のゲームと違う式で比べるので、9 以下の値を入れると石がクリーパーで壊れなくなる。
+  全ブロックに元のゲームの耐性を使い、対応する爆発式は mc-sim で扱う。
 
 ### 4.6 `supportRule` / `canSupportAttachments` / `brokenByWaterFlow`
 

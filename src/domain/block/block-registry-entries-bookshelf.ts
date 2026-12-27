@@ -12,6 +12,7 @@ export const BLOCK_REGISTRY_BOOKSHELF: ReadonlyArray<BlockRegistryEntryInput> = 
       type: 'bookshelf',
       capabilities: { flammable: true },
       properties: {
+        blastResistance: 1.5,
         hardness: 1.5,
         footstepMaterial: 'wood',
         harvestTool: FASTER_WITH_AXE,

@@ -13,6 +13,7 @@ export const BLOCK_REGISTRY_COPPER: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'copper_ore',
       properties: {
+        blastResistance: 3,
         hardness: 3,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -32,6 +33,7 @@ export const BLOCK_REGISTRY_COPPER: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'deepslate_copper_ore',
       properties: {
+        blastResistance: 3,
         hardness: 4.5,
         friction: 0.8,
         footstepMaterial: 'stone',

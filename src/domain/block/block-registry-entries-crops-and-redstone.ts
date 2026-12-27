@@ -162,7 +162,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'lever',
       capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone' },
+      properties: { blastResistance: 0.5, opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone' },
     },
   },
   {
@@ -170,7 +170,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'stone_button',
       capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { blastResistance: 0.5, opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
@@ -181,12 +181,13 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       properties: { opacity: 'transparentSolid', hardness: 0, footstepMaterial: 'stone' },
     },
   },
-  { id: BlockId(79), definition: { type: 'redstone_lamp', properties: { hardness: 0.3, footstepMaterial: 'stone' } } },
+  { id: BlockId(79), definition: { type: 'redstone_lamp', properties: { blastResistance: 0.3, hardness: 0.3, footstepMaterial: 'stone' } } },
   {
     id: BlockId(80),
     definition: {
       type: 'redstone_lamp_lit',
       properties: {
+        blastResistance: 0.3,
         lightEmission: 15,
         hardness: 0.3,
         footstepMaterial: 'stone',
@@ -194,12 +195,12 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       },
     },
   },
-  { id: BlockId(81), definition: { type: 'observer', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(81), definition: { type: 'observer', properties: { blastResistance: 3, hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   { id: BlockId(82), definition: { type: 'comparator', capabilities: { brokenByWaterFlow: true }, properties: { hardness: 0, footstepMaterial: 'stone' } } },
-  { id: BlockId(83), definition: { type: 'dispenser', properties: { hardness: 3.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
-  { id: BlockId(84), definition: { type: 'hopper', properties: { hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(83), definition: { type: 'dispenser', properties: { blastResistance: 3.5, hardness: 3.5, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
+  { id: BlockId(84), definition: { type: 'hopper', properties: { blastResistance: 4.8, hardness: 3, footstepMaterial: 'stone', harvestTool: NEEDS_WOODEN_PICKAXE } } },
   {
     id: BlockId(85),
-    definition: { type: 'piston_head', properties: { hardness: 1.5, footstepMaterial: 'stone', drops: DROPS_NOTHING, harvestTool: FASTER_WITH_PICKAXE } },
+    definition: { type: 'piston_head', properties: { blastResistance: 1.5, hardness: 1.5, footstepMaterial: 'stone', drops: DROPS_NOTHING, harvestTool: FASTER_WITH_PICKAXE } },
   },
 ]

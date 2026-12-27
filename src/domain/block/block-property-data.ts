@@ -88,13 +88,13 @@ export const BlockFriction: Brand.Constructor<BlockFriction> = Brand.make<BlockF
       : `BlockFriction must be finite and in [0, 1], received ${describeUnknown(value)}`,
 )
 
-/** Explosion power needed to destroy a block; positive infinity is indestructible. */
+/** Non-negative, finite vanilla explosion resistance. */
 export type BlockBlastResistance = number & Brand.Brand<'BlockBlastResistance'>
 export const BlockBlastResistance: Brand.Constructor<BlockBlastResistance> = Brand.make<BlockBlastResistance>(
   (value) =>
-    !Number.isNaN(value) && value >= 0
+    Number.isFinite(value) && value >= 0
       ? true
-      : `BlockBlastResistance must be non-negative or Infinity, received ${describeUnknown(value)}`,
+      : `BlockBlastResistance must be finite and non-negative, received ${describeUnknown(value)}`,
 )
 
 /** Damage dealt by one contact tick. */
@@ -158,10 +158,7 @@ export type BlockProperties = {
   /** Surface friction, 0..1. */
   readonly friction: BlockFriction
   /**
-   * How much explosive power a normal creeper/TNT-class explosion needs to
-   * destroy this block; `Infinity` for a block no such explosion can ever
-   * destroy. `./explosion.ts`'s `resistsExplosion(id, power)` reads this
-   * column directly.
+   * Vanilla blast resistance used by explosion calculations.
    */
   readonly blastResistance: BlockBlastResistance
   /** Damage per contact tick. */

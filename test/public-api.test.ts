@@ -917,7 +917,6 @@ describe("public API surface", () => {
           "MAX_PORTAL_HEIGHT",
           // Pure explosion vocabulary and resistance lookup
           "DEFAULT_EXPLOSION_LIMITS",
-          "resistsExplosion",
           "compileToolComponent",
           "resolveToolMiningProperties",
           "isToolComponent",
@@ -1857,10 +1856,11 @@ describe("public API surface", () => {
         expect(kernel.MAX_PORTAL_WIDTH).toBe(portalModule.MAX_PORTAL_WIDTH);
         expect(kernel.MIN_PORTAL_HEIGHT).toBe(portalModule.MIN_PORTAL_HEIGHT);
         expect(kernel.MAX_PORTAL_HEIGHT).toBe(portalModule.MAX_PORTAL_HEIGHT);
+        expect(kernel).not.toHaveProperty("resistsExplosion");
+        expect(explosionModule).not.toHaveProperty("resistsExplosion");
         expect(kernel.DEFAULT_EXPLOSION_LIMITS).toBe(
           explosionModule.DEFAULT_EXPLOSION_LIMITS,
         );
-        expect(kernel.resistsExplosion).toBe(explosionModule.resistsExplosion);
         for (const itemType of PUBLIC_ITEM_TYPES) {
           expect(kernel.isItemType(itemType)).toBe(true);
         }
@@ -2975,9 +2975,8 @@ describe("public API surface", () => {
         expect(portalSubpath.MAX_PORTAL_WIDTH).toBe(packageRoot.MAX_PORTAL_WIDTH);
         expect(portalSubpath.MIN_PORTAL_HEIGHT).toBe(packageRoot.MIN_PORTAL_HEIGHT);
         expect(portalSubpath.MAX_PORTAL_HEIGHT).toBe(packageRoot.MAX_PORTAL_HEIGHT);
-        expect(explosionSubpath.resistsExplosion).toBe(
-          packageRoot.resistsExplosion,
-        );
+        expect(explosionSubpath).not.toHaveProperty("resistsExplosion");
+        expect(packageRoot).not.toHaveProperty("resistsExplosion");
         expect(explosionSubpath.DEFAULT_EXPLOSION_LIMITS).toBe(
           packageRoot.DEFAULT_EXPLOSION_LIMITS,
         );

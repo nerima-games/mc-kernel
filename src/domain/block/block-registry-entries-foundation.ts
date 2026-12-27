@@ -55,7 +55,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         hardness: UNBREAKABLE_HARDNESS,
         friction: 0.8,
         footstepMaterial: 'stone',
-        blastResistance: Number.POSITIVE_INFINITY,
+        blastResistance: 3600000,
         drops: DROPS_NOTHING,
       },
     },
@@ -68,6 +68,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'stone',
       properties: {
+        blastResistance: 6,
         hardness: 1.5,
         friction: 0.8,
         footstepMaterial: 'stone',
@@ -81,7 +82,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'dirt',
       capabilities: { tillable: true },
-      properties: { harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'grass', hardness: 0.5 },
+      properties: { blastResistance: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'grass', hardness: 0.5 },
     },
   },
   {
@@ -92,6 +93,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       type: 'grass_block',
       capabilities: { tillable: true },
       properties: {
+        blastResistance: 0.6,
         hardness: 0.6,
         harvestTool: FASTER_WITH_SHOVEL,
         footstepMaterial: 'grass',
@@ -107,7 +109,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'sand',
       capabilities: { fallsWhenUnsupported: true },
-      properties: { hardness: 0.5, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
+      properties: { blastResistance: 0.5, hardness: 0.5, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
     },
   },
   {
@@ -151,6 +153,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // `count: 4` is `BLOCK_BASE_DROP_COUNT` (:204-215), which lists SNOW with
       // the ores. A shovelled snow layer yields four snowballs.
       properties: {
+        blastResistance: 0.1,
         hardness: 0.1,
         friction: 0.3,
         footstepMaterial: 'grass',
@@ -167,7 +170,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // Vanilla's 10% flint is a RANDOM drop, and audit §6-9 places random drop
       // rules in mx-gameplay ("`drops` では表現できない"). The deterministic
       // half — gravel yields gravel — is what belongs here.
-      properties: { hardness: 0.6, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
+      properties: { blastResistance: 0.6, hardness: 0.6, friction: 0.5, harvestTool: FASTER_WITH_SHOVEL, footstepMaterial: 'stone' },
     },
   },
   {
@@ -192,7 +195,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         // `validSpawnSurface` had no probe in `MIRROR_SPECS`. It has one now.
         validSpawnSurface: false,
       },
-      properties: { hardness: 2, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
+      properties: { blastResistance: 2, hardness: 2, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
     },
   },
   {
@@ -211,6 +214,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // absent one, so the cell says nothing drops and the rule that owns the
       // RNG adds the saplings.
       properties: {
+        blastResistance: 0.2,
         opacity: 'transparentSolid',
         hardness: 0.2,
         footstepMaterial: 'wood',
@@ -260,7 +264,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // `PLANKS` is 35 in the reference with the comment "Vanilla planks 2.0 =
       // wood (35 on this scale), not stone-soft" — the reference wrote down the
       // exact mistake this row used to make.
-      properties: { hardness: 2, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
+      properties: { blastResistance: 3, hardness: 2, harvestTool: FASTER_WITH_AXE, footstepMaterial: 'wood' },
     },
   },
   {
@@ -273,6 +277,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // Glass remains a Silk Touch gate; block substitutions such as stone and
       // ores are modelled separately by `silkTouchItem` in block-harvest.
       properties: {
+        blastResistance: 0.3,
         opacity: 'transparentSolid',
         hardness: 0.3,
         footstepMaterial: 'stone',
@@ -323,6 +328,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'glowstone',
       properties: {
+        blastResistance: 0.3,
         lightEmission: 15,
         hardness: 0.3,
         footstepMaterial: 'stone',
@@ -377,7 +383,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
     definition: {
       type: 'piston',
       capabilities: { validSpawnSurface: false },
-      properties: { hardness: 1.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { blastResistance: 1.5, hardness: 1.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
@@ -397,7 +403,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // an infinite bare-handed cobblestone supply from any stone wall. Flagged
       // rather than silently matched, since it is the one row in this file
       // where kernel is deliberately STRICTER than its source.
-      properties: { hardness: 2, friction: 0.8, harvestTool: NEEDS_WOODEN_PICKAXE, footstepMaterial: 'stone' },
+      properties: { blastResistance: 6, hardness: 2, friction: 0.8, harvestTool: NEEDS_WOODEN_PICKAXE, footstepMaterial: 'stone' },
     },
   },
 ]

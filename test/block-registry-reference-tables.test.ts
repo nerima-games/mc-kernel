@@ -489,12 +489,12 @@ describe('the reference tables this roster transcribes', () => {
     })),
   )
 
-  it('blastResistance defaults to 0 and is unbounded for bedrock and obsidian', () =>
+  it('blastResistance defaults to 0 and matches vanilla for bedrock and obsidian', () =>
     Effect.runPromise(Effect.sync(() => {
       // `test/block-vanilla-hardness.test.ts` checks every row against vanilla.
       expect(BLOCK_PROPERTY_DEFAULTS.blastResistance).toBe(number('0'))
-      expect(propertyOfBlockId(blockIdOf('bedrock'), 'blastResistance')).toBe(Number.POSITIVE_INFINITY)
-      expect(propertyOfBlockId(blockIdOf('obsidian'), 'blastResistance')).toBe(Number.POSITIVE_INFINITY)
+      expect(propertyOfBlockId(blockIdOf('bedrock'), 'blastResistance')).toBe(3_600_000)
+      expect(propertyOfBlockId(blockIdOf('obsidian'), 'blastResistance')).toBe(1200)
     })),
   )
 

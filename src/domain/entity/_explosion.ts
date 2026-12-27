@@ -5,7 +5,6 @@ export {
   ExplosionExposure,
   ExplosionRadius,
   ExplosionRayStepCount,
-  resistsExplosion,
 } from './explosion.js'
 export type {
   ExplosionBlock,

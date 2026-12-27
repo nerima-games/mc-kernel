@@ -256,7 +256,7 @@ describe('light level branding', () => {
     expect(() => BlockFriction(1.01)).toThrow()
 
     expect(BlockBlastResistance(0)).toBe(0)
-    expect(BlockBlastResistance(Number.POSITIVE_INFINITY)).toBe(Number.POSITIVE_INFINITY)
+    expect(() => BlockBlastResistance(Number.POSITIVE_INFINITY)).toThrow()
     expect(() => BlockBlastResistance(-1)).toThrow()
     expect(() => BlockBlastResistance(Number.NaN)).toThrow()
 
@@ -320,19 +320,21 @@ describe('light level branding', () => {
         'range',
         'block property friction must be a finite number greater than or equal to zero',
       )
-      expect(resolve({ blastResistance: BlockBlastResistance(Number.POSITIVE_INFINITY) }).blastResistance).toBe(
-        Number.POSITIVE_INFINITY,
+      expectPropertyFailure(
+        Reflect.apply(resolveBlockPropertiesResult, undefined, [{ blastResistance: Number.POSITIVE_INFINITY }]),
+        'range',
+        'block property blastResistance must be a finite non-negative number',
       )
       expect(resolve({ blastResistance: BlockBlastResistance(NO_PROPERTIES) }).blastResistance).toBe(NO_PROPERTIES)
       expectPropertyFailure(
         Reflect.apply(resolveBlockPropertiesResult, undefined, [{ blastResistance: -1 }]),
         'range',
-        'block property blastResistance must be a non-negative number or Infinity',
+        'block property blastResistance must be a finite non-negative number',
       )
       expectPropertyFailure(
         Reflect.apply(resolveBlockPropertiesResult, undefined, [{ blastResistance: Number.NaN }]),
         'range',
-        'block property blastResistance must be a non-negative number or Infinity',
+        'block property blastResistance must be a finite non-negative number',
       )
       expectPropertyFailure(
         Reflect.apply(resolveBlockPropertiesResult, undefined, [{ harvestTool: { category: 'pickaxe', minTier: 'diamond', futureField: true } }]),

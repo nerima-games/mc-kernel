@@ -11,7 +11,7 @@ export const BLOCK_REGISTRY_REDSTONE_VARIANTS: ReadonlyArray<BlockRegistryEntryI
     definition: {
       type: 'sticky_piston',
       capabilities: { validSpawnSurface: false },
-      properties: { hardness: 1.5, footstepMaterial: 'stone', drops: DEFAULT_BLOCK_DROP, harvestTool: FASTER_WITH_PICKAXE },
+      properties: { blastResistance: 1.5, hardness: 1.5, footstepMaterial: 'stone', drops: DEFAULT_BLOCK_DROP, harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {

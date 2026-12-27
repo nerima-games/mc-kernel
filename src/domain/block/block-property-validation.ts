@@ -97,8 +97,8 @@ const assertHardness = (value: unknown): Result.Result<number, BlockPropertyFail
 }
 
 const assertBlastResistance = (value: unknown): Result.Result<number, BlockPropertyFailure> => {
-  if (typeof value !== 'number' || Number.isNaN(value) || value < 0) {
-    return failure('range', 'block property blastResistance must be a non-negative number or Infinity')
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    return failure('range', 'block property blastResistance must be a finite non-negative number')
   }
   return Result.succeed(value)
 }
