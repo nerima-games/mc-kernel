@@ -1,5 +1,15 @@
 # @nerima-games/mc-kernel
 
+## 0.26.0
+
+### Minor Changes
+
+- Use vanilla blast resistance values, remove `resistsExplosion`, and reject `Infinity` in `BlockBlastResistance`.
+
+### Patch Changes
+
+- Mark nether portals and obsidian as immovable by pistons.
+
 ## 0.25.0
 
 ### Minor Changes
