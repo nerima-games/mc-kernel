@@ -1,5 +1,11 @@
 # @nerima-games/mc-kernel
 
+## 0.26.2
+
+### Patch Changes
+
+- Restore full collision for snow blocks.
+
 ## 0.26.1
 
 ### Patch Changes
