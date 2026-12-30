@@ -454,32 +454,37 @@ describe('the tool gate', () => {
       })
       expect(dropOfBlockId(knownBlockIdOf('deepslate_redstone_ore'), SILK_TOUCH)).toStrictEqual({
         affectedByFortune: true,
-        count: 4,
+        count: 1,
         item: 'deepslate_redstone_ore',
       })
       expect(dropOfBlockId(knownBlockIdOf('copper_ore'), SILK_TOUCH)).toStrictEqual({
         affectedByFortune: true,
-        count: 2,
+        count: 1,
         item: 'copper_ore',
       })
       expect(dropOfBlockId(knownBlockIdOf('deepslate_copper_ore'), SILK_TOUCH)).toStrictEqual({
         affectedByFortune: true,
-        count: 2,
+        count: 1,
         item: 'deepslate_copper_ore',
       })
-      // `glowstone` was the one row missing `silkTouchItem` — see the
-      // registry comment at its definition. `count`/`affectedByFortune` stay
-      // the row's own (2, true), same as `deepslate_redstone_ore` above: only
-      // `item` is substituted. mx-gameplay's `test/block-loot.test.ts:387-389`
-      // confirms the qualitative fact (silk touch on glowstone yields the
-      // block, not the dust) though its own pre-repoint mirror forced
-      // `count: 1` blanket for every silk-touch drop — a simplification
-      // kernel's per-row model does not carry.
+      // Glowstone keeps its ordinary dust count but drops one block with
+      // silk touch, matching vanilla's loot table.
       expect(dropOfBlockId(knownBlockIdOf('glowstone'), SILK_TOUCH)).toStrictEqual({
         affectedByFortune: true,
-        count: 2,
+        count: 1,
         item: 'glowstone',
       })
+    })),
+  )
+
+  it('silk touch drops exactly one item for every block that drops itself', () =>
+    Effect.runPromise(Effect.sync(() => {
+      const selfDrops = BLOCK_REGISTRY.flatMap(({ id, definition }) => {
+        const drop = dropOfBlockId(id, SILK_TOUCH)
+        return drop?.item === definition.type ? [{ block: definition.type, count: drop.count }] : []
+      })
+
+      expect(selfDrops.filter(({ count }) => count !== 1)).toStrictEqual([])
     })),
   )
 
