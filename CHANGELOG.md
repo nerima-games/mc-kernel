@@ -1,5 +1,13 @@
 # @nerima-games/mc-kernel
 
+## 0.26.1
+
+### Patch Changes
+
+- Correct collision shapes for blocks without collision.
+
+- Make Silk Touch drops yield one block for redstone, lapis, copper, and glowstone.
+
 ## 0.26.0
 
 ### Minor Changes
