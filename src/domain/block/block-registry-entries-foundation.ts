@@ -332,7 +332,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         lightEmission: 15,
         hardness: 0.3,
         footstepMaterial: 'stone',
-        // NOTE: `count: 2` is kernel's and diverges from the reference's
+        // `count: 2` is kernel's and diverges from the reference's
         // `BLOCK_BASE_DROP_COUNT` (`block-service.config.ts:204-215`), which
         // gives `GLOWSTONE` 4. Left as it is rather than corrected in passing:
         // it is a content value, not a transcription error, and changing a drop
@@ -348,13 +348,15 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
         // (`glowstone_dust`) even under silk touch. mx-gameplay's
         // `test/block-loot.test.ts:387-389,523-525` pins vanilla's actual
         // behaviour: silk touch on glowstone yields the block itself, not the
-        // dust.
+        // dust. Silk touch yields one block, so the Silk Touch count overrides
+        // the ordinary dust count below.
         drops: {
           ...DEFAULT_BLOCK_DROP,
           item: 'glowstone_dust',
           count: StackCount(2),
           affectedByFortune: true,
           silkTouchItem: 'glowstone',
+          silkTouchCount: StackCount(1),
         },
       },
     },
