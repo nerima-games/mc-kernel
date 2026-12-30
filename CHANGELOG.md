@@ -1,11 +1,5 @@
 # @nerima-games/mc-kernel
 
-## 0.26.1
-
-### Patch Changes
-
-- Make Silk Touch drops yield one block for redstone, lapis, copper, and glowstone ores and blocks.
-
 ## 0.26.0
 
 ### Minor Changes
