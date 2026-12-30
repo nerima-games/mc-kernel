@@ -154,7 +154,7 @@ export const BLOCK_REGISTRY_FOUNDATION: ReadonlyArray<BlockRegistryEntryInput> =
       // the ores. A shovelled snow layer yields four snowballs.
       properties: {
         blastResistance: 0.1,
-        collisionShape: 'none',
+        collisionShape: 'full',
         hardness: 0.1,
         friction: 0.3,
         footstepMaterial: 'grass',

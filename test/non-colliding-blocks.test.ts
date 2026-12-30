@@ -4,7 +4,6 @@ import { blockIdOf, propertyOfBlockId } from '../src/domain/block/block-registry
 
 describe('blocks without collision', () => {
   it.each([
-    'snow',
     'wheat_crop',
     'potato_crop',
     'nether_wart_crop',
@@ -17,5 +16,12 @@ describe('blocks without collision', () => {
   ] as const)('%s has no collision shape', (type) => {
     const blockId = Option.getOrThrow(blockIdOf(type))
     expect(Result.getOrThrow(propertyOfBlockId(blockId, 'collisionShape'))).toBe('none')
+  })
+})
+
+describe('snow collision', () => {
+  it('has full collision so snow terrain and igloo walls stay solid', () => {
+    const blockId = Option.getOrThrow(blockIdOf('snow'))
+    expect(Result.getOrThrow(propertyOfBlockId(blockId, 'collisionShape'))).toBe('full')
   })
 })
