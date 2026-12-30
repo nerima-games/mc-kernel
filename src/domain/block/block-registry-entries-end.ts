@@ -95,7 +95,7 @@ export const BLOCK_REGISTRY_END: ReadonlyArray<BlockRegistryEntryInput> = [
     definition: {
       type: 'end_gateway',
       capabilities: { suffocates: false, validSpawnSurface: false },
-      properties: { opacity: 'transparentSolid', lightEmission: 15, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3600000, friction: 0, drops: DROPS_NOTHING },
+      properties: { opacity: 'transparentSolid', collisionShape: 'none', lightEmission: 15, hardness: UNBREAKABLE_HARDNESS, blastResistance: 3600000, friction: 0, drops: DROPS_NOTHING },
     },
   },
   {

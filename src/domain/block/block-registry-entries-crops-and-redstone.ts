@@ -22,8 +22,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
   // wheat. This row TRANSCRIBES that, and does not infer the missing entry, for
   // the reason the `PASSABLE_BLOCK_IDS` group above already gives: audit §4.7
   // licenses inferring `suffocates: false` from `passable: true`, and CROPS ARE
-  // NOT PASSABLE — none of the three is in `PASSABLE_BLOCK_IDS`, so a crop is a
-  // solid full cube for collision and the implication does not apply. There is
+  // NOT PASSABLE in that reference. There is
   // no rule that lets kernel fill this in, only a hunch, and a hunch that
   // silently makes three rows agree is how a table stops being a transcription.
   //
@@ -45,6 +44,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         hardness: 0,
         friction: 0,
         footstepMaterial: 'grass',
@@ -60,6 +60,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       capabilities: { brokenByWaterFlow: true, canSupportAttachments: false, validSpawnSurface: false },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         hardness: 0,
         friction: 0,
         footstepMaterial: 'grass',
@@ -80,6 +81,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         hardness: 0,
         friction: 0,
         footstepMaterial: 'grass',
@@ -109,15 +111,6 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
   // (`interaction-break-handler.shared.ts:9`, with AIR / WATER / LAVA), and is
   // the only NON-fluid member of that set. It gets no item form.
   //
-  // NOTE the `collisionShape` of this group. `redstone_wire`, `lever`,
-  // `stone_button` and `repeater` are `solid: false` in `blocks.config.crafted.ts`
-  // and yet are NOT in `PASSABLE_BLOCK_IDS`, so `getBlockCollisionShapeAt`
-  // (`block-collision-predicates.ts:135-141`) returns a FULL block hull for all
-  // four. `full` is therefore transcribed. Audit §7 already established that
-  // `properties.solid` is read nowhere in the reference (`rg '\.solid\b'` -> 0
-  // production hits) and kernel rejected the field for that reason; this group is
-  // where that decision pays, because believing `solid: false` here would have
-  // let the player walk through a wall of repeaters.
   {
     id: BlockId(74),
     definition: {
@@ -130,6 +123,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         hardness: 0,
         friction: 0,
         footstepMaterial: 'stone',
@@ -150,6 +144,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
       },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         lightEmission: 7,
         hardness: 0,
         friction: 0.1,
@@ -162,7 +157,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'lever',
       capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
-      properties: { blastResistance: 0.5, opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone' },
+      properties: { blastResistance: 0.5, opacity: 'transparentSolid', collisionShape: 'none', hardness: 0.5, footstepMaterial: 'stone' },
     },
   },
   {
@@ -170,7 +165,7 @@ export const BLOCK_REGISTRY_CROPS_AND_REDSTONE: ReadonlyArray<BlockRegistryEntry
     definition: {
       type: 'stone_button',
       capabilities: { brokenByWaterFlow: true, suffocates: false, validSpawnSurface: false },
-      properties: { blastResistance: 0.5, opacity: 'transparentSolid', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
+      properties: { blastResistance: 0.5, opacity: 'transparentSolid', collisionShape: 'none', hardness: 0.5, footstepMaterial: 'stone', harvestTool: FASTER_WITH_PICKAXE },
     },
   },
   {
