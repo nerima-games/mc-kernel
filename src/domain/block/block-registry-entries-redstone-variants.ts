@@ -26,6 +26,7 @@ export const BLOCK_REGISTRY_REDSTONE_VARIANTS: ReadonlyArray<BlockRegistryEntryI
       },
       properties: {
         opacity: 'transparentSolid',
+        collisionShape: 'none',
         lightEmission: 7,
         hardness: 0,
         friction: 0.1,
